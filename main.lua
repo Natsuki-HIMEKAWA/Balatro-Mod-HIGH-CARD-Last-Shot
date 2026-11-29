@@ -227,10 +227,7 @@ local XPC = {
                 local remaining = G.deck and G.deck.cards and #G.deck.cards or 0
                 local x_mult = 1 + remaining * card.ability.extra.x_mult_add
                 if x_mult > 1 then
-                    return{
-                        x_mult = x_mult,
-                        colour = G.C.MULT
-                    }
+                    return {x_mult = x_mult, colour = G.C.MULT}
                 end
             end
         end
@@ -853,17 +850,18 @@ local XPC = {
 
                 if context.hand_drawn then
                     for _, playing_card in ipairs(G.playing_cards or {}) do
-                        playing_card.ability.slain = nil
+                        playing_card.ability.Love_and_Peace = nil
                     end
 
-                    if G.GAME.blind.config.blind.key == 'bl_cerulean_bell' then
-                        for _, playing_card in ipairs(G.hand.cards) do
-                            if playing_card.ability.forced_selection then
-                                playing_card.ability.slain = true
-                                break
-                            end
+                    local forced = false
+                    for _, playing_card in ipairs(G.hand.cards) do
+                        if playing_card.ability.forced_selection then
+                            playing_card.ability.Love_and_Peace = true
+                            forced = true
+                            break
                         end
-                    else
+                    end
+                    if not forced then
                         G.hand:unhighlight_all()
 
                         local forced_card = pseudorandom_element(
@@ -877,7 +875,7 @@ local XPC = {
                         end
 
                         forced_card.ability.forced_selection = true
-                        forced_card.ability.slain = true
+                        forced_card.ability.Love_and_Peace = true
 
                         if not forced_card.highlighted then
                             G.hand:add_to_highlighted(forced_card)
@@ -888,7 +886,7 @@ local XPC = {
                 if context.cardarea == G.play and context.destroy_card
                 and context.destroying_card
                 and context.destroying_card == context.destroy_card
-                and context.destroy_card.ability.slain then
+                and context.destroy_card.ability.Love_and_Peace then
                     return {
                         remove = true,
                         message = localize('k_slain'),

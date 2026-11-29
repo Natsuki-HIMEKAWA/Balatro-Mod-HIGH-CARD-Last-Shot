@@ -74,8 +74,9 @@ do
         deck = {type = 'Challenge Deck'},
         rules = {
             custom = {{id = 'inflation'}, {id = 'chips_dollar_cap'}},
-            modifiers = {{id = 'dollars', value = 100}}
+            modifiers = {{id = 'dollars', value = 128}}
         },
+        vouchers = {{id = 'v_seed_money'}, {id = 'v_money_tree'}},
         jokers = {{id = 'j_'.. HIGH_CARD_prefix ..'_7d', eternal = true}},
     }
 
