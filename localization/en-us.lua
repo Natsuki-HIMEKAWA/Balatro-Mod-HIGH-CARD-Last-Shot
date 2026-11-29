@@ -498,7 +498,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = 'Gladiator',
             text = {
-                'Destroy each {C:attention}#1#{}',
+                'Destroy all {C:attention}#1#s{}',
                 'played after scoring, and',
                 'the {C:B4883C}Gladiator{} gains {X:mult,C:white}X#2#{}',
                 'Mult for each of them',
