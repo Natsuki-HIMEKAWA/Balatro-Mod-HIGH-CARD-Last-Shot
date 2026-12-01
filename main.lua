@@ -160,6 +160,8 @@ local restore = function(joker)
                 card:set_edition(copy_table(joker.edition), true, true)
             end
             
+            playing_card_joker_effects({card})
+
             if area == G.deck then
                 card:juice_up()
                 G.E_MANAGER:add_event(Event({
