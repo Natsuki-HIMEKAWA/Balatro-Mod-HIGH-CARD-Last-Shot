@@ -28,39 +28,13 @@ do
         },
     }
     local skins = {}
-    local original_ui_atlases = {}
 
     local isXPdeck = function(deck)
         return deck and deck.effect and deck.effect.center
         and deck.effect.center.key == 'b_'.. HIGH_CARD_prefix ..'_'.. XPC_deck_key
     end
 
-    local apply_ui_atlases = function(enabled)
-        for _, suit in ipairs(suits) do
-            local suit_obj = SMODS.Suits[suit]
-            local original = original_ui_atlases[suit]
-
-            if suit_obj and original then
-                if enabled then
-                    suit_obj.lc_ui_atlas = HIGH_CARD_prefix .. '_UI_LC'
-                    suit_obj.hc_ui_atlas = HIGH_CARD_prefix .. '_UI_HC'
-                else
-                    suit_obj.lc_ui_atlas = original.lc
-                    suit_obj.hc_ui_atlas = original.hc
-                end
-            end
-        end
-    end
-
     for _, suit in ipairs(suits) do
-        local suit_obj = SMODS.Suits[suit]
-        if suit_obj then
-            original_ui_atlases[suit] = {
-                lc = suit_obj.lc_ui_atlas,
-                hc = suit_obj.hc_ui_atlas,
-            }
-        end
-
         local skin = SMODS.DeckSkin({
             key = suit,
             suit = suit,
@@ -249,7 +223,6 @@ do
         end
 
         backup_settings(collabs)
-        apply_ui_atlases(true)
 
         for _, suit in ipairs(suits) do
             collabs[suit] = skins[suit]
@@ -268,7 +241,6 @@ do
         if type(backup) ~= 'table' or not collabs then
             return false
         end
-        apply_ui_atlases(false)
         for _, suit in ipairs(suits) do
             local entry = backup[suit]
 
