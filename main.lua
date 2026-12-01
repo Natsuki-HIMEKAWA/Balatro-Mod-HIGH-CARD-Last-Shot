@@ -3240,7 +3240,7 @@ local XPC_Back = SMODS.Back({
             then return end
 
             if not G.jokers or
-            #G.jokers.cards >= G.jokers.config.card_limit and not (x.edition and x.edition.negative)
+            #G.jokers.cards >= G.jokers.config.card_limit and not (x and x.edition and x.edition.negative)
             then return end
 
             local hand_count = G.GAME.hands_played or 0
@@ -3316,7 +3316,7 @@ local XPC_Back = SMODS.Back({
                 return true
             end
         }))
-    end,
+    end
 })
 
 assert(SMODS.load_file('loadskin.lua'))()
