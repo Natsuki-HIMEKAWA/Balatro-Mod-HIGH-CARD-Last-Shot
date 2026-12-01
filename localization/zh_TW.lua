@@ -20,9 +20,12 @@ local descriptions = {
             text = {'{V:1}#1#{}、{V:2}#2#{}'}
         },
 
-        [HIGH_CARD_prefix ..'_clone'] = {
+        [HIGH_CARD_prefix ..'_cloned'] = {
             name = '克隆',
-            text = {'回合結束時{C:red}自毀{}'}
+            text = {
+                '回合結束時或',
+                '得分後{C:red}自毀{}'
+            }
         }
     },
 
@@ -492,7 +495,7 @@ local descriptions = {
 
 local misc = {
     labels = {
-        [HIGH_CARD_prefix ..'_clone'] = '克隆',
+        [HIGH_CARD_prefix ..'_cloned'] = '克隆',
         [(HIGH_CARD_prefix ..'_XPC'):lower()] = 'X-撲克牌'
     },
     collabs = {
@@ -522,7 +525,6 @@ local misc = {
         k_petrified = '石化！',
         k_armed = '著甲！',
         k_slain = '斬殺！',
-        k_merged = '合體！',
         k_transform = '變形！',
         k_chameleon = '變色！',
         k_induce = '誘導！',

@@ -21,11 +21,12 @@ local descriptions = {
             text = {'{V:1}#1#{}, {V:2}#2#{}'}
         },
 
-        [HIGH_CARD_prefix ..'_clone'] = {
-            name = 'Clone',
+        [HIGH_CARD_prefix ..'_cloned'] = {
+            name = 'Cloned',
             text = {
                 '{C:red}Self-destructs{} at',
-                'the end of round'
+                'the end of round',
+                'or after scoring'
             },
         },
     },
@@ -542,7 +543,7 @@ local descriptions = {
 
 local misc = {
     labels = {
-        [HIGH_CARD_prefix ..'_clone'] = 'Clone',
+        [HIGH_CARD_prefix ..'_cloned'] = 'Cloned',
         [(HIGH_CARD_prefix ..'_XPC'):lower()] = 'X-Playing Card'
     },
     collabs = {
@@ -572,7 +573,6 @@ local misc = {
         k_petrified = 'Petrified!',
         k_armed = 'Armed!',
         k_slain = 'Slain!',
-        k_merged = 'Merged!',
         k_transform = 'Transform!',
         k_chameleon = 'Chameleon!',
         k_induce = 'Induce!',

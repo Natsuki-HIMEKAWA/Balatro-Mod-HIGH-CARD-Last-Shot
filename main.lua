@@ -38,14 +38,14 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
-    key = 'clone',
-    path = 'st_clone.png',
+    key = 'cloned',
+    path = 'st_cloned.png',
     px = 71, py = 95
 })
 
 SMODS.Sticker({
-    key = 'clone',
-    atlas = 'clone',
+    key = 'cloned',
+    atlas = 'cloned',
     badge_colour = HEX('AF2C32'),
     default_compat = false,
     rate = 0
@@ -73,6 +73,32 @@ local rank_to_name = function(rank)
     elseif rank == 12 then return 'Queen'
     elseif rank == 13 then return 'King'
     elseif rank == 14 then return 'Ace'
+    end
+end
+
+SMODS.current_mod.calculate = function(self, context)
+    do -- 4h Agent S
+        if context.destroying_card and context.cardarea == G.play
+        and context.destroy_card and context.destroy_card.ability
+        and context.destroy_card.ability.cloned then
+            return {remove = true}
+        end
+
+        if context.end_of_round and context.main_eval then
+            local clones = {}
+            for _, playing_card in ipairs(G.playing_cards) do
+                if playing_card.ability.cloned then
+                    clones[#clones + 1] = playing_card
+                end
+            end
+            SMODS.destroy_cards(clones)
+        end
+    end
+
+    if context.end_of_round and context.main_eval then -- 5d Greatest Man
+        for _, playing_card in ipairs(G.playing_cards) do
+            playing_card.Greatest_Man = nil
+        end
     end
 end
 
@@ -726,10 +752,10 @@ local XPC = {
                     local changed_cards = {}
 
                     for _, scored_card in ipairs(context.scoring_hand) do
-                        table.insert(changed_cards, scored_card)
+                        changed_cards[#changed_cards + 1] = scored_card
                     end
 
-                    if next(changed_cards) then
+                    if #changed_cards > 0 then
                         return {
                             message = localize('k_petrified'),
                             colour = G.C.GREY,
@@ -1047,7 +1073,7 @@ local XPC = {
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = {
-                key = HIGH_CARD_prefix ..'_clone',
+                key = HIGH_CARD_prefix ..'_cloned',
                 set = 'Other',
             }
             return {vars = {card.ability.extra.duplicates}}
@@ -1058,23 +1084,6 @@ local XPC = {
                 if context.selling_self then
                     restore(card)
                 end
-                
-                if context.end_of_round and context.main_eval then
-                    local clones = {}
-                    for _, playing_card in ipairs(G.playing_cards) do
-                        if playing_card.ability.clone then
-                            table.insert(clones, playing_card)
-                        end
-                    end
-                    if next(clones) then
-                        SMODS.destroy_cards(clones)
-                        return {
-                            message = localize('k_merged'),
-                            colour = G.C.EXTRA,
-                            card = card
-                        }
-                    end
-                end
             end
 
             if context.before and G.GAME.current_round.hands_played == 0
@@ -1083,9 +1092,9 @@ local XPC = {
                     G.playing_card = (G.playing_card and G.playing_card + 1) or 1
                     
                     local clone = copy_card(context.full_hand[1], nil, nil, G.playing_card)
-                    clone.ability.clone = true
+                    clone.ability.cloned = true
 
-                    clone:add_sticker(HIGH_CARD_prefix ..'_clone', true)
+                    clone:add_sticker(HIGH_CARD_prefix ..'_cloned', true)
                     clone:add_to_deck()
 
                     G.deck.config.card_limit = G.deck.config.card_limit + 1
@@ -1339,11 +1348,11 @@ local XPC = {
                     card.ability.extra.x_mult =
                     card.ability.extra.x_mult + card.ability.extra.x_mult_add * #G.deck.cards
                     return {
-                        message = localize {
+                        message = localize({
                             type = 'variable',
                             key = 'a_xmult',
                             vars = {card.ability.extra.x_mult}
-                        },
+                        }),
                         colour = G.C.EXTRA
                     }
                 end
@@ -1876,12 +1885,6 @@ local XPC = {
                             end
                         }
                     end
-                end
-            end
-
-            if context.end_of_round then
-                for _, playing_card in ipairs(G.playing_cards) do
-                    playing_card.Greatest_Man = nil
                 end
             end
         end
@@ -3232,85 +3235,88 @@ local XPC_Back = SMODS.Back({
     key = XPC_deck_key,
     atlas = 'XPCB',
     calculate = function(self, back, context)
-        if context.context ~= 'final_scoring_step'
-        then return end
+        if context.context == 'final_scoring_step' then
+            if not G.GAME or not G.GAME.blind or not G.play or #G.play.cards ~= 1
+            then return end
 
-        if not G.GAME or not G.GAME.blind or not G.play or #G.play.cards ~= 1
-        then return end
+            if not G.jokers or
+            #G.jokers.cards >= G.jokers.config.card_limit and not (x.edition and x.edition.negative)
+            then return end
 
-        local hand_count = G.GAME.hands_played or 0
+            local hand_count = G.GAME.hands_played or 0
 
-        if last_triggered_game == G.GAME and last_triggered_hand == hand_count
-        then return end
+            if last_triggered_game == G.GAME and last_triggered_hand == hand_count
+            then return end
 
-        local chips = context.chips or 0
-        local mult = context.mult or 0
+            local chips = context.chips or 0
+            local mult = context.mult or 0
 
-        if G.GAME.chips + chips * mult < G.GAME.blind.chips
-        then return end
+            if G.GAME.chips + chips * mult < G.GAME.blind.chips
+            then return end
 
-        local x = G.play.cards[1]
+            local x = G.play.cards[1]
+            last_triggered_game = G.GAME
+            last_triggered_hand = hand_count
 
-        if not x or x.destroyed or x.shattered
-        then return end
+            local rank = x.base.value
+            if rank == '10' then rank = 'T'
+            else rank = rank:sub(1, 1) end
+            local suit = string.lower(string.sub(x.base.suit, 1, 1))
 
-        if not G.jokers or
-        #G.jokers.cards >= G.jokers.config.card_limit and not (x.edition and x.edition.negative)
-        then return end
+            local key = 'j_'.. HIGH_CARD_prefix ..'_'.. rank .. suit
 
-        local rank = x.base.value
-        if rank == '10' then rank = 'T'
-        else rank = rank:sub(1, 1) end
-        local suit = string.lower(string.sub(x.base.suit, 1, 1))
+            local edition = x.edition and copy_table(x.edition)
 
-        local key = 'j_'.. HIGH_CARD_prefix ..'_'.. rank .. suit
+            local enhancement = nil
 
-        local edition = x.edition and copy_table(x.edition)
+            if x.config and x.config.center and x.config.center.set == 'Enhanced'
+            then
+                enhancement = x.config.center.key
+            end
 
-        local enhancement = nil
-
-        if x.config and x.config.center and x.config.center.set == 'Enhanced'
-        then
-            enhancement = x.config.center.key
+            local seal = x.seal
+            G.GAME.current_round.XPC = {
+                x = x,
+                key = key,
+                edition = edition,
+                original = { enhancement = enhancement, seal = seal }
+            }
         end
 
-        local seal = x.seal
+        if not context.after then return end
 
-        last_triggered_game = G.GAME
-        last_triggered_hand = hand_count
+        local x = G.GAME.current_round.XPC and G.GAME.current_round.XPC.x
+        if not G.play or not x or x.getting_sliced or x.REMOVED or x.area ~= G.play
+        then return end
 
         card_eval_status_text(x, 'extra', nil, nil, nil, {
             message = localize('k_activated'),
             colour = G.C.GREEN,
             card = x
         })
-
         SMODS.destroy_cards({x})
-
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             func = function()
                 local joker = SMODS.add_card({
                     set = 'Joker',
                     area = G.jokers,
-                    key = key,
-                    edition = edition,
+                    key = G.GAME.current_round.XPC.key,
+                    edition = G.GAME.current_round.XPC.edition,
                     no_edition = true,
                     skip_materialize = true,
                     silent = true,
                     immediate = true
                 })
                 if joker then
-                    joker.ability.original = {
-                        enhancement = enhancement,
-                        seal = seal
-                    }
+                    joker.ability.original = G.GAME.current_round.XPC.original
                     joker:start_materialize()
                 end
+                G.GAME.current_round.XPC = nil
                 return true
             end
         }))
-    end
+    end,
 })
 
 assert(SMODS.load_file('loadskin.lua'))()
