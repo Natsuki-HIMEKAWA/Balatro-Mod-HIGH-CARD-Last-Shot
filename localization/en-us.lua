@@ -529,12 +529,12 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_0x'] = {
-            name = '',
+            name = 'Ewan Fourland',
             text = {},
             unlock = {'Stay tuned!'}
         },
         ['j_'.. HIGH_CARD_prefix ..'_1x'] = {
-            name = '',
+            name = 'Lala Valdenklein',
             text = {},
             unlock = {'Stay tuned!'}
         }

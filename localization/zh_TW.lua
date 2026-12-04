@@ -481,12 +481,12 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_0x'] = {
-            name = '',
+            name = '尤恩·四地',
             text = {},
             unlock = {'敬請期待！'}
         },
         ['j_'.. HIGH_CARD_prefix ..'_1x'] = {
-            name = '',
+            name = '拉拉·瓦爾登克萊恩',
             text = {},
             unlock = {'敬請期待！'}
         }

@@ -2610,7 +2610,7 @@ local XPC = {
     C6 = {
         key = '6c',
         pos = {x=4,y=1},
-        config = {extra = {numerator = 1, denominator = 6}},
+        config = {extra = {numerator = 1, denominator = 12}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
@@ -2672,7 +2672,7 @@ local XPC = {
     C7 = {
         key = '7c',
         pos = {x=5,y=1},
-        config = {extra = {rank = 7, x_mult = 2, message = false}},
+        config = {extra = {rank = 7, x_mult = 3, message = false}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -2848,7 +2848,7 @@ local XPC = {
     CT = {
         key = 'Tc',
         pos = {x=8,y=1},
-        config = {extra = {numerator = 1, denominator = 10}},
+        config = {extra = {numerator = 1, denominator = 15}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
@@ -3241,6 +3241,7 @@ local XPC_Back = SMODS.Back({
             if not G.GAME or not G.GAME.blind or not G.play or #G.play.cards ~= 1
             then return end
 
+            local x = G.play.cards[1]
             if not G.jokers or
             #G.jokers.cards >= G.jokers.config.card_limit and not (x and x.edition and x.edition.negative)
             then return end
@@ -3256,7 +3257,6 @@ local XPC_Back = SMODS.Back({
             if G.GAME.chips + chips * mult < G.GAME.blind.chips
             then return end
 
-            local x = G.play.cards[1]
             last_triggered_game = G.GAME
             last_triggered_hand = hand_count
 
