@@ -1,7 +1,7 @@
 [English](LICENSE.md#english) | [简体中文](LICENSE.md#简体中文)
 
 # CUSTOM NON-COMMERCIAL LICENSE
-This license applies to the HIGH CARD: The Fatal Blow (the “Mod”). It is a custom license and is **NOT** an open-source license.
+This license applies to the HIGH CARD: Last Shot (the “Mod”). It is a custom license and is **NOT** an open-source license.
 
 ## English
 1. Scope and Ownership

@@ -26,7 +26,7 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
-    key = 'XPC_undiscovered',
+    key = 'undiscovered',
     path = 'undiscovered.png',
     px = 71, py = 95
 })
@@ -3190,15 +3190,6 @@ local XPC = {
     JB = {key = '1x', unlocked = false}
 }
 
-for key, card in pairs(XPC) do
-    card.rarity = HIGH_CARD_prefix ..'_XPC'
-    card.cost = 1
-    card.undiscovered = {
-        atlas = HIGH_CARD_prefix ..'_XPC_undiscovered',
-        pos = card.pos
-    }
-end
-
 local keys = {
     'S2','S3','S4','S5','S6','S7','S8','S9','ST','SJ','SQ','SK','SA',
     'H2','H3','H4','H5','H6','H7','H8','H9','HT','HJ','HQ','HK','HA',
@@ -3213,13 +3204,15 @@ for _, key in ipairs(keys) do
         key = joker.key,
         atlas = 'XPC',
         pos = joker.pos,
-        rarity = joker.rarity,
-        cost = joker.cost,
+        rarity = HIGH_CARD_prefix ..'_XPC',
+        cost = 1,
         unlocked = joker.unlocked ~= false,
         discovered = false,
         blueprint_compat = joker.blueprint_compat ~= false,
-        undiscovered = joker.undiscovered,
-
+        undiscovered = {
+            atlas = HIGH_CARD_prefix ..'_undiscovered',
+            pos = joker.pos
+        },
         in_pool = function() return false end,
 
         config = joker.config,
@@ -3263,7 +3256,7 @@ local XPC_Back = SMODS.Back({
             local rank = x.base.value
             if rank == '10' then rank = 'T'
             else rank = rank:sub(1, 1) end
-            local suit = string.lower(string.sub(x.base.suit, 1, 1))
+            local suit = x.base.suit:sub(1, 1):lower()
 
             local key = 'j_'.. HIGH_CARD_prefix ..'_'.. rank .. suit
 

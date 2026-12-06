@@ -1,8 +1,8 @@
-# HIGH CARD: The Fatal Blow
+# HIGH CARD: Last Shot
 **English** | [简体中文](Readme.md#至高之牌致命一击)
 
 ## Introduction
-**HIGH CARD: The Fatal Blow** is a mod for *Balatro*, inspired by the Japanese multimedia franchise [*HIGH CARD*](https://en.wikipedia.org/wiki/High_Card). It introduces 52 unique Jokers and related mechanisms based on the series.
+**HIGH CARD: Last Shot** is a mod for *Balatro*, inspired by the Japanese multimedia franchise [*HIGH CARD*](https://en.wikipedia.org/wiki/High_Card). It introduces 52 unique Jokers and related mechanisms based on the series.
 
 ## Features
 - **New Jokers** - Adds 52 custom Jokers modeled after the X-Playing Cards from *HIGH CARD*.
@@ -13,18 +13,18 @@
 - **Vanilla Game Fix** - The included `lovely.toml` file fixes a vanilla game bug that prevents *Mr. Bones* from working when a Game Over is caused by running out of cards in your deck.
 
 ## Download
-**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/releases
+**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
 
 ## FAQ
 **Q:** What's the relationship between this mod and Ken Shi's *[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)* released on 2024?
 
-**A:** Although both mods are inspired by *HIGH CARD* and feature 52 X-Playing Cards, **HIGH CARD: The Fatal Blow** is a **separate**, **independently developed** new mod for *Balatro*. It is **neither an update nor a continuation** of Ken Shi's *High Card Mod*.
+**A:** Although both mods are inspired by *HIGH CARD* and feature 52 X-Playing Cards, **HIGH CARD: Last Shot** is a **separate**, **independently developed** new mod for *Balatro*. It is **neither an update nor a continuation** of Ken Shi's *High Card Mod*.
 
 **Q:** What's different between this mod and Ken Shi's *High Card Mod*?
 
 **A:** On the major mechanisms centered around the generation and restoration of X-Playing Cards,
 - ***High Card Mod*:** When playing a High Card hand for the first hand in a round, the scored card transforms into the corresponding X-Playing Card, and the card restores to playing card at the end of round.
-- ***HIGH CARD: The Fatal Blow*:** Playing a **single** card to defeat a Blind transforms that card into the corresponding X-Playing Card, and **will not** restore to the original playing card unless it is sold. The X-Playing Card **retains the enhancment and seal** of the original card, ensuring the identical card can be restored when selling the X-Playing Card.
+- ***HIGH CARD: Last Shot*:** Playing a **single** card to defeat a Blind transforms that card into the corresponding X-Playing Card, and **will not** restore to the original playing card unless it is sold. The X-Playing Card **retains the enhancement and seal** of the original card, ensuring the identical card can be restored when selling the X-Playing Card.
 
 **Q:** Why do several X-Playing Cards have similar or overlapping effects between two mods?
 
@@ -91,7 +91,7 @@ Available languages:
 Contributions of additional language translations are also welcome.
 
 ## Bug Reports and Feedback
-If you encounter a bug or compatibility issue, please [open an Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/issues). When reporting a problem, include:
+If you encounter a bug or compatibility issue, please [open an Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues). When reporting a problem, include:
 - *Balatro* version
 - Steamodded version
 - Lovely version
@@ -103,7 +103,7 @@ Suggestions for Joker balancing are also welcome.
 ## Contributing
 Bug reports, balancing suggestions, and additional language translations are welcome.
 
-You may [submit a Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/pulls) to propose changes for review.
+You may [submit a Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls) to propose changes for review.
 Please note that submitting a Pull Request does not grant permission to redistribute modified versions of this mod.
 
 ## License
@@ -118,7 +118,7 @@ See [LICENSE](LICENSE.md#English) for the full terms.
 This is an unofficial fan-made project. It is not affiliated with, endorsed by, or sponsored by the creators or rights holders of *HIGH CARD*.
 
 # 至高之牌：致命一击
-[English](Readme.md#high-card-the-fatal-blow) | **简体中文**
+[English](Readme.md#high-card-last-shot) | **简体中文**
 
 ## 简介
 **至高之牌：致命一击**是一款适用于《Balatro》的Mod，灵感来自日本多媒体企划《[至高之牌](https://zh.wikipedia.org/wiki/HIGH_CARD_%E8%87%B3%E9%AB%98%E4%B9%8B%E7%89%8C)》，加入了52张参考该企划相关设定设计的独特小丑牌及相应机制。
@@ -132,7 +132,7 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 - **原版游戏补丁** — 目录中的文件`lovely.toml`修复了原版《Balatro》游戏中“骷髅先生”无法在牌堆耗尽时挽救游戏的bug。
 
 ## 下载方式
-**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/releases
+**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
 
 ## 常见问题
 **问：** 本Mod与Ken-Shi于2024年发布的《[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)》有什么关系？
@@ -211,7 +211,7 @@ HIGH_CARD/
 欢迎参与贡献其他语言的本地化翻译。
 
 ## 问题反馈与建议
-如果你遇到Bug或兼容性问题，请[提交Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/issues)。反馈时请尽可能提供以下信息：
+如果你遇到Bug或兼容性问题，请[提交Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues)。反馈时请尽可能提供以下信息：
 - Balatro版本
 - Steamodded版本
 - Lovely版本
@@ -223,7 +223,7 @@ HIGH_CARD/
 ## 参与贡献
 欢迎提交Bug报告、平衡性调整建议和新增语言翻译。
 
-你可以[提交Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-The-Fatal-Blow/pulls)以供项目维护者审查，但不代表如若此做将获得修改本Mod并重新发布的许可。
+你可以[提交Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls)以供项目维护者审查，但不代表如若此做将获得修改本Mod并重新发布的许可。
 
 ## 许可证
 本项目采用自定义非商业使用许可证。
