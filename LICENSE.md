@@ -21,14 +21,14 @@ Subject to the terms of this license, you may:
 
 Unless you have obtained prior written permission from the relevant copyright holder(s), you may not:
 - Remove or alter copyright notices, attribution, or this license from a copy of the Mod.
-- Extract, copy, reproduce, publish, redistribute, or reuse any Mod Assets separately from the Mod, or incorporate Mod Assets into another mod, project, game, or work. Giving credit does not replace the requirement to obtain permission.
+- Extract, copy, alter, reproduce, publish, redistribute, or reuse any Mod Assets separately from the Mod, or incorporate Mod Assets into another mod, project, game, or work. Giving credit does not replace the requirement to obtain permission.
 - Use the Mod or any part of it for commercial purposes. This includes, but is not limited to, selling it, charging for access to it, placing it behind a paid subscription or paywall, or bundling it with a paid product or service.
 - Distribute, publish, sublicense, or otherwise make available a modified version of the Mod, whether in source-code form or compiled form, in whole or in part.
-- Present the Mod as an official product of, or imply affiliation with or endorsement by, the creators or rights holders of *Balatro* or *HIGH CARD*.
+- Present the Mod as an official product of, or imply affiliation with, authorization by, endorsement by, or sponsorship by, the creators or rights holders of *Balatro* or *HIGH CARD*.
 
 4. Third-Party Rights and Disclaimer
 
-The Mod is an unofficial fan-made project and is not affiliated with, endorsed by, or sponsored by the creators or rights holders of *Balatro* or *HIGH CARD*. This statement does not grant permission to use any third-party intellectual property beyond what its rights holders independently allow.
+The Mod is an unofficial fan-made project and is not affiliated with, endorsed by, authorized by, or sponsored by the creators or rights holders of *Balatro* or *HIGH CARD*. This statement does not grant permission to use any third-party intellectual property beyond what its rights holders independently allow.
 
 The copyright holder(s) shall not be liable for any claim, damages, or other liability arising from the use of, inability to use, or distribution of the Mod, except to the extent such liability cannot lawfully be excluded.
 
@@ -55,7 +55,7 @@ If the English and Simplified Chinese versions differ in interpretation, the Sim
 2. 使用方式
 
 在遵守本许可证条款的前提下，你可以：
-- 因个人非商业目的免费下载、安装和使用未经修改的本Mod；
+- 因个人非商业目的下载、安装和使用未经修改的本Mod；
 - 因个人、私下且非商业的用途修改本Mod的副本；
 - 免费再分发完整、未经修改的本Mod，且同时附带本许可证，并保留本Mod原有的版权声明、署名及其他声明。
 
@@ -66,11 +66,11 @@ If the English and Simplified Chinese versions differ in interpretation, the Sim
 - 将本Mod素材从本Mod中单独提取、复制、更改、发布、再分发或复用，或将本Mod素材整合进其他Mod、项目、游戏或作品，标注来源或作者不能替代取得许可的要求。
 - 将本Mod或其任何部分用于商业目的，包括但不限于出售本Mod、对访问或下载本Mod收费、将其置于付费订阅或付费墙之后、将其与收费产品或服务捆绑提供。
 - 分发、发布、再许可或以其他方式向他人提供本Mod的修改版本，无论该版本为源代码形式还是编译形式，也无论涉及全部还是部分内容。
-- 宣称本Mod为《Balatro》或《至高之牌》的官方产品或已获得其授权，或暗示本Mod与《Balatro》或《至高之牌》的版权持有人存在关联。
+- 宣传本Mod为《Balatro》或《HIGH CARD》的创作者或权利持有人的官方产品，或暗示本Mod与前述创作者或权利持有人存在关联，或暗示本Mod获得前述创作者或权利持有人的支持、授权或赞助。
 
 4. 第三方权利与免责声明
 
-本Mod是非官方的同人创作项目，与《Balatro》或《至高之牌》的创作者及版权持有人没有关联，也未获得其授权或赞助。本声明不代表本许可证授予了超出相关权利持有人独立许可范围的任何第三方知识产权使用权。
+本Mod是非官方的同人创作项目，与《Balatro》或《至高之牌》的创作者及版权持有人没有任何关联，也未获得其任何形式的支持、授权或赞助。本声明不代表授予超出相关权利持有人独立许可范围的任何第三方知识产权使用权。
 
 除法律规定不得排除的责任外，版权持有人不对因使用、无法使用或分发本Mod而产生的任何索赔、损害或其他责任承担责任。
 
