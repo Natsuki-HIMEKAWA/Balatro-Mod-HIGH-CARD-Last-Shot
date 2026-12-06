@@ -8,7 +8,7 @@ This license applies to the HIGH CARD: Last Shot (the “Mod”). It is a custom
 
 The “Mod” means the original files in this project that are created and provided by the Mod's copyright holder(s), including its code, assets, localization files, configuration files, and documentation. “Mod Assets” include, but are not limited to, sprites, textures, graphics, and other resources created for or included with the Mod, which are protected as part of the Mod, and all rights not expressly granted by this license are reserved by the relevant copyright holder(s).
 
-This license does not grant ownership of, or any license to, third-party intellectual property. Balatro, HIGH CARD, and any related names, characters, artwork, and other materials remain the property of their respective rights holders, where applicable.
+This license does not grant ownership of, or any license to, third-party intellectual property. Balatro, *HIGH CARD*, and any related names, characters, artwork, and other materials remain the property of their respective rights holders, where applicable.
 
 2. Permitted Use
 

@@ -14,6 +14,7 @@
 
 ## Download
 **GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
+**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
 
 ## FAQ
 **Q:** What's the relationship between this mod and Ken Shi's *[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)* released on 2024?
