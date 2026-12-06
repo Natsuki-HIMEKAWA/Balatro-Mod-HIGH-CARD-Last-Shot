@@ -182,7 +182,7 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 ## 安装方法
 1. 安装Balatro、Steamodded和Lovely。
 2. 下载Release中的ZIP压缩包并解压。
-3. 找到包含`main.json`、`main.lua`、`lovely.toml`以及其他有关文件的的Mod文件夹。
+3. 找到包含`main.json`、`main.lua`、`lovely.toml`以及其他有关文件的Mod文件夹。
 4. 将该文件夹直接放入Balatro的`Mods`目录中，若名称不同则将文件夹重命名为`HIGH_CARD`，并确保Mod文件没有被额外的文件夹层级包裹。
    - **Windows：** `%AppData%/Balatro/Mods/`
    - **macOS：** `~/Library/Application Support/Balatro/Mods/`
