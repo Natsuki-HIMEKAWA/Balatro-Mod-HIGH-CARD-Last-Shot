@@ -57,7 +57,7 @@ Install Steamodded and Lovely separately before installing this mod.
 ## Installation
 1. Install *Balatro*, Steamodded, and Lovely.
 2. Download the released ZIP file and extract it.
-3. Locate the mod folder containing `main.json`, `main.lua`, `challenges.lua`, `loadskin.lua`, and `lovely.toml`.
+3. Locate the mod folder containing `main.json`, `main.lua`, `lovely.toml`, and other related files.
 4. Place that folder directly inside your *Balatro* `Mods` directory.
    Rename the folder to `HIGH_CARD` if necessary, and make sure the mod files are not nested inside an extra directory level.
    - **Windows:** `%AppData%/Balatro/Mods/`
@@ -81,7 +81,9 @@ HIGH_CARD/
 ├── loadskin.lua
 ├── lovely.toml
 ├── main.json
-└── main.lua
+├── main.lua
+├── xpc.lua
+└── xpd.lua
 ```
 
 ## Localization
@@ -180,7 +182,7 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 ## 安装方法
 1. 安装Balatro、Steamodded和Lovely。
 2. 下载Release中的ZIP压缩包并解压。
-3. 找到包含`main.json`、`main.lua`、`challenges.lua`、`loadskin.lua`和`lovely.toml`的Mod文件夹。
+3. 找到包含`main.json`、`main.lua`、`lovely.toml`以及其他有关文件的的Mod文件夹。
 4. 将该文件夹直接放入Balatro的`Mods`目录中，若名称不同则将文件夹重命名为`HIGH_CARD`，并确保Mod文件没有被额外的文件夹层级包裹。
    - **Windows：** `%AppData%/Balatro/Mods/`
    - **macOS：** `~/Library/Application Support/Balatro/Mods/`
@@ -203,7 +205,9 @@ HIGH_CARD/
 ├── loadskin.lua
 ├── lovely.toml
 ├── main.json
-└── main.lua
+├── main.lua
+├── xpc.lua
+└── xpd.lua
 ```
 
 ## 语言支持
