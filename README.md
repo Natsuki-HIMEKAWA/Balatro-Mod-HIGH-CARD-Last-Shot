@@ -14,6 +14,7 @@
 
 ## Download
 **GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
+
 **Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
 
 ## FAQ
@@ -134,6 +135,8 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 
 ## 下载方式
 **GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
+
+**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
 
 ## 常见问题
 **问：** 本Mod与Ken-Shi于2024年发布的《[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)》有什么关系？
