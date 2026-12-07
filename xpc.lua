@@ -738,7 +738,7 @@ local XPC = {
                                             if not (scored_card.REMOVED or scored_card.debuff) then
                                                 scored_card:set_ability(
                                                     G.P_CENTERS[card.ability.extra.enhancement],
-                                                    nil, true
+                                                    false, true
                                                 )
                                                 scored_card:set_sprites(nil, scored_card.config.card)
                                                 scored_card:juice_up()
@@ -798,7 +798,7 @@ local XPC = {
                     then
                         scored_card:set_ability(
                             G.P_CENTERS[card.ability.extra.enhancement],
-                            nil, true
+                            false, true
                         )
                         table.insert(enhancing_cards, scored_card)
 
@@ -997,7 +997,7 @@ local XPC = {
                     if not context.scoring_hand[1].debuff then
                         context.scoring_hand[1]:set_ability(
                         G.P_CENTERS[card.ability.extra.enhancement],
-                        nil, true)
+                        false, true)
                         G.E_MANAGER:add_event(Event({
                             func = function()
                                 context.scoring_hand[1]:juice_up()
@@ -1155,7 +1155,7 @@ local XPC = {
                             G.P_CENTER_POOLS['Enhanced'],
                             pseudoseed('The Zoo')
                         )
-                        scored_card:set_ability(enhancement, nil, true)
+                        scored_card:set_ability(enhancement, false, true)
                         G.E_MANAGER:add_event(Event({
                             func = function()
                                 scored_card:juice_up()
@@ -1679,8 +1679,8 @@ local XPC = {
                         card.ability.extra.denominator
                     ) then
                         scored_card:set_ability(
-                            card.ability.extra.enhancement,
-                            nil, true
+                            G.P_CENTERS[card.ability.extra.enhancement],
+                            false, true
                         )
                         message = true
                         G.E_MANAGER:add_event(Event({
@@ -2858,7 +2858,7 @@ local XPC = {
     CJ = (function()
         local backup_draw_from_play_to_discard = G.FUNCS.draw_from_play_to_discard
         local card_target
-        local massage = false
+        local message = false
         G.FUNCS.draw_from_play_to_discard = function(e)
             local target = card_target
             card_target = nil
@@ -2887,7 +2887,7 @@ local XPC = {
                     if target and G.play and G.hand and target.area == G.play
                     and not (target.shattered or target.destroyed) then
                         draw_card(G.play, G.hand, nil, 'up', true, target)
-                        massage = true
+                        message = true
                     end
                     return true
                 end
@@ -2915,7 +2915,7 @@ local XPC = {
                     card_target = context.scoring_hand and context.scoring_hand[1] or nil
                 end
 
-                if massage then
+                if message then
                     message = false
                     return {
                         message = localize('k_coming_home'),
