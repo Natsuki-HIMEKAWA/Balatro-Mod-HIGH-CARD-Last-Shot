@@ -527,7 +527,6 @@ local misc = {
         k_armed = '着甲！',
         k_slain = '斩杀！',
         k_transform = '变形！',
-        k_chameleon = '变色！',
         k_induce = '诱导！',
         k_dance = '起舞！',
         k_sonic_boom = '音爆！',

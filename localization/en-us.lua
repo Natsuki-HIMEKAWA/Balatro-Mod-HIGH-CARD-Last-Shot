@@ -568,7 +568,6 @@ local misc = {
         k_armed = 'Armed!',
         k_slain = 'Slain!',
         k_transform = 'Transform!',
-        k_chameleon = 'Chameleon!',
         k_induce = 'Induce!',
         k_dance = 'Dance!',
         k_sonic_boom = 'Sonic Boom!',
