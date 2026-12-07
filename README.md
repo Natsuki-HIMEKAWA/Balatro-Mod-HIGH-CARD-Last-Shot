@@ -105,10 +105,7 @@ If you encounter a bug or compatibility issue, please [open an Issue](https://gi
 Suggestions for Joker balancing are also welcome.
 
 ## Contributing
-Bug reports, balancing suggestions, and additional language translations are welcome.
-
-You may [submit a Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls) to propose changes for review.
-Please note that submitting a Pull Request does not grant permission to redistribute modified versions of this mod.
+You may [submit a Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls) to propose changes for review. Please note that submitting a Pull Request does not grant permission to redistribute modified versions of this mod.
 
 ## License
 This project is distributed under a custom non-commercial license.
@@ -117,9 +114,9 @@ You may download, use, and redistribute the original, unmodified mod free of cha
 
 Redistribution of modified versions and commercial use require prior written permission from the copyright holder.
 
-See [LICENSE](LICENSE.md#English) for the full terms.
-
 This is an unofficial fan-made project. It is not affiliated with, endorsed by, or sponsored by the creators or rights holders of *HIGH CARD*.
+
+See [LICENSE](LICENSE.md#English) for the full terms.
 
 # 至高之牌：致命一击
 [English](README.md#high-card-last-shot) | **简体中文**
@@ -151,13 +148,13 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 - **《High Card Mod》：** 每回合首次打出高牌牌型时，计分的那张扑克牌会转化为X-扑克牌，并在回合结束时恢复为普通扑克牌。
 - **《至高之牌：致命一击》：** 当打出单张扑克牌击败当前盲注时，该牌会转化为对应的X-扑克牌，且只有将其出售才能使之恢复为普通扑克牌；转化后的X-扑克牌会保留原扑克牌的增强和蜡封属性，确保该牌出售时可恢复为与原先完全一致的扑克牌。
 
-**问：** 为什么两个Mod中的部分X-扑克牌的效果相似或重合？
+**问：** 为什么两个Mod中的部分X-扑克牌的能力相近或相同？
 
 **答：**
 
 两个Mod均以同一部作品为创作基础，并参考了原作中X-扑克牌的特征与能力；
 
-对其中部分X-扑克牌而言，其既定名称和能力设定本身就限制了适合转化为游戏效果的设计方向，故两个Mod中的部分卡牌会具有相似或重合的效果。
+对其中部分X-扑克牌而言，其既定名称和能力设定本身就限制了适合转化为游戏效果的设计方向，故两个Mod中的部分卡牌会具有相近或相同的能力。
 
 这些相似之处源于双方对同一原作卡牌对象相似的理解与解释，两者拥有各自的核心玩法机制与具体实现方式，目标均是在适配《Balatro》游戏机制的同时尽可能忠实地还原原作X-扑克牌的设定与能力。
 
@@ -166,7 +163,7 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 ## 兼容性
 以下配置已完成测试：
 - **Balatro：** `v1.0.1o-full`
-- **Steamodded (SMODS)：** `v26.1002.0`
+- **Steamodded：** `v26.1002.0`
 - **Lovely注入器：** `v0.10.0`
 - **操作系统：** Windows 11
 
@@ -174,7 +171,7 @@ This is an unofficial fan-made project. It is not affiliated with, endorsed by, 
 
 ## 运行需求
 - [Balatro](https://store.steampowered.com/app/2379780/Balatro/) — `v1.0.1o-full`
-- [Steamodded (SMODS)](https://github.com/Steamodded/smods) — `v26.1002.0`
+- [Steamodded](https://github.com/Steamodded/smods) — `v26.1002.0`
 - [Lovely Injector](https://github.com/ethangreen-dev/lovely-injector) — `v0.10.0`
 
 安装本Mod前，请先安装Steamodded和Lovely并确保它们能正常运行。
@@ -222,15 +219,13 @@ HIGH_CARD/
 如果你遇到Bug或兼容性问题，请[提交Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues)。反馈时请尽可能提供以下信息：
 - Balatro版本
 - Steamodded版本
-- Lovely版本
+- Lovely注入器版本
 - 问题的复现步骤
 - 相关错误日志（如有）
 
 欢迎有关小丑牌平衡性调整的建议。
 
 ## 参与贡献
-欢迎提交Bug报告、平衡性调整建议和新增语言翻译。
-
 你可以[提交Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls)以供项目维护者审查，但不代表如若此做将获得修改本Mod并重新发布的许可。
 
 ## 许可证
@@ -238,8 +233,8 @@ HIGH_CARD/
 
 你可以出于个人非商业用途免费下载、使用和再分发未经修改的原版Mod，但必须遵守许可证中的相关条款；
 
-未经版权持有人事先书面许可，不得再分发本Mod的修改版本，也不得将其用于商业用途。
-
-完整条款请参阅[LICENSE](LICENSE.md#简体中文)。
+未经版权持有人事先书面许可，不得再分发本Mod的修改版本，也不得将其商用。
 
 作为非官方的个人创作项目，本项目与《至高之牌》的创作者及权利持有人没有任何关联，也并未获得其任何形式的授权与赞助。
+
+完整条款请参阅[LICENSE](LICENSE.md#简体中文)。

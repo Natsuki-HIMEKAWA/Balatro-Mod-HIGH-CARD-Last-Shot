@@ -259,7 +259,7 @@ local XPC = {
             then
                 return {
                     x_mult = card.ability.extra.x_mult,
-                    colour = G.C.RED,
+                    colour = G.C.MULT,
                     card = card
                 }
             end
@@ -296,7 +296,7 @@ local XPC = {
                     card.ability.extra.x_mult + card.ability.extra.x_mult_add
                     return {
                         message = localize('k_upgrade_ex'),
-                        colour = G.C.ORANGE
+                        colour = G.C.EXTRA
                     }
                 end
             end
@@ -526,7 +526,7 @@ local XPC = {
             then
                 return {
                     x_mult = card.ability.extra.x_mult,
-                    colour = G.C.RED,
+                    colour = G.C.MULT,
                     card = card
                 }
             end
@@ -688,7 +688,7 @@ local XPC = {
                 ) then
                     return {
                         x_mult = card.ability.extra.x_mult,
-                        colour = G.C.RED,
+                        colour = G.C.MULT,
                         card = card
                     }
                 end
@@ -993,7 +993,7 @@ local XPC = {
                     restore(card)
                 end
 
-                if context.initial_scoring_step then
+                if context.before then
                     if not context.scoring_hand[1].debuff then
                         context.scoring_hand[1]:set_ability(
                         G.P_CENTERS[card.ability.extra.enhancement],
@@ -1002,21 +1002,22 @@ local XPC = {
                             func = function()
                                 context.scoring_hand[1]:juice_up()
                                 return true
-                            end}))
+                            end
+                        }))
                     end
                     return {
                         message = localize('k_petrified'),
-                        colour = G.C.EXTRA,
+                        colour = G.C.GREY,
                         func = function()
                             G.E_MANAGER:add_event(Event({
                                 trigger = 'immediate',
                                 func = function()
                                     context.scoring_hand[1]:set_sprites(
-                                    nil,
-                                    context.scoring_hand[1].config.card
+                                    nil, context.scoring_hand[1].config.card
                                     )
                                     return true
-                                end}))
+                                end
+                            }))
                         end
                     }
                 end
@@ -1175,25 +1176,17 @@ local XPC = {
     H7 = {
         key = '7h',
         pos = {x=5,y=0},
-        config = {extra = {enhancement = 'm_wild', x_mult_add = 0.1}},
+        config = {extra = {enhancement = 'm_wild', x_mult_add = 0.1, x_mult = 1}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
-            info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement]
-            local count = 0
-            for _, playing_card in ipairs(G.playing_cards or {}) do
-                if playing_card.config.center.key == card.ability.extra.enhancement then
-                    count = count + 1
-                end
-            end
-            local x_mult = 1 + count * card.ability.extra.x_mult_add
-            return { vars = {
-                    localize({
-                        type = 'name_text', set = 'Enhanced',
-                        key = card.ability.extra.enhancement
-                    }),
-                    card.ability.extra.x_mult_add,
-                    x_mult
+            return {vars = {
+                card.ability.extra.x_mult_add,
+                localize({
+                    type = 'name_text', set = 'Enhanced',
+                    key = card.ability.extra.enhancement
+                }),
+                card.ability.extra.x_mult
             }}
         end,
 
@@ -1203,36 +1196,25 @@ local XPC = {
                     restore(card)
                 end
 
-                if context.before and G.GAME.current_round.hands_played == 0 then
-                    for _, scored_card in ipairs(context.scoring_hand) do
-                        if not scored_card.debuff then
-                            scored_card:set_ability(
-                                G.P_CENTERS[card.ability.extra.enhancement],
-                                nil, true
-                            )
-                            G.E_MANAGER:add_event(Event({
-                                func = function()
-                                    scored_card:juice_up()
-                                    return true
-                                end
-                            }))
-                        end
-                    end
-                    return {message = localize('k_chameleon'), colour = G.C.EXTRA}
+                if context.individual and context.cardarea == G.play
+                and context.other_card.config.center.key == card.ability.extra.enhancement
+                then
+                    card.ability.extra.x_mult =
+                    card.ability.extra.x_mult + card.ability.extra.x_mult_add
+                    return {
+                        extra = {
+                            focus = card,
+                            message = localize('k_upgrade_ex'),
+                            colour = G.C.MULT
+                        },
+                        card = card
+                    }
                 end
             end
 
             if context.joker_main then
-                local count = 0
-                for _, playing_card in ipairs(G.playing_cards or {}) do
-                    if playing_card.config.center.key
-                        == card.ability.extra.enhancement then
-                        count = count + 1
-                    end
-                end
-
-                if count > 0 then
-                    return {x_mult = 1 + count * card.ability.extra.x_mult_add}
+                if card.ability.extra.x_mult > 1 then
+                    return {x_mult = card.ability.extra.x_mult}
                 end
             end
         end
@@ -1364,7 +1346,7 @@ local XPC = {
                         card.ability.extra.x_mult + card.ability.extra.x_mult_add
                         return {
                             message = localize('k_upgrade_ex'),
-                            colour = G.C.ORANGE
+                            colour = G.C.EXTRA
                         }
                     end
                 end
@@ -1615,7 +1597,7 @@ local XPC = {
     D2 = {
         key = '2d',
         pos = {x=0,y=2},
-        config = {extra = {x_mult_add = 0.25, x_mult = 1}},
+        config = {extra = {x_mult_add = 0.25, x_mult = 1, seals = {}}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -1632,25 +1614,24 @@ local XPC = {
                 end
 
                 if context.before then
-                    local seals = {}
-                    for _, scored_card in ipairs(context.scoring_hand or {}) do
-                        if not scored_card.debuff then
-                            local seal = scored_card.seal
-                            if seal ~= nil and not contains(seal,seals) then
-                                table.insert(seals,seal)
-                            end
-                        end
-                    end
+                    card.ability.extra.seals = {}
+                end
 
-                    if #seals > 0 then
-                        card.ability.extra.x_mult =
-                        card.ability.extra.x_mult + card.ability.extra.x_mult_add * #seals
-                        return {
+                if context.individual and context.cardarea == G.play
+                and not context.other_card.debuff and context.other_card.seal
+                and not contains(context.other_card.seal, card.ability.extra.seals)
+                then
+                    table.insert(card.ability.extra.seals, context.other_card.seal)
+                    card.ability.extra.x_mult =
+                    card.ability.extra.x_mult + card.ability.extra.x_mult_add
+                    return {
+                        extra = {
+                            focus = card,
                             message = localize('k_upgrade_ex'),
-                            colour = G.C.MULT,
-                            card = card
-                        }
-                    end
+                            colour = G.C.MULT
+                        },
+                        card = card
+                    }
                 end
             end
 
@@ -1947,7 +1928,7 @@ local XPC = {
                             key = 'a_xmult',
                             vars = {card.ability.extra.x_mult}
                         }),
-                        colour = G.C.RED,
+                        colour = G.C.MULT,
                         card = card
                     }
                 end
@@ -2566,7 +2547,7 @@ local XPC = {
                 card.ability.extra.enhancement then
                     return {
                         x_mult = card.ability.extra.x_mult,
-                        colour = G.C.RED,
+                        colour = G.C.MULT,
                         card = card
                     }
                 end
@@ -2680,7 +2661,7 @@ local XPC = {
                 if context.other_card:get_id() == card.ability.extra.rank then
                     return {
                         x_mult = card.ability.extra.x_mult,
-                        colour = G.C.RED,
+                        colour = G.C.MULT,
                         card = card,
                     }
                 end
@@ -3027,13 +3008,13 @@ local XPC = {
                 end
 
                 if context.cardarea == G.play and
-                context.destroy_card and G.GAME.current_round.hands_played == 0
+                context.destroy_card and G.GAME.current_round.hands_left == 0
                 then
                     card.ability.extra.message = true
 
                     local chips = 0
                     local mult = 0
-                    local x_mult = 0
+                    local x_mult = 1
                     local money = 0
 
                     local scored_card = context.destroy_card
@@ -3055,9 +3036,9 @@ local XPC = {
                             end
                         else
                             local config = G.P_CENTERS[enhancement].config
-                            chips = chips + (config.bonus or 0)
-                            mult = mult + (config.mult or 0)
-                            x_mult = x_mult + ((config.h_x_mult or config.Xmult or 1) - 1) 
+                            chips = chips + (config.bonus or 0) + (config.h_chips or 0)
+                            mult = mult + (config.mult or 0) + (config.h_mult or 0)
+                            x_mult = x_mult * (config.h_x_mult or 1) * (config.Xmult or 1) * (config.x_mult or 1)
                             money = money + (config.h_dollars or 0) + (config.p_dollars or 0)
                         end
                     end
@@ -3066,11 +3047,11 @@ local XPC = {
 
                     chips = chips + (edition.chips or 0)
                     mult = mult + (edition.mult or 0)
-                    x_mult = x_mult + (edition.x_mult or 0)
+                    x_mult = x_mult * (edition.x_mult or 1)
 
                     card.ability.extra.chips = card.ability.extra.chips + chips
                     card.ability.extra.mult = card.ability.extra.mult + mult
-                    card.ability.extra.x_mult = card.ability.extra.x_mult + x_mult
+                    card.ability.extra.x_mult = card.ability.extra.x_mult * x_mult
 
                     return {
                         remove = true,
@@ -3082,7 +3063,7 @@ local XPC = {
                     if card.ability.extra.message then
                         card.ability.extra.message = false
                         return {message = localize('k_reaped'), colour = G.C.RED}
-                    end     
+                    end
                 end
 
                 if context.end_of_round and G.GAME.blind.boss and context.main_eval then
@@ -3140,10 +3121,9 @@ local XPC = {
                                 return true
                             end
                         }))
-                        card_eval_status_text(blueprint_or_self,
-                            'extra', nil, nil, nil, 
-                            {message = localize('k_revived'),
-                            colour = G.C.SECONDARY_SET.Spectral}
+                        card_eval_status_text(
+                            blueprint_or_self, 'extra', nil, nil, nil, 
+                            {message = localize('k_revived'), colour = G.C.SECONDARY_SET.Spectral}
                         )
                         return true
                     end
@@ -3172,9 +3152,9 @@ for _, key in ipairs(keys) do
         pos = joker.pos,
         rarity = HIGH_CARD_prefix ..'_XPC',
         cost = 1,
+        blueprint_compat = joker.blueprint_compat ~= false,
         unlocked = joker.unlocked ~= false,
         discovered = false,
-        blueprint_compat = joker.blueprint_compat ~= false,
         undiscovered = {
             atlas = HIGH_CARD_prefix ..'_undiscovered',
             pos = joker.pos

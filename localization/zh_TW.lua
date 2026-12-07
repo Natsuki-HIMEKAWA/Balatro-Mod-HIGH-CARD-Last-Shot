@@ -132,9 +132,9 @@ local descriptions = {
             name = '梅杜莎之鞭',
             text = {
                 '每回合{C:attention}第一次{}出牌',
-                '中所有得分牌額外',
-                '觸發{C:attention}#1#{}次，隨後',
-                '將其變為{C:attention}#2#{}'
+                '中所有得分的牌',
+                '額外觸發{C:attention}#1#{}次',
+                '隨後其變為{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
@@ -200,10 +200,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_7h'] = {
             name = '變色龍',
             text = {
-                '每回合{C:attention}第一次{}出牌中的',
-                '所有得分牌變為{C:attention}#1#{}',
-                '{C:attention}完整牌組{}中的每張{C:attention}#1#{}',
-                '在得分時給予{C:white,X:mult}X#2#{}倍數',
+                '每張得分的{C:attention}#2#{}',
+                '給予{C:B4883C}變色龍{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -268,7 +266,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = '心有靈犀',
             text = {
-                '每手得分牌中每種',
+                '打出得分的牌中每種',
                 '不同類型的封蠟章給予',
                 '{C:B4883C}心有靈犀{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
@@ -286,7 +284,7 @@ local descriptions = {
             name = '時間默劇',
             text = {
                 '每回合{C:attention}第一次{}出牌',
-                '中的所有得分牌',
+                '中所有得分的牌',
                 '額外觸發{C:attention}#1#{}次',
                 '隨後將其摧毀'
             }
@@ -318,7 +316,7 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_8d'] = {
-            name = '紅色迷宮',
+            name = '艷紅迷宮',
             text = {
                 '每手牌得分前',
                 '互換{C:blue}籌碼{}和{C:mult}倍數{}'
@@ -327,9 +325,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
             name = '無慈悲',
             text = {
-                '將每回合{C:attention}第一張{}得分牌點數',
-                '的{C:attention}四分之一{}給予{C:B4883C}無慈悲{}的',
-                '{C:white,X:mult}X倍數{}，若該牌為{C:attention}#2#{}',
+                '將每回合{C:attention}第一張{}得分的牌',
+                '點數的{C:attention}四分之一{}給予{C:B4883C}無慈悲{}',
+                '的{C:white,X:mult}X倍數{}，若該牌為{C:attention}#2#{}',
                 '則給予{C:B4883C}無慈悲{C:white,X:mult}X#3#{}，隨後',
                 '將其摧毀，回合結束後重置',
                 '{C:inactive}（目前為{C:white,X:mult}X#1#{C:inactive}倍數）{}'
@@ -383,8 +381,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3c'] = {
             name = '青翠藤蔓',
             text = {
-                '每張得分牌',
-                '永久獲得{C:white,X:mult}X#1#{}倍數'
+                '每張{C:attention}計分牌{}永久',
+                '獲得{C:white,X:mult}X#1#{}倍數'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4c'] = {
@@ -448,7 +446,7 @@ local descriptions = {
             name = '歸來',
             text = {
                 '得分後將{C:attention}第一張{}',
-                '得分牌抽回手牌中'
+                '得分牌返回手牌'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
@@ -463,10 +461,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '每回合{C:attention}第一次{}出牌中所有得分的牌',
+                '每回合{C:attention}最後一次{}出牌中所有得分的牌',
                 '將在得分後被摧毀，同時{C:B4883C}死神之手{}',
                 '獲得這些牌相應{C:dark_edition}加強{}與{C:dark_edition}版本{}提供的',
-                '{C:chips}籌碼{}，{C:mult}倍數{}，{C:white,X:mult}X倍數{}，或返還相應',
+                '{C:chips}籌碼{}、{C:mult}倍數{}、{C:white,X:mult}X倍數{}，或返還相應',
                 '{C:money}金錢{}，戰勝{C:attention}Boss盲注{}後重置其{C:white,X:mult}X倍數{}',
                 '{C:inactive}（目前為{C:chips}+#1#{C:inactive}籌碼，{C:mult}+#2#{C:inactive}倍數，{X:mult,C:white}X#3#{C:inactive}倍數）{}'
             }

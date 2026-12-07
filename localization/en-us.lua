@@ -11,8 +11,8 @@ local descriptions = {
                 'Sell to {C:green}deactivate{} this',
                 'card, then {C:attention}shuffle{} it',
                 'into the deck with',
-                'its {C:dark_edition}edition{}, original',
-                '{C:dark_edition}enhancement{} and {C:attention}seal{}'
+                'its {C:dark_edition}Edition{}, original',
+                '{C:dark_edition}Enhancement{} and {C:attention}Seal{}'
             }
         },
 
@@ -101,10 +101,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8s'] = {
             name = 'All Kaboom',
             text = {
-                'All {C:attention}#1#s{}',
-                'played give {C:white,X:mult}X#2#{}',
-                'Mult when scored,',
-                'then destroy them'
+                'Played {C:attention}#1#s{}',
+                'give {C:white,X:mult}X#2#{} Mult',
+                'when scored, and',
+                'then destroyed'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9s'] = {
@@ -139,10 +139,10 @@ local descriptions = {
             name = 'Gorgon Whip',
             text = {
                 'Retrigger each scored',
-                'card in the {C:attention}first hand{} of',
-                'round {C:attention}#1#{} additional times,',
-                'then enhances them to',
-                '{C:attention}#2#s{} after scoring'
+                'card in the {C:attention}first hand{}',
+                'of round {C:attention}#1#{} additional',
+                'times, then enhances',
+                'them to {C:attention}#2#s{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
@@ -175,11 +175,11 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = "Rockin' Rock",
             text = {
-                'The {C:attention}first{} scored card',
-                'of every hand becomes',
-                '{C:attention}#1#{}; played',
-                '{C:attention}#1#s{} gives {C:white,X:mult}X#2#{}',
-                'Mult each when scored'
+                'The {C:attention}first{} played card',
+                'used in scoring becomes',
+                '{C:attention}#1#{}, and played',
+                '{C:attention}#1#s{} each give',
+                '{C:white,X:mult}X#2#{} Mult when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4h'] = {
@@ -203,21 +203,19 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6h'] = {
             name = 'The Zoo',
             text = {
-                'Gives each unenhanced',
-                'card played in the',
-                '{C:attention}first hand{} of round a',
-                'random {C:dark_edition}Enhancement{}',
+                'Unenhanced cards',
+                'played in the {C:attention}first{}',
+                '{C:attention}hand{} of round gain',
+                'an {C:dark_edition}Enhancement{}',
                 'when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_7h'] = {
             name = 'Chameleon',
             text = {
-                'All cards played in the',
-                '{C:attention}first hand{} of round become',
-                '{C:attention}#1#s{} when scored, and',
-                'gives {C:white,X:mult}X#2#{} Mult for each',
-                '{C:attention}#1#{} in your {C:attention}full deck{}',
+                'The {C:B4883C}Chameleon{} gains {C:white,X:mult}X#1#{}',
+                'Mult when each played',
+                '{C:attention}#2#{} is scored',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{}{C:inactive} Mult){}'
             }
         },
@@ -297,10 +295,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3d'] = {
             name = 'Marble Rumble',
             text = {
-                '{C:green}#1# in #2#{} chance to',
-                'enhance every played',
-                'card to {C:attention}#3#{}',
-                'when scored'
+                'Each played card have a',
+                '{C:green}#1# in #2#{} chance of becoming',
+                '{C:attention}#3#s{} when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4d'] = {
@@ -363,10 +360,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Td'] = {
             name = 'Unlucky Poky',
             text = {
-                '{C:attention}#1#s{} always',
-                'trigger their effects',
-                'when scored, then',
-                'they are destroyed'
+                'Played {C:attention}#1#s{}',
+                'always trigger their',
+                'effects when scored,',
+                'and then destroyed'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Jd'] = {
@@ -409,11 +406,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2c'] = {
             name = 'Metallical Parade',
             text = {
-                'All {C:attention}#1#s{} and',
-                '{C:attention}#2#s{} gain the',
+                'Held {C:attention}#1#s{} and',
+                '{C:attention}#2#s{} have the',
                 'effects of both',
-                '{C:enhanced}Enhancements{} when',
-                'holding in hand'
+                '{C:enhanced}Enhancements{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_3c'] = {
@@ -438,19 +434,18 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
             name = 'G Round',
             text = {
-                'All {C:attention}#1#s{}',
-                'played give {C:white,X:mult}X#2#{}',
-                'Mult when scored,',
-                'then destroy them'
+                'Played {C:attention}#1#s{}',
+                'give {C:white,X:mult}X#2#{} Mult',
+                'when scored, and',
+                'then destroyed'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_6c'] = {
             name = 'Shallow Blue',
             text = {
-                '{C:green}#1# in #2#{} chance to add',
-                '{C:dark_edition}Foil{} to every played',
-                'card when scored if',
-                'it has no edition'
+                'Played cards with no',
+                'edition have a {C:green}#1# in #2#{}',
+                'chance to gain {C:dark_edition}Foil{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_7c'] = {
@@ -458,34 +453,33 @@ local descriptions = {
             text = {
                 'Each played {C:attention}#1#{} gives',
                 '{C:white,X:mult}X#2#{} Mult when scored,',
-                'then destroy it'
+                'and then destroyed'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_8c'] = {
             name = 'Sinking Shadow',
             text = {
-                '{C:green}#1# in #2#{} chance to add',
-                '{C:dark_edition}Negative{} to every played',
-                'card when scored if it',
-                'has no edition'
+                'Played cards with no',
+                'edition have a {C:green}#1# in #2#{}',
+                'chance to gain {C:dark_edition}Negative{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9c'] = {
             name = 'Rising Light',
             text = {
-                '{C:green}#1# in #2#{} chance to add',
-                '{C:dark_edition}Polychrome{} to every',
-                'played card when scored',
-                'if it has no edition'
+                'Played cards with',
+                'no edition have a',
+                '{C:green}#1# in #2#{} chance to',
+                'gain {C:dark_edition}Polychrome{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Tc'] = {
             name = 'Million Volt',
             text = {
-                '{C:green}#1# in #2#{} chance to add',
-                '{C:dark_edition}Holographic{} to every',
-                'played card when scored',
-                'if it has no edition'
+                'Played cards with',
+                'no edition have a',
+                '{C:green}#1# in #2#{} chance to',
+                'gain {C:dark_edition}Holographic{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Jc'] = {
@@ -509,7 +503,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = "Reaper's Hand",
             text = {
-                'Destroy all scored cards in the {C:attention}first{}',
+                'Destroy all scored cards in the {C:attention}final{}',
                 "{C:attention}hand{} of round, and the {C:B4883C}Reaper's Hand{}",
                 'gains corresponding {C:chips}Chips{}, {C:mult}Mult{}, {C:white,X:mult}XMult{},',
                 'or returns {C:money}money{} from their {C:dark_edition}Editions{}',

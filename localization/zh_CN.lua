@@ -201,10 +201,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_7h'] = {
             name = '变色龙',
             text = {
-                '每回合{C:attention}第一次{}出牌中',
-                '所有计分牌变为{C:attention}#1#{}',
-                '{C:attention}完整牌组{}中的每张',
-                '{C:attention}#1#{}给予{C:white,X:mult}X#2#{}倍率',
+                '每张打出的{C:attention}#2#{}',
+                '计分时给予{C:B4883C}变色龙{}',
+                '{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -320,7 +319,7 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_8d'] = {
-            name = '红色迷宫',
+            name = '艳红迷宫',
             text = {
                 '每手牌计分前',
                 '互换{C:blue}筹码{}和{C:mult}倍率{}'
@@ -443,14 +442,14 @@ local descriptions = {
             text = {
                 '每张无版本的牌',
                 '都有{C:green}#1#/#2#{}概率在',
-                '计分时获得{C:dark_edition}全息{}'
+                '计分时获得{C:dark_edition}镭射{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Jc'] = {
             name = '归来',
             text = {
                 '计分后将{C:attention}第一张{}',
-                '计分牌抽回手牌中'
+                '计分牌返回手牌'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
@@ -465,10 +464,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '每回合{C:attention}第一次{}出牌中所有的计分牌',
+                '每回合{C:attention}最后一次{}出牌中所有的计分牌',
                 '将在计分后被摧毁，同时{C:B4883C}死神之手{}',
                 '获得这些牌相应{C:dark_edition}增强{}与{C:dark_edition}版本{}提供的',
-                '{C:chips}筹码{}，{C:mult}倍率{}，{C:white,X:mult}X倍率{}，或返还相应',
+                '{C:chips}筹码{}、{C:mult}倍率{}、{C:white,X:mult}X倍率{}，或返还相应',
                 '{C:money}金钱{}，击败{C:attention}Boss盲注{}后重置其{C:white,X:mult}X倍率{}',
                 '{C:inactive}（当前为{C:chips}+#1#{C:inactive}筹码，{C:mult}+#2#{C:inactive}倍率，{X:mult,C:white}X#3#{C:inactive}倍率）{}'
             }

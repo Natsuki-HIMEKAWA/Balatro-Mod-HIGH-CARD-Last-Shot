@@ -5,7 +5,6 @@ SMODS.Atlas({
 })
 
 local last_triggered_game, last_triggered_hand
-
 SMODS.Back({
     key = XPC_deck_key,
     atlas = 'XPCB',
@@ -54,7 +53,7 @@ SMODS.Back({
                 x = x,
                 key = key,
                 edition = edition,
-                original = { enhancement = enhancement, seal = seal }
+                original = {enhancement = enhancement, seal = seal}
             }
         end
 
