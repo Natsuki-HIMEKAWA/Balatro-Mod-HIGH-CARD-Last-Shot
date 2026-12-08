@@ -166,7 +166,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = '堅如磐石',
             text = {
-                '打出但不得分的牌',
+                '打出但{C:attention}不得分{}的牌',
                 '在出牌得分後',
                 '變為{C:attention}#1#{}'
             }
@@ -546,7 +546,6 @@ local misc = {
         k_shone = '閃耀！',
         k_charged = '儲能！',
         k_coming_home = '歸來！',
-        k_bounced = '彈出！',
         k_reaped = '收割！',
         k_revived = '復甦！',
         k_activated = '啟用！',

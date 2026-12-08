@@ -76,7 +76,7 @@ SMODS.current_mod.calculate = function(self, context)
 
     if context.end_of_round and context.main_eval then -- 5d Greatest Man
         for _, playing_card in ipairs(G.playing_cards) do
-            playing_card.Greatest_Man = nil
+            playing_card.ability.Greatest_Man = nil
         end
     end
 end
@@ -1778,12 +1778,12 @@ local XPC = {
                     if not scoring_card.REMOVED and not scoring_card.debuff and qualify(scored_card)
                     then
                         modifying_cards[#modifying_cards + 1] = scoring_card
-                        if scoring_card.Greatest_Man == nil then
-                            scoring_card.Greatest_Man = card.ability.extra.rank
+                        if scoring_card.ability.Greatest_Man == nil then
+                            scoring_card.ability.Greatest_Man = card.ability.extra.rank
                         else
                             local flag = false
                             if scoring_card.config.center.key == 'm_stone'
-                            or scoring_card:get_id() + scoring_card.Greatest_Man ~= 14 then
+                            or scoring_card:get_id() + scoring_card.ability.Greatest_Man ~= 14 then
                                 flag = true
                             else
                                 local ace = {
@@ -1796,10 +1796,10 @@ local XPC = {
                                 if ace:is_face() then flag = true end
                             end
                             if flag then
-                                scoring_card.Greatest_Man =
-                                scoring_card.Greatest_Man + card.ability.extra.rank
+                                scoring_card.ability.Greatest_Man =
+                                scoring_card.ability.Greatest_Man + card.ability.extra.rank
                             else
-                                scoring_card.Greatest_Man = 0
+                                scoring_card.ability.Greatest_Man = 0
                             end
                         end
                     end
@@ -1808,7 +1808,7 @@ local XPC = {
                 if #modifying_cards > 0 then
                     local message = false
                     for _, scoring_card in ipairs(modifying_cards) do
-                        if scoring_card.Greatest_Man ~= 0 then
+                        if scoring_card.ability.Greatest_Man ~= 0 then
                             message = true
                             break
                         end
@@ -2562,7 +2562,7 @@ local XPC = {
     C6 = {
         key = '6c',
         pos = {x=4,y=1},
-        config = {extra = {numerator = 1, denominator = 12}},
+        config = {extra = {numerator = 1, denominator = 6}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
@@ -2800,7 +2800,7 @@ local XPC = {
     CT = {
         key = 'Tc',
         pos = {x=8,y=1},
-        config = {extra = {numerator = 1, denominator = 15}},
+        config = {extra = {numerator = 1, denominator = 10}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
@@ -2972,7 +2972,7 @@ local XPC = {
                         card.ability.extra.message = false
                         return {
                             remove = true,
-                            message = localize('k_bounced'),
+                            message = localize('k_slain'),
                             colour = G.C.RED
                         }
                     else

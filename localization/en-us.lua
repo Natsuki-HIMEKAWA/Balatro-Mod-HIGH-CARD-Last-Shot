@@ -175,7 +175,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = "Rockin' Rock",
             text = {
-                'Played unscored cards',
+                'Played {C:attention}unscored{} cards',
                 'become {C:attention}#1#s{}',
                 'after the hand scores'
             }
@@ -442,7 +442,7 @@ local descriptions = {
             name = 'Shallow Blue',
             text = {
                 'Played cards with {C:attention}no{}',
-                '{C:attention}edition{} have a {C:green}#1# in #2#{}',
+                '{C:attention}Edition{} have a {C:green}#1# in #2#{}',
                 'chance to gain {C:dark_edition}Foil{}'
             }
         },
@@ -458,7 +458,7 @@ local descriptions = {
             name = 'Sinking Shadow',
             text = {
                 'Played cards with {C:attention}no{}',
-                '{C:attention}edition{} have a {C:green}#1# in #2#{}',
+                '{C:attention}Edition{} have a {C:green}#1# in #2#{}',
                 'chance to gain {C:dark_edition}Negative{}'
             }
         },
@@ -466,7 +466,7 @@ local descriptions = {
             name = 'Rising Light',
             text = {
                 'Played cards with',
-                '{C:attention}no edition{} have a',
+                '{C:attention}no Edition{} have a',
                 '{C:green}#1# in #2#{} chance to',
                 'gain {C:dark_edition}Polychrome{}'
             }
@@ -475,7 +475,7 @@ local descriptions = {
             name = 'Million Volt',
             text = {
                 'Played cards with',
-                '{C:attention}no edition{} have a',
+                '{C:attention}no Edition{} have a',
                 '{C:green}#1# in #2#{} chance to',
                 'gain {C:dark_edition}Holographic{}'
             }
@@ -589,7 +589,6 @@ local misc = {
         k_shone = 'Shone!',
         k_charged = 'Charged!',
         k_coming_home = 'Coming Home!',
-        k_bounced = 'Bounced!',
         k_reaped = 'Reaped!',
         k_revived = 'Revived!',
         k_activated = 'Activated!',

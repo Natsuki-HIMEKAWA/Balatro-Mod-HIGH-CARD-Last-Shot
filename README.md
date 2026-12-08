@@ -12,11 +12,6 @@
 - **Stone Card Logic** - Reveals the normally hidden base value of Stone Cards in a side tooltip.
 - **Vanilla Game Fix** - The included `lovely.toml` file fixes a vanilla game bug that prevents *Mr. Bones* from working when a Game Over is caused by running out of cards in your deck.
 
-## Download
-**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
-
-**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
-
 ## FAQ
 **Q:** What's the relationship between this mod and Ken Shi's *[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)* released on 2024?
 
@@ -37,6 +32,11 @@ For certain X-Playing Cards, their established names and abilities naturally sug
 These similarities arise from our similar interpretations of these cards, both mods have their own gameplay mechanics and implementation. It is our same goal to represent the original X-Playing Cards and their abilities as faithfully as possible while adapting them to *Balatro*'s gameplay.
 
 Reference: [The X-Playing Cards](https://highcard.fandom.com/wiki/The_X-Playing_Cards)
+
+## Download
+**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
+
+**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
 
 ## Compatibility
 The following versions have been tested with this mod:
@@ -95,14 +95,16 @@ Available languages:
 Contributions of additional language translations are also welcome.
 
 ## Bug Reports and Feedback
-If you encounter a bug or compatibility issue, please [open an Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues). When reporting a problem, include:
+If you encounter a bug or compatibility issue, please [open an Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues).
+
+For general discussion, questions, and suggestions, welcome to join the discussion in the [Discord forum thread](https://discord.com/channels/1116389027176787968/1572869871509831800).
+
+When reporting a problem, include:
 - *Balatro* version
 - Steamodded version
 - Lovely version
 - Steps to reproduce the issue
 - Relevant error logs, if available
-
-Suggestions for Joker balancing are also welcome.
 
 ## Contributing
 You may [submit a Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls) to propose changes for review. Please note that submitting a Pull Request does not grant permission to redistribute modified versions of this mod.
@@ -132,11 +134,6 @@ See [LICENSE](LICENSE.md#English) for the full terms.
 - **石头牌显示** — 在侧边提示框中显示石头牌隐藏的牌面花色与点数。
 - **原版游戏补丁** — 目录中的文件`lovely.toml`修复了原版《Balatro》游戏中“骷髅先生”无法在牌堆耗尽时挽救游戏的bug。
 
-## 下载方式
-**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
-
-**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
-
 ## 常见问题
 **问：** 本Mod与Ken-Shi于2024年发布的《[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)》有什么关系？
 
@@ -159,6 +156,11 @@ See [LICENSE](LICENSE.md#English) for the full terms.
 这些相似之处源于双方对同一原作卡牌对象相似的理解与解释，两者拥有各自的核心玩法机制与具体实现方式，目标均是在适配《Balatro》游戏机制的同时尽可能忠实地还原原作X-扑克牌的设定与能力。
 
 参考：[The X-Playing Cards](https://highcard.fandom.com/wiki/The_X-Playing_Cards)
+
+## 下载方式
+**GitHub:** https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/releases
+
+**Thunderstore:** https://thunderstore.io/c/balatro/p/Natsuki_HIMEKAWA/HIGH_CARD_Last_Shot/
 
 ## 兼容性
 以下配置已完成测试：
@@ -216,14 +218,16 @@ HIGH_CARD/
 欢迎参与贡献其他语言的本地化翻译。
 
 ## 问题反馈与建议
-如果你遇到Bug或兼容性问题，请[提交Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues)。反馈时请尽可能提供以下信息：
+如果你遇到Bug或兼容性问题，请[提交Issue](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/issues)。
+
+欢迎加入[Discord论坛帖子](https://discord.com/channels/1116389027176787968/1572869871509831800)参与讨论、发表疑问或提出建议。
+
+反馈时请尽可能提供以下信息：
 - Balatro版本
 - Steamodded版本
 - Lovely注入器版本
 - 问题的复现步骤
 - 相关错误日志（如有）
-
-欢迎有关小丑牌平衡性调整的建议。
 
 ## 参与贡献
 你可以[提交Pull Request](https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot/pulls)以供项目维护者审查，但不代表如若此做将获得修改本Mod并重新发布的许可。

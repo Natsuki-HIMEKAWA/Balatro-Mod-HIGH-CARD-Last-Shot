@@ -8,10 +8,10 @@ local descriptions = {
         XPC = {
             name = 'X-扑克牌',
             text = {
-            '出售此牌以将其{C:green}停用{}',
-            '随后向牌组中{C:attention}洗入{}一张',
-            '同{C:dark_edition}版本{}、带有原{C:dark_edition}增强{}',
-            '及{C:attention}蜡封{}的相应扑克牌'
+                '出售此牌以将其{C:green}停用{}',
+                '随后向牌组中{C:attention}洗入{}一张',
+                '同{C:dark_edition}版本{}、带有原{C:dark_edition}增强{}',
+                '及{C:attention}蜡封{}的相应扑克牌'
             }
         },
 
@@ -167,7 +167,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = '坚如磐石',
             text = {
-                '打出而不计分的牌',
+                '打出而{C:attention}不计分{}的牌',
                 '在出牌计分后',
                 '变为{C:attention}#1#{}'
             }
@@ -549,7 +549,6 @@ local misc = {
         k_shone = '闪耀！',
         k_charged = '充能！',
         k_coming_home = '归来！',
-        k_bounced = '弹出！',
         k_reaped = '收割！',
         k_revived = '复苏！',
         k_activated = '激活！',

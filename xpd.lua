@@ -83,7 +83,7 @@ SMODS.Back({
                     immediate = true
                 })
                 if joker then
-                    joker.ability.original = G.GAME.current_round.XPC.original
+                    joker.ability.original = copy_table(G.GAME.current_round.XPC.original)
                     joker:start_materialize()
                 end
                 G.GAME.current_round.XPC = nil
