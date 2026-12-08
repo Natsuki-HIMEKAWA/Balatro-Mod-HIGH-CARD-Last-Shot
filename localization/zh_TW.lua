@@ -20,8 +20,8 @@ local descriptions = {
             text = {'{V:1}#1#{}、{V:2}#2#{}'}
         },
 
-        [HIGH_CARD_prefix ..'_cloned'] = {
-            name = '克隆',
+        [HIGH_CARD_prefix ..'_counterfeit'] = {
+            name = '贋品',
             text = {
                 '回合結束時或',
                 '得分後{C:red}自毀{}'
@@ -166,10 +166,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = '堅如磐石',
             text = {
-                '每次出牌中{C:attention}第一張{}',
-                '得分牌變為{C:attention}#1#{}',
-                '每張得分的{C:attention}#1#{}',
-                '給予{C:white,X:mult}X#2#{}倍數'
+                '打出但不得分的牌',
+                '在出牌得分後',
+                '變為{C:attention}#1#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4h'] = {
@@ -178,7 +177,7 @@ local descriptions = {
                 '若回合的{C:attention}第一次{}',
                 '出牌只有{C:attention}1{}張牌',
                 '則向手牌中加入',
-                '該牌的{C:attention}#1#{}個{C:attention}克隆{}'
+                '其{C:attention}#1#{}個{C:808080}贋品{C:attention}複製{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5h'] = {
@@ -193,7 +192,7 @@ local descriptions = {
             name = '動物園',
             text = {
                 '每回合{C:attention}第一次{}出牌中',
-                '每張無加強的{C:attention}得分牌{}',
+                '每張{C:attention}無加強{}的{C:attention}得分牌{}',
                 '隨機獲得一種{C:dark_edition}加強{}'
             }
         },
@@ -216,8 +215,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = '超凡天才',
             text = {
-                '回合結束時，每張',
-                '{C:attention}牌堆{}中剩餘的牌給予',
+                '回合結束時，{C:attention}牌堆{}中',
+                '每{C:attention}#3#{}張剩餘的牌給予',
                 '{C:B4883C}超凡天才{}{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
@@ -251,8 +250,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kh'] = {
             name = '完美雄性',
             text = {
-                '所有得分的{C:attention}#2#{}和{C:attention}#3#{}',
-                '獲得{C:attention}#1#{}'
+                '所有得分的{C:attention}#1#{}和{C:attention}#2#{}',
+                '獲得{C:attention}#3#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
@@ -344,8 +343,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Jd'] = {
             name = '五感之外',
             text = {
-                '所有打出{C:attention}5{}張牌的',
-                '{C:attention}#1#{}牌型均視為{C:attention}#2#{}'
+                '打出{C:attention}5{}張牌的',
+                '{C:attention}#1#{}視為{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qd'] = {
@@ -373,7 +372,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2c'] = {
             name = '剛韌金屬',
             text = {
-                '所有{C:attention}#1#{}和{C:attention}#2#{}',
+                '{C:attention}#1#{}和{C:attention}#2#{}',
                 '在手中同時具有',
                 '這兩種{C:dark_edition}加強{}的效果'
             }
@@ -405,7 +404,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6c'] = {
             name = '淡藍波濤',
             text = {
-                '每張無版本的牌',
+                '每張{C:attention}無版本{}的牌',
                 '都有{C:green}#1#/#2#{}機率在',
                 '得分時獲得{C:dark_edition}銀箔{}'
             }
@@ -421,7 +420,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8c'] = {
             name = '沈淪暗影',
             text = {
-                '每張無版本的牌',
+                '每張{C:attention}無版本{}的牌',
                 '都有{C:green}#1#/#2#{}機率在',
                 '得分時獲得{C:dark_edition}負片{}'
             }
@@ -429,7 +428,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9c'] = {
             name = '初升光明',
             text = {
-                '每張無版本的牌',
+                '每張{C:attention}無版本{}的牌',
                 '都有{C:green}#1#/#2#{}機率在',
                 '得分時獲得{C:dark_edition}彩色{}'
             }
@@ -437,7 +436,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Tc'] = {
             name = '百萬伏特',
             text = {
-                '每張無版本的牌',
+                '每張{C:attention}無版本{}的牌',
                 '都有{C:green}#1#/#2#{}機率在',
                 '得分時獲得{C:dark_edition}全像{}'
             }
@@ -493,7 +492,7 @@ local descriptions = {
 
 local misc = {
     labels = {
-        [HIGH_CARD_prefix ..'_cloned'] = '克隆',
+        [HIGH_CARD_prefix ..'_counterfeit'] = '贋品',
         [(HIGH_CARD_prefix ..'_XPC'):lower()] = 'X-撲克牌'
     },
     collabs = {
@@ -526,7 +525,6 @@ local misc = {
         k_transform = '變形！',
         k_induce = '誘導！',
         k_dance = '起舞！',
-        k_sonic_boom = '音爆！',
         k_fortified = '強化！',
         k_faceless = '變臉！',
         k_vitrified = '玻化！',
@@ -548,7 +546,7 @@ local misc = {
         k_shone = '閃耀！',
         k_charged = '儲能！',
         k_coming_home = '歸來！',
-        k_defeated = '戰勝！',
+        k_bounced = '彈出！',
         k_reaped = '收割！',
         k_revived = '復甦！',
         k_activated = '啟用！',

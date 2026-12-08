@@ -21,8 +21,8 @@ local descriptions = {
             text = {'{V:1}#1#{}, {V:2}#2#{}'}
         },
 
-        [HIGH_CARD_prefix ..'_cloned'] = {
-            name = 'Cloned',
+        [HIGH_CARD_prefix ..'_counterfeit'] = {
+            name = 'Counterfeit',
             text = {
                 '{C:red}Self-destructs{} at',
                 'the end of round',
@@ -65,7 +65,7 @@ local descriptions = {
             text = {
                 'The {C:B4883C}Clear Lance{} gains',
                 '{C:white,X:mult}X#1#{} Mult if played hand',
-                'contains {C:attention}#2#{}',
+                'contains a {C:attention}#2#{}',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
@@ -110,10 +110,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9s'] = {
             name = 'Mohism',
             text = {
-                'Prevent {C:red}Death{} if scored',
-                '{C:chips}Chips{} are at least {C:attention}#1#%{}',
-                'of the required amount,',
-                'and have {C:green}#2# in #3#{} chance',
+                'Prevents {C:red}Death{} if chips',
+                'scored are at least',
+                '{C:attention}#1#%{} of required chips,',
+                'and has a {C:green}#2# in #3#{} chance',
                 'to disable the effect',
                 'of each {C:attention}Boss Blind{}'
             }
@@ -123,7 +123,7 @@ local descriptions = {
             text = {
                 'The {C:B4883C}Honest Straight{}',
                 'gains {C:white,X:mult}X#1#{} Mult if played',
-                'hand contains {C:attention}#2#{}',
+                'hand contains a {C:attention}#2#{}',
                 '{C:inactive}(Currently {X:mult,C:white}X#3#{}{C:inactive} Mult){}'
             }
         },
@@ -175,20 +175,18 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3h'] = {
             name = "Rockin' Rock",
             text = {
-                'The {C:attention}first{} played card',
-                'used in scoring becomes',
-                '{C:attention}#1#{}, and played',
-                '{C:attention}#1#s{} each give',
-                '{C:white,X:mult}X#2#{} Mult when scored'
+                'Played unscored cards',
+                'become {C:attention}#1#s{}',
+                'after the hand scores'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4h'] = {
             name = 'Agent S',
             text = {
-                'If the {C:attention}first hand{}',
-                'of round has only',
-                '{C:attention}1{} card, add {C:attention}#1#{} {C:attention}Clones{}',
-                'of it to hand'
+                'If the {C:attention}first hand{} of',
+                'round has only {C:attention}1{} card,',
+                'add {C:attention}#1# {C:808080}Counterfeit{}',
+                'copies of it to hand'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5h'] = {
@@ -203,7 +201,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6h'] = {
             name = 'The Zoo',
             text = {
-                'Unenhanced cards',
+                '{C:attention}Unenhanced{} cards',
                 'played in the {C:attention}first{}',
                 '{C:attention}hand{} of round gain',
                 'an {C:dark_edition}Enhancement{}',
@@ -230,9 +228,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = 'Marvelous Genius',
             text = {
-                'The {C:B4883C}Marvelous Genius{}',
-                'gains {C:white,X:mult}X#1#{} Mult for each',
-                'remaining card in {C:attention}deck{}',
+                'The {C:B4883C}Marvelous Genius{} gains',
+                '{C:white,X:mult}X#1#{} Mult for every',
+                '{C:attention}#3#{} cards remaining in {C:attention}deck{}',
                 'at the end of round',
                 '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
             }
@@ -242,16 +240,16 @@ local descriptions = {
             text = {
                 'The {C:B4883C}Sensitive Sense{}',
                 'gains {C:white,X:mult}X#1#{} Mult if played',
-                'hand contains {C:attention}#2#{}',
+                'hand contains a {C:attention}#2#{}',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Jh'] = {
             name = 'Sky Dancer',
             text = {
-                'Upgrade a {C:attention}poker hand{}',
+                'Upgrade a {C:attention}poker hand{} by',
                 '{C:attention}#1#{} additional level after',
-                'using the corresponding',
+                'using its corresponding',
                 '{C:planet}Planet{} Card'
             }
         },
@@ -267,9 +265,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kh'] = {
             name = 'Masculine Parfait',
             text = {
-                'Add {C:attention}#1#s{} to all',
-                'played {C:attention}#2#s{} and',
-                '{C:attention}#3#s{} when scored'
+                'Played {C:attention}#1#s{} and {C:attention}#2#s{}',
+                'each gain a {C:attention}#3#{}',
+                'when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
@@ -443,8 +441,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6c'] = {
             name = 'Shallow Blue',
             text = {
-                'Played cards with no',
-                'edition have a {C:green}#1# in #2#{}',
+                'Played cards with {C:attention}no{}',
+                '{C:attention}edition{} have a {C:green}#1# in #2#{}',
                 'chance to gain {C:dark_edition}Foil{}'
             }
         },
@@ -459,8 +457,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8c'] = {
             name = 'Sinking Shadow',
             text = {
-                'Played cards with no',
-                'edition have a {C:green}#1# in #2#{}',
+                'Played cards with {C:attention}no{}',
+                '{C:attention}edition{} have a {C:green}#1# in #2#{}',
                 'chance to gain {C:dark_edition}Negative{}'
             }
         },
@@ -468,7 +466,7 @@ local descriptions = {
             name = 'Rising Light',
             text = {
                 'Played cards with',
-                'no edition have a',
+                '{C:attention}no edition{} have a',
                 '{C:green}#1# in #2#{} chance to',
                 'gain {C:dark_edition}Polychrome{}'
             }
@@ -477,7 +475,7 @@ local descriptions = {
             name = 'Million Volt',
             text = {
                 'Played cards with',
-                'no edition have a',
+                '{C:attention}no edition{} have a',
                 '{C:green}#1# in #2#{} chance to',
                 'gain {C:dark_edition}Holographic{}'
             }
@@ -537,7 +535,7 @@ local descriptions = {
 
 local misc = {
     labels = {
-        [HIGH_CARD_prefix ..'_cloned'] = 'Cloned',
+        [HIGH_CARD_prefix ..'_counterfeit'] = 'Counterfeit',
         [(HIGH_CARD_prefix ..'_XPC'):lower()] = 'X-Playing Card'
     },
     collabs = {
@@ -570,7 +568,6 @@ local misc = {
         k_transform = 'Transform!',
         k_induce = 'Induce!',
         k_dance = 'Dance!',
-        k_sonic_boom = 'Sonic Boom!',
         k_fortified = 'Fortified!',
         k_faceless = 'Faceless!',
         k_vitrified = 'Vitrified!',
@@ -592,7 +589,7 @@ local misc = {
         k_shone = 'Shone!',
         k_charged = 'Charged!',
         k_coming_home = 'Coming Home!',
-        k_defeated = 'Defeated!',
+        k_bounced = 'Bounced!',
         k_reaped = 'Reaped!',
         k_revived = 'Revived!',
         k_activated = 'Activated!',

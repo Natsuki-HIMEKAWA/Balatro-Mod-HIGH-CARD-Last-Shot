@@ -18,15 +18,15 @@ SMODS.Rarity({
 })
 
 SMODS.Atlas({
-    key = 'cloned',
-    path = 'st_cloned.png',
+    key = 'counterfeit',
+    path = 'st_counterfeit.png',
     px = 71, py = 95
 })
 
 SMODS.Sticker({
-    key = 'cloned',
-    atlas = 'cloned',
-    badge_colour = HEX('AF2C32'),
+    key = 'counterfeit',
+    atlas = 'counterfeit',
+    badge_colour = HEX('808080'),
     default_compat = false,
     rate = 0
 })
@@ -50,21 +50,27 @@ local rank_to_name = function(rank)
 end
 
 SMODS.current_mod.calculate = function(self, context)
+    if context.hand_drawn then -- As Love and Peace
+        for _, playing_card in ipairs(G.playing_cards or {}) do
+            playing_card.ability.Love_and_Peace = nil
+        end
+    end
+
     do -- 4h Agent S
         if context.destroying_card and context.cardarea == G.play
         and context.destroy_card and context.destroy_card.ability
-        and context.destroy_card.ability.cloned then
+        and context.destroy_card.ability.counterfeit then
             return {remove = true}
         end
 
         if context.end_of_round and context.main_eval then
-            local clones = {}
+            local counterfeits = {}
             for _, playing_card in ipairs(G.playing_cards) do
-                if playing_card.ability.cloned then
-                    clones[#clones + 1] = playing_card
+                if playing_card.ability.counterfeit then
+                    counterfeits[#counterfeits + 1] = playing_card
                 end
             end
-            SMODS.destroy_cards(clones)
+            SMODS.destroy_cards(counterfeits)
         end
     end
 
@@ -220,7 +226,7 @@ local XPC = {
                             {message = localize('k_loaded')}
                         )
                     end
-                    G.GAME.current_round.Neo_New_Nambu = 'Loaded'
+                    G.GAME.current_round.Neo_New_Nambu = true
                 end
             end
             
@@ -470,7 +476,8 @@ local XPC = {
                     return {
                         card = card,
                         level_up = card.ability.extra.basic_level,
-                        message = localize('k_level_up_ex')
+                        message = localize('k_level_up_ex'),
+                        colour = G.C.EXTRA
                     }
                 end
             end
@@ -720,13 +727,13 @@ local XPC = {
                 end
 
                 if context.after and G.GAME.current_round.hands_played == 0 then
-                    local changed_cards = {}
+                    local modifying_cards = {}
 
-                    for _, scored_card in ipairs(context.scoring_hand) do
-                        changed_cards[#changed_cards + 1] = scored_card
+                    for _, scoring_card in ipairs(context.scoring_hand) do
+                        modifying_cards[#modifying_cards + 1] = scoring_card
                     end
 
-                    if #changed_cards > 0 then
+                    if #modifying_cards > 0 then
                         return {
                             message = localize('k_petrified'),
                             colour = G.C.GREY,
@@ -734,14 +741,14 @@ local XPC = {
                                 G.E_MANAGER:add_event(Event({
                                     trigger = 'immediate',
                                     func = function()
-                                        for _, scored_card in ipairs(changed_cards) do
-                                            if not (scored_card.REMOVED or scored_card.debuff) then
-                                                scored_card:set_ability(
+                                        for _, scoring_card in ipairs(modifying_cards) do
+                                            if not (scored_card.REMOVED or scoring_card.debuff) then
+                                                scoring_card:set_ability(
                                                     G.P_CENTERS[card.ability.extra.enhancement],
                                                     false, true
                                                 )
-                                                scored_card:set_sprites(nil, scored_card.config.card)
-                                                scored_card:juice_up()
+                                                scoring_card:set_sprites(nil, scoring_card.config.card)
+                                                scoring_card:juice_up()
                                             end
                                         end
                                         return true
@@ -793,18 +800,18 @@ local XPC = {
             if context.before then
                 local enhancing_cards = {}
 
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card:get_id() == card.ability.extra.rank
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card:get_id() == card.ability.extra.rank
                     then
-                        scored_card:set_ability(
+                        scoring_card:set_ability(
                             G.P_CENTERS[card.ability.extra.enhancement],
                             false, true
                         )
-                        table.insert(enhancing_cards, scored_card)
+                        table.insert(enhancing_cards, scoring_card)
 
                         G.E_MANAGER:add_event(Event({
                             func = function()
-                                scored_card:juice_up()
+                                scoring_card:juice_up()
                                 return true
                             end
                         }))
@@ -846,10 +853,6 @@ local XPC = {
                 end
 
                 if context.hand_drawn then
-                    for _, playing_card in ipairs(G.playing_cards or {}) do
-                        playing_card.ability.Love_and_Peace = nil
-                    end
-
                     local forced = false
                     for _, playing_card in ipairs(G.hand.cards) do
                         if playing_card.ability.forced_selection then
@@ -973,38 +976,45 @@ local XPC = {
     },
 
     H3 = {
+        blueprint_compat = false,
+
         key = '3h',
         pos = {x=1,y=0},
-        config = {extra = {enhancement = 'm_stone', x_mult = 1.5}},
+        config = {extra = {enhancement = 'm_stone'}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement]
             return {vars = {
-                localize({type = 'name_text', set = 'Enhanced',
-                    key = card.ability.extra.enhancement}),
-                card.ability.extra.x_mult
+                localize({
+                    type = 'name_text', set = 'Enhanced',
+                    key = card.ability.extra.enhancement
+                }),
             }}
         end,
 
         calculate = function(self,card,context)
-            if not context.blueprint then
-                if context.selling_self then
-                    restore(card)
+            if context.selling_self then
+                restore(card)
+            end
+
+            if context.after then
+                local modifying_cards = {}
+
+                for _, playing_card in ipairs(context.full_hand) do
+                    local flag = true
+                    for _, scoring_card in ipairs(context.scoring_hand) do
+                        if scoring_card == playing_card then
+                            flag = false
+                            break
+                        end
+                    end
+                    if flag then
+                        modifying_cards[#modifying_cards + 1] = playing_card
+                    end
                 end
 
-                if context.before then
-                    if not context.scoring_hand[1].debuff then
-                        context.scoring_hand[1]:set_ability(
-                        G.P_CENTERS[card.ability.extra.enhancement],
-                        false, true)
-                        G.E_MANAGER:add_event(Event({
-                            func = function()
-                                context.scoring_hand[1]:juice_up()
-                                return true
-                            end
-                        }))
-                    end
+                if #modifying_cards > 0 then
                     return {
                         message = localize('k_petrified'),
                         colour = G.C.GREY,
@@ -1012,25 +1022,22 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 trigger = 'immediate',
                                 func = function()
-                                    context.scoring_hand[1]:set_sprites(
-                                    nil, context.scoring_hand[1].config.card
-                                    )
+                                    for _, unscored_card in ipairs(modifying_cards) do
+                                        if not (unscored_card.REMOVED or unscored_card.debuff) then
+                                            unscored_card:set_ability(
+                                                G.P_CENTERS[card.ability.extra.enhancement],
+                                                false, true
+                                            )
+                                            unscored_card:set_sprites(nil, unscored_card.config.card)
+                                            unscored_card:juice_up()
+                                        end
+                                    end
                                     return true
                                 end
                             }))
                         end
                     }
                 end
-            end
-
-            if context.individual and context.cardarea == G.play
-            and context.other_card.config.center.key == card.ability.extra.enhancement
-            then
-                return {
-                    x_mult = card.ability.extra.x_mult,
-                    colour = G.C.MULT,
-                    card = card
-                }
             end
         end
     },
@@ -1043,7 +1050,7 @@ local XPC = {
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = {
-                key = HIGH_CARD_prefix ..'_cloned',
+                key = HIGH_CARD_prefix ..'_counterfeit',
                 set = 'Other',
             }
             return {vars = {card.ability.extra.duplicates}}
@@ -1061,21 +1068,21 @@ local XPC = {
                 for count = 1, card.ability.extra.duplicates do
                     G.playing_card = (G.playing_card and G.playing_card + 1) or 1
                     
-                    local clone = copy_card(context.full_hand[1], nil, nil, G.playing_card)
-                    clone.ability.cloned = true
+                    local counterfeit = copy_card(context.full_hand[1], nil, nil, G.playing_card)
+                    counterfeit.ability.counterfeit = true
 
-                    clone:add_sticker(HIGH_CARD_prefix ..'_cloned', true)
-                    clone:add_to_deck()
+                    counterfeit:add_sticker(HIGH_CARD_prefix ..'_counterfeit', true)
+                    counterfeit:add_to_deck()
 
                     G.deck.config.card_limit = G.deck.config.card_limit + 1
                     
-                    table.insert(G.playing_cards, clone)
-                    G.hand:emplace(clone)
-                    clone.states.visible = nil
+                    table.insert(G.playing_cards, counterfeit)
+                    G.hand:emplace(counterfeit)
+                    counterfeit.states.visible = nil
 
                     G.E_MANAGER:add_event(Event({
                         func = function()
-                            clone:start_materialize()
+                            counterfeit:start_materialize()
                             return true
                         end
                     }))
@@ -1148,17 +1155,17 @@ local XPC = {
 
             if context.before and G.GAME.current_round.hands_played == 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card.config.center.key == 'c_base' then
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card.config.center.key == 'c_base' then
                         message = true
                         local enhancement = pseudorandom_element(
                             G.P_CENTER_POOLS['Enhanced'],
                             pseudoseed('The Zoo')
                         )
-                        scored_card:set_ability(enhancement, false, true)
+                        scoring_card:set_ability(enhancement, false, true)
                         G.E_MANAGER:add_event(Event({
                             func = function()
-                                scored_card:juice_up()
+                                scoring_card:juice_up()
                                 return true
                             end
                         }))
@@ -1237,25 +1244,25 @@ local XPC = {
             end
 
             if context.initial_scoring_step then
-                if context.scoring_hand[1].config.center.key == 'm_stone' then
-                    return end
+                if context.scoring_hand[1].config.center.key == 'm_stone'
+                then return end
 
-                local changed_cards = {}
+                local modifying_cards = {}
                 local suit = context.scoring_hand[1].base.suit
 
                 if not suit then return end
 
                 for index = 2, #context.scoring_hand do
-                    local scored_card = context.scoring_hand[index]
-                    if not scored_card.debuff and scored_card.config.center.key ~= 'm_stone' then
+                    local scoring_card = context.scoring_hand[index]
+                    if not scoring_card.debuff and scoring_card.config.center.key ~= 'm_stone' then
                         local converts = SMODS.change_base(scored_card, suit, nil, true)
                         if converts then
-                            table.insert(changed_cards, scored_card)
+                            table.insert(modifying_cards, scoring_card)
                         end
                     end
                 end
 
-                if changed_cards and next(changed_cards) then
+                if #modifying_cards > 0 then
                     return {
                         message = localize('k_induce'),
                         colour = G.C.EXTRA,
@@ -1263,9 +1270,9 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 trigger = 'immediate',
                                 func = function()
-                                    for _, scored_card in ipairs(changed_cards) do
-                                        scored_card:set_sprites(nil, scored_card.config.card)
-                                        scored_card:juice_up()
+                                    for _, scoring_card in ipairs(modifying_cards) do
+                                        scoring_card:set_sprites(nil, scoring_card.config.card)
+                                        scoring_card:juice_up()
                                     end
                                     return true
                                 end
@@ -1280,13 +1287,14 @@ local XPC = {
     H9 = {
         key = '9h',
         pos = {x=7,y=0},
-        config = {extra = {x_mult_add = 0.01, x_mult = 1}},
+        config = {extra = {x_mult_add = 0.01, x_mult = 1, count = 2}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             return {vars = {
                 card.ability.extra.x_mult_add,
-                card.ability.extra.x_mult
+                card.ability.extra.x_mult,
+                card.ability.extra.count
             }}
         end,
 
@@ -1297,8 +1305,8 @@ local XPC = {
                 end
 
                 if context.end_of_round and context.cardarea == G.jokers then
-                    card.ability.extra.x_mult =
-                    card.ability.extra.x_mult + card.ability.extra.x_mult_add * #G.deck.cards
+                    card.ability.extra.x_mult = card.ability.extra.x_mult +
+                    card.ability.extra.x_mult_add * math.floor(#G.deck.cards / card.ability.extra.count)
                     return {
                         message = localize({
                             type = 'variable',
@@ -1433,7 +1441,7 @@ local XPC = {
                     card.ability.extra.x_mult = 
                     card.ability.extra.x_mult + card.ability.extra.x_mult_add
                     return {
-                        message = localize('k_sonic_boom'),
+                        message = localize('k_upgrade_ex'),
                         colour = G.C.EXTRA,
                         card = card
                     }
@@ -1457,13 +1465,9 @@ local XPC = {
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = {key = card.ability.extra.seal, set = 'Other'}
             return {vars = {
-                localize({
-                    type = 'name_text',
-                    set = 'Other',
-                    key = card.ability.extra.seal
-                }),
                 localize(rank_to_name(card.ability.extra.ranks[1]), 'ranks'),
                 localize(rank_to_name(card.ability.extra.ranks[2]), 'ranks'),
+                localize({type = 'name_text', set = 'Other', key = card.ability.extra.seal}),
             }}
         end,
 
@@ -1473,14 +1477,14 @@ local XPC = {
             end
 
             if context.initial_scoring_step and context.cardarea == G.jokers then
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and contains(
-                        scored_card:get_id(), card.ability.extra.ranks
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and contains(
+                        scoring_card:get_id(), card.ability.extra.ranks
                     ) then
-                        scored_card:set_seal('Red', true, true)
+                        scoring_card:set_seal('Red', true, true)
                         G.E_MANAGER:add_event(Event({
                             func = function()
-                                scored_card:juice_up()
+                                scoring_card:juice_up()
                                 return true
                             end}))
                         card.ability.extra.message = true
@@ -1556,15 +1560,15 @@ local XPC = {
             end
 
             if context.after then
-                local changed_cards = {}
-                for _, scored_card in pairs(context.scoring_hand) do
-                    if not scored_card.REMOVED and not scored_card.debuff
-                    and scored_card.config.center.key ~= 'm_stone' then
-                        changed_cards[#changed_cards + 1] = scored_card
+                local modifying_cards = {}
+                for _, scoring_card in pairs(context.scoring_hand) do
+                    if not scoring_card.REMOVED and not scoring_card.debuff
+                    and scoring_card.config.center.key ~= 'm_stone' then
+                        modifying_cards[#modifying_cards + 1] = scoring_card
                     end
                 end
 
-                if #changed_cards > 0 then
+                if #modifying_cards > 0 then
                     return {
                         message = localize('k_faceless'),
                         colour = G.C.EXTRA,
@@ -1572,16 +1576,16 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 trigger = 'immediate',
                                 func = function()
-                                    for _, scored_card in ipairs(changed_cards) do
-                                        if not scored_card.REMOVED and not scored_card.debuff then
+                                    for _, scoring_card in ipairs(modifying_cards) do
+                                        if not scoring_card.REMOVED and not scoring_card.debuff then
                                             SMODS.change_base(
-                                                scored_card,
+                                                scoring_card,
                                                 card.ability.extra.suit,
                                                 card.ability.extra.rank,
                                                 true
                                             )
-                                            scored_card:set_sprites(nil, scored_card.config.card)
-                                            scored_card:juice_up()
+                                            scoring_card:set_sprites(nil, scoring_card.config.card)
+                                            scoring_card:juice_up()
                                         end
                                     end
                                     return true
@@ -1672,20 +1676,20 @@ local XPC = {
 
             if context.before and context.scoring_hand and #context.scoring_hand > 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and SMODS.pseudorandom_probability(
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and SMODS.pseudorandom_probability(
                         card, 'Marble Rumble',
                         card.ability.extra.numerator,
                         card.ability.extra.denominator
                     ) then
-                        scored_card:set_ability(
+                        scoring_card:set_ability(
                             G.P_CENTERS[card.ability.extra.enhancement],
                             false, true
                         )
                         message = true
                         G.E_MANAGER:add_event(Event({
                             func = function()
-                                scored_card:juice_up()
+                                scoring_card:juice_up()
                                 return true
                             end
                         }))
@@ -1769,17 +1773,17 @@ local XPC = {
                 return card:is_face() or card:get_id() >=2 and card:get_id() <= 10
             end
             if context.after then
-                local changed_cards = {}
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.REMOVED and not scored_card.debuff and qualify(scored_card)
+                local modifying_cards = {}
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.REMOVED and not scoring_card.debuff and qualify(scored_card)
                     then
-                        changed_cards[#changed_cards + 1] = scored_card
-                        if scored_card.Greatest_Man == nil then
-                            scored_card.Greatest_Man = card.ability.extra.rank
+                        modifying_cards[#modifying_cards + 1] = scoring_card
+                        if scoring_card.Greatest_Man == nil then
+                            scoring_card.Greatest_Man = card.ability.extra.rank
                         else
                             local flag = false
-                            if scored_card.config.center.key == 'm_stone'
-                            or scored_card:get_id() + scored_card.Greatest_Man ~= 14 then
+                            if scoring_card.config.center.key == 'm_stone'
+                            or scoring_card:get_id() + scoring_card.Greatest_Man ~= 14 then
                                 flag = true
                             else
                                 local ace = {
@@ -1792,19 +1796,19 @@ local XPC = {
                                 if ace:is_face() then flag = true end
                             end
                             if flag then
-                                scored_card.Greatest_Man =
-                                scored_card.Greatest_Man + card.ability.extra.rank
+                                scoring_card.Greatest_Man =
+                                scoring_card.Greatest_Man + card.ability.extra.rank
                             else
-                                scored_card.Greatest_Man = 0
+                                scoring_card.Greatest_Man = 0
                             end
                         end
                     end
                 end
 
-                if #changed_cards > 0 then
+                if #modifying_cards > 0 then
                     local message = false
-                    for _, scored_card in ipairs(changed_cards) do
-                        if scored_card.Greatest_Man ~= 0 then
+                    for _, scoring_card in ipairs(modifying_cards) do
+                        if scoring_card.Greatest_Man ~= 0 then
                             message = true
                             break
                         end
@@ -1817,14 +1821,14 @@ local XPC = {
                                 G.E_MANAGER:add_event(Event({
                                     trigger = 'immediate',
                                     func = function()
-                                        for _, scored_card in ipairs(changed_cards) do
-                                            if not scored_card.REMOVED and not scored_card.debuff
+                                        for _, scoring_card in ipairs(modifying_cards) do
+                                            if not scoring_card.REMOVED and not scoring_card.debuff
                                             and qualify(scored_card) then
                                                 SMODS.modify_rank(
-                                                    scored_card, card.ability.extra.rank, true
+                                                    scoring_card, card.ability.extra.rank, true
                                                 )
-                                                scored_card:set_sprites(nil, scored_card.config.card)
-                                                scored_card:juice_up()
+                                                scoring_card:set_sprites(nil, scoring_card.config.card)
+                                                scoring_card:juice_up()
                                                 message = true
                                             end
                                         end
@@ -2583,14 +2587,14 @@ local XPC = {
 
             if context.before and context.scoring_hand and #context.scoring_hand > 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card.edition == nil then
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card.edition == nil then
                         if SMODS.pseudorandom_probability(
                             card, 'Shallow Blue',
                             card.ability.extra.numerator,
                             card.ability.extra.denominator
                         ) then
-                            scored_card:set_edition(
+                            scoring_card:set_edition(
                                 {foil = true},
                                 true, true, true
                             )
@@ -2598,7 +2602,7 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 func = function()
                                     play_sound('foil1', 1.2, 0.4)
-                                    scored_card:juice_up(1, 0.5)
+                                    scoring_card:juice_up(1, 0.5)
                                     return true
                                 end
                             }))
@@ -2610,7 +2614,7 @@ local XPC = {
                     return{
                         message = localize('k_submerged'),
                         colour = G.C.EXTRA,
-                        card = scored_card
+                        card = scoring_card
                     }
                 end
             end
@@ -2697,14 +2701,14 @@ local XPC = {
 
             if context.before and context.scoring_hand and #context.scoring_hand > 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card.edition == nil then
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card.edition == nil then
                         if SMODS.pseudorandom_probability(
                             card, 'Sinking Shadow',
                             card.ability.extra.numerator,
                             card.ability.extra.denominator
                         ) then
-                            scored_card:set_edition(
+                            scoring_card:set_edition(
                                 {negative = true},
                                 true, true, true
                             )
@@ -2712,7 +2716,7 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 func = function()
                                     play_sound('negative', 1.5, 0.4)
-                                    scored_card:juice_up(1, 0.5)
+                                    scoring_card:juice_up(1, 0.5)
                                     return true
                                 end
                             }))
@@ -2724,7 +2728,7 @@ local XPC = {
                     return{
                         message = localize('k_sunk'),
                         colour = G.C.EXTRA,
-                        card = scored_card
+                        card = scoring_card
                     }
                 end
             end
@@ -2759,14 +2763,14 @@ local XPC = {
 
             if context.before and context.scoring_hand and #context.scoring_hand > 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card.edition == nil then
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card.edition == nil then
                         if SMODS.pseudorandom_probability(
                             card, 'Rising Light',
                             card.ability.extra.numerator,
                             card.ability.extra.denominator
                         ) then
-                            scored_card:set_edition(
+                            scoring_card:set_edition(
                                 {polychrome = true},
                                 true, true, true
                             )
@@ -2774,7 +2778,7 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 func = function()
                                     play_sound('polychrome1', 1.2, 0.7)
-                                    scored_card:juice_up(1, 0.5)
+                                    scoring_card:juice_up(1, 0.5)
                                     return true
                                 end
                             }))
@@ -2786,7 +2790,7 @@ local XPC = {
                     return{
                         message = localize('k_shone'),
                         colour = G.C.EXTRA,
-                        card = scored_card
+                        card = scoring_card
                     }
                 end
             end
@@ -2821,14 +2825,14 @@ local XPC = {
 
             if context.before and context.scoring_hand and #context.scoring_hand > 0 then
                 local message = false
-                for _, scored_card in ipairs(context.scoring_hand) do
-                    if not scored_card.debuff and scored_card.edition == nil then
+                for _, scoring_card in ipairs(context.scoring_hand) do
+                    if not scoring_card.debuff and scoring_card.edition == nil then
                         if SMODS.pseudorandom_probability(
                             card, 'Million Volt',
                             card.ability.extra.numerator,
                             card.ability.extra.denominator
                         ) then
-                            scored_card:set_edition(
+                            scoring_card:set_edition(
                                 {holo = true},
                                 true, true, true
                             )
@@ -2836,7 +2840,7 @@ local XPC = {
                             G.E_MANAGER:add_event(Event({
                                 func = function()
                                     play_sound('holo1', 1.2 * 1.58, 0.4)
-                                    scored_card:juice_up(1, 0.5)
+                                    scoring_card:juice_up(1, 0.5)
                                     return true
                                 end
                             }))
@@ -2848,7 +2852,7 @@ local XPC = {
                     return{
                         message = localize('k_charged'),
                         colour = G.C.EXTRA,
-                        card = scored_card
+                        card = scoring_card
                     }
                 end
             end
@@ -2870,12 +2874,12 @@ local XPC = {
             end
 
             local it = 1
-            for _, scored_card in ipairs(G.play.cards) do
-                if scored_card ~= target
-                and not (scored_card.shattered or scored_card.destroyed) then
+            for _, scoring_card in ipairs(G.play.cards) do
+                if scoring_card ~= target
+                and not (scored_card.shattered or scoring_card.destroyed) then
                     draw_card(
                         G.play, G.discard, it * 100 / #G.play.cards,
-                        'down', false, scored_card
+                        'down', false, scoring_card
                     )
                     it = it + 1
                 end
@@ -2968,7 +2972,7 @@ local XPC = {
                         card.ability.extra.message = false
                         return {
                             remove = true,
-                            message = localize('k_defeated'),
+                            message = localize('k_bounced'),
                             colour = G.C.RED
                         }
                     else
@@ -3017,9 +3021,9 @@ local XPC = {
                     local x_mult = 1
                     local money = 0
 
-                    local scored_card = context.destroy_card
-                    local enhancement = scored_card.config.center.key
-                    local edition = scored_card.edition or {}
+                    local scoring_card = context.destroy_card
+                    local enhancement = scoring_card.config.center.key
+                    local edition = scoring_card.edition or {}
 
                     if enhancement ~= 'c_base' then
                         if enhancement == 'm_lucky' then
@@ -3043,7 +3047,7 @@ local XPC = {
                         end
                     end
 
-                    local edition = scored_card.edition or {}
+                    local edition = scoring_card.edition or {}
 
                     chips = chips + (edition.chips or 0)
                     mult = mult + (edition.mult or 0)
