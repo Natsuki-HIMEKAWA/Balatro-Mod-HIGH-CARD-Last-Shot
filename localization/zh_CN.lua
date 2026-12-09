@@ -193,7 +193,7 @@ local descriptions = {
             name = '动物园',
             text = {
                 '每回合{C:attention}第一次{}出牌中',
-                '每张{C:attention}无增强{}的{C:attention}计分牌{}在',
+                '每张{C:attention}无增强{}的牌在',
                 '计分时随机获得一种{C:dark_edition}增强{}'
             }
         },
@@ -209,7 +209,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '信息素',
             text = {
-                '将所有计分牌的花色',
+                '打出的牌计分时花色',
                 '转变为本次出牌中',
                 '{C:attention}第一张{}计分牌的花色'
             }
@@ -253,16 +253,16 @@ local descriptions = {
             name = '完美雄性',
             text = {
                 '所有打出的',
-                '{C:attention}#1#{}和{C:attention}#2#{}在计分时',
+                '{C:attention}#1#{}和{C:attention}#2#{}计分时',
                 '获得{C:attention}#3#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
             name = '千人千面',
             text = {
-                '所有打出的牌在',
-                '计分后变为{V:1}#2#{}{C:attention}#1#{}',
-                '{s:0.8}每回合卡牌都会变动'
+                '打出的牌计分后',
+                '变为{V:1}#2#{}{C:attention}#1#{}',
+                '{s:0.8}每回合牌面都会变动'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
@@ -295,7 +295,7 @@ local descriptions = {
             name = '最强人类',
             text = {
                 '所有打出的{C:attention}#1#{}',
-                '和{C:attention}#2#{}在计分后',
+                '和{C:attention}#2#{}计分后',
                 '提高{C:attention}#3#{}级点数'
             }
         },

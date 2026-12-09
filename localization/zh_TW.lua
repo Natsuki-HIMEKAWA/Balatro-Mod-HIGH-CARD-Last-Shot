@@ -192,7 +192,7 @@ local descriptions = {
             name = '動物園',
             text = {
                 '每回合{C:attention}第一次{}出牌中',
-                '每張{C:attention}無加強{}的{C:attention}得分牌{}',
+                '每張{C:attention}無加強{}的牌得分時',
                 '隨機獲得一種{C:dark_edition}加強{}'
             }
         },
@@ -207,7 +207,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '費洛蒙',
             text = {
-                '將所有得分牌的花色',
+                '打出的牌得分時花色',
                 '轉變為本次出牌中',
                 '{C:attention}第一張{}得分牌的花色'
             }
@@ -257,8 +257,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
             name = '千人千面',
             text = {
-                '所有打出的牌在',
-                '得分後變為{V:1}#2#{}{C:attention}#1#{}',
+                '打出的牌得分後',
+                '變為{V:1}#2#{}{C:attention}#1#{}',
                 '{s:0.8}每個回合牌都會變'
             }
         },

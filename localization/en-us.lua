@@ -220,9 +220,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = 'Mun Pheromone Mun',
             text = {
-                'Converts all scored cards',
-                'into the same suit as',
-                'the {C:attention}first{} card scored'
+                'Converts played cards to',
+                'the same suit as the {C:attention}first{}',
+                'scoring card when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
@@ -273,7 +273,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
             name = 'Faceless',
             text = {
-                'All played cards become',
+                'Played cards become',
                 '{C:attention}#1#{} of {V:1}#2#{}',
                 'after scoring',
                 '{s:0.8}Card changes every round{}'
@@ -310,7 +310,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5d'] = {
             name = 'Greatest Man',
             text = {
-                'All played {C:attention}#1#{}',
+                'Played {C:attention}#1#{}',
                 'and {C:attention}#2#{}',
                 'increase ranks by {C:attention}#3#{}',
                 'after scoring'

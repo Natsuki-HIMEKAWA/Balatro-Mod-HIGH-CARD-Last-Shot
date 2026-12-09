@@ -50,7 +50,7 @@ local rank_to_name = function(rank)
 end
 
 SMODS.current_mod.calculate = function(self, context)
-    if context.hand_drawn then -- As Love and Peace
+    if context.setting_blind then -- As Love and Peace
         for _, playing_card in ipairs(G.playing_cards or {}) do
             playing_card.ability.Love_and_Peace = nil
         end
@@ -59,14 +59,14 @@ SMODS.current_mod.calculate = function(self, context)
     do -- 4h Agent S
         if context.destroying_card and context.cardarea == G.play
         and context.destroy_card and context.destroy_card.ability
-        and context.destroy_card.ability.counterfeit then
+        and context.destroy_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
             return {remove = true}
         end
 
         if context.end_of_round and context.main_eval then
             local counterfeits = {}
             for _, playing_card in ipairs(G.playing_cards) do
-                if playing_card.ability.counterfeit then
+                if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
                     counterfeits[#counterfeits + 1] = playing_card
                 end
             end
@@ -934,37 +934,32 @@ local XPC = {
         end,
 
         remove_from_deck = function(self, card, from_debuff)
-            local extra = card.ability.extra
-            local applied = extra.applied or 0
+            local applied = card.ability.extra.applied or 0
             if G.hand and applied ~= 0 then
                 G.hand:change_size(-applied)
             end
-            extra.applied = 0
+            card.ability.extra.applied = 0
         end,
 
         update = function(self, card, dt)
-            if not G.hand or not G.GAME or not G.jokers
-            or card.area ~= G.jokers then
-                return
-            end
+            if not G.hand or not G.GAME or not G.jokers or card.area ~= G.jokers
+            then return end
 
-            local extra = card.ability.extra
-            local money = G.GAME.dollars or 0
-            local money_per_size = extra.money_per_size
-            local max_bonus = extra.max_bonus
             local target = math.min(
-                math.max(0, math.floor(money / money_per_size)),
-                max_bonus
+                math.max(0, math.floor(
+                    (G.GAME.dollars or 0) / card.ability.extra.money_per_size)
+                ),
+                card.ability.extra.max_bonus
             )
             if card.debuff then
                 target = 0
             end
 
-            local applied = extra.applied or 0
+            local applied = card.ability.extra.applied or 0
             local diff = target - applied
             if diff ~= 0 then
                 G.hand:change_size(diff)
-                extra.applied = target
+                card.ability.extra.applied = target
             end
         end,
 
@@ -1069,7 +1064,6 @@ local XPC = {
                     G.playing_card = (G.playing_card and G.playing_card + 1) or 1
                     
                     local counterfeit = copy_card(context.full_hand[1], nil, nil, G.playing_card)
-                    counterfeit.ability.counterfeit = true
 
                     counterfeit:add_sticker(HIGH_CARD_prefix ..'_counterfeit', true)
                     counterfeit:add_to_deck()
@@ -1255,7 +1249,7 @@ local XPC = {
                 for index = 2, #context.scoring_hand do
                     local scoring_card = context.scoring_hand[index]
                     if not scoring_card.debuff and scoring_card.config.center.key ~= 'm_stone' then
-                        local converts = SMODS.change_base(scored_card, suit, nil, true)
+                        local converts = SMODS.change_base(scoring_card, suit, nil, true)
                         if converts then
                             table.insert(modifying_cards, scoring_card)
                         end
@@ -1441,7 +1435,11 @@ local XPC = {
                     card.ability.extra.x_mult = 
                     card.ability.extra.x_mult + card.ability.extra.x_mult_add
                     return {
-                        message = localize('k_upgrade_ex'),
+                        message = localize({
+                            type = 'variable',
+                            key = 'a_xmult',
+                            vars = {card.ability.extra.x_mult}
+                        }),
                         colour = G.C.EXTRA,
                         card = card
                     }
@@ -1449,7 +1447,7 @@ local XPC = {
             end
 
             if context.joker_main then
-                return { x_mult = card.ability.extra.x_mult }
+                return {x_mult = card.ability.extra.x_mult}
             end
         end
     },
@@ -1601,7 +1599,7 @@ local XPC = {
     D2 = {
         key = '2d',
         pos = {x=0,y=2},
-        config = {extra = {x_mult_add = 0.25, x_mult = 1, seals = {}}},
+        config = {extra = {x_mult_add = 0.2, x_mult = 1, seals = {}}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -1751,14 +1749,14 @@ local XPC = {
     D5 = {
         key = '5d',
         pos = {x=3,y=2},
-        config = {extra = {rank = 1}},
+        config = {extra = {increase = 1}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
             return {vars = {
                 localize('k_face_cards'),
                 localize('k_numbered_cards'),
-                card.ability.extra.rank
+                card.ability.extra.increase
             }}
         end,
 
@@ -1770,7 +1768,7 @@ local XPC = {
             end
 
             local qualify = function(card)
-                return card:is_face() or card:get_id() >=2 and card:get_id() <= 10
+                return card:is_face() or card:get_id() >= 2 and card:get_id() <= 10
             end
             if context.after then
                 local modifying_cards = {}
@@ -1779,7 +1777,7 @@ local XPC = {
                     then
                         modifying_cards[#modifying_cards + 1] = scoring_card
                         if scoring_card.ability.Greatest_Man == nil then
-                            scoring_card.ability.Greatest_Man = card.ability.extra.rank
+                            scoring_card.ability.Greatest_Man = card.ability.extra.increase
                         else
                             local flag = false
                             if scoring_card.config.center.key == 'm_stone'
@@ -1797,7 +1795,7 @@ local XPC = {
                             end
                             if flag then
                                 scoring_card.ability.Greatest_Man =
-                                scoring_card.ability.Greatest_Man + card.ability.extra.rank
+                                scoring_card.ability.Greatest_Man + card.ability.extra.increase
                             else
                                 scoring_card.ability.Greatest_Man = 0
                             end
@@ -1825,7 +1823,7 @@ local XPC = {
                                             if not scoring_card.REMOVED and not scoring_card.debuff
                                             and qualify(scored_card) then
                                                 SMODS.modify_rank(
-                                                    scoring_card, card.ability.extra.rank, true
+                                                    scoring_card, card.ability.extra.increase, true
                                                 )
                                                 scoring_card:set_sprites(nil, scoring_card.config.card)
                                                 scoring_card:juice_up()
@@ -2093,8 +2091,8 @@ local XPC = {
             if not context.evaluate_poker_hand
             then return end
 
-            if context.scoring_name ~= 'Four of a Kind'
-                or not context.full_hand or #context.full_hand ~= 5
+            if not context.full_hand
+            or context.scoring_name ~= 'Four of a Kind' or #context.full_hand ~= 5
             then return end
 
             local poker_hands = context.poker_hands or {}
