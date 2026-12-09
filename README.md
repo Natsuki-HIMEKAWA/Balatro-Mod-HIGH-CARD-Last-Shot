@@ -12,6 +12,8 @@
 - **Stone Card Logic** - Reveals the normally hidden base value of Stone Cards in a side tooltip.
 - **Vanilla Game Fix** - The included `lovely.toml` file fixes a vanilla game bug that prevents *Mr. Bones* from working when a Game Over is caused by running out of cards in your deck.
 
+Learn more in the [Balatro Mod Wiki](https://balatromods.miraheze.org/wiki/HIGH_CARD:_Last_Shot).
+
 ## FAQ
 **Q:** What's the relationship between this mod and Ken Shi's *[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)* released on 2024?
 
@@ -41,7 +43,7 @@ Reference: [The X-Playing Cards](https://highcard.fandom.com/wiki/The_X-Playing_
 ## Compatibility
 The following versions have been tested with this mod:
 - **Balatro:** `v1.0.1o-full`
-- **Steamodded (SMODS):** `v26.1002.0`
+- **Steamodded:** `v26.1002.0`
 - **Lovely Injector:** `v0.10.0`
 - **Operating System:** Windows 11
 
@@ -49,7 +51,7 @@ Other versions may work, but have not necessarily been tested.
 
 ## Requirements
 - [Balatro](https://store.steampowered.com/app/2379780/Balatro/) `v1.0.1o-full`
-- [Steamodded (SMODS)](https://github.com/Steamodded/smods) `v26.1002.0`
+- [Steamodded](https://github.com/Steamodded/smods) `v26.1002.0`
 - [Lovely Injector](https://github.com/ethangreen-dev/lovely-injector) `v0.10.0`
 
 Install Steamodded and Lovely separately before installing this mod.
@@ -133,6 +135,8 @@ See [LICENSE](LICENSE.md#English) for the full terms.
 - **新牌面** — 新增一套可在“定制牌组”中选用的牌面。
 - **石头牌显示** — 在侧边提示框中显示石头牌隐藏的牌面花色与点数。
 - **原版游戏补丁** — 目录中的文件`lovely.toml`修复了原版《Balatro》游戏中“骷髅先生”无法在牌堆耗尽时挽救游戏的bug。
+
+详见[Balatro Mod Wiki](https://balatromods.miraheze.org/wiki/HIGH_CARD:_Last_Shot)。
 
 ## 常见问题
 **问：** 本Mod与Ken-Shi于2024年发布的《[High Card Mod](https://github.com/Ken-Shi/Balatro_HighCardMod)》有什么关系？
