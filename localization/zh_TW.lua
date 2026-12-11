@@ -68,11 +68,12 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
-            name = '緻密重錘',
+            name = '貫頂鉅錘',
             text = {
-                '得分後摧毀所有',
-                '得分的{C:attention}#1#{}，每張給予',
-                '{C:B4883C}緻密重錘{}{C:white,X:mult}X#2#{}倍數',
+                '每張打出的{C:attention}#1#{}',
+                '得分時，{C:B4883C}貫頂鉅錘{}',
+                '獲得{C:white,X:mult}X#2#{}倍數',
+                '隨後將其摧毀',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -199,8 +200,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_7h'] = {
             name = '變色龍',
             text = {
-                '每張得分的{C:attention}#2#{}',
-                '給予{C:B4883C}變色龍{C:white,X:mult}X#1#{}倍數',
+                '每張打出的{C:attention}#2#{}',
+                '得分時，{C:B4883C}變色龍{}',
+                '獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -215,10 +217,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = '超凡天才',
             text = {
-                '回合結束時，{C:attention}牌堆{}中',
-                '每{C:attention}#3#{}張剩餘的牌給予',
-                '{C:B4883C}超凡天才{}{C:white,X:mult}X#1#{}倍數',
-                '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
+                '打出{C:attention}5{}張牌的',
+                '{C:attention}#1#{}視為{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Th'] = {
@@ -265,9 +265,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = '心有靈犀',
             text = {
-                '打出得分的牌中每種',
-                '不同類型的封蠟章給予',
-                '{C:B4883C}心有靈犀{C:white,X:mult}X#1#{}倍數',
+                '打出得分的牌中',
+                '每種類型的{C:attention}封蠟章{}',
+                '使{C:B4883C}心有靈犀{}',
+                '獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
         },
@@ -324,11 +325,11 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
             name = '無慈悲',
             text = {
-                '將每回合{C:attention}第一張{}得分的牌',
-                '點數的{C:attention}四分之一{}給予{C:B4883C}無慈悲{}',
-                '的{C:white,X:mult}X倍數{}，若該牌為{C:attention}#2#{}',
-                '則給予{C:B4883C}無慈悲{C:white,X:mult}X#3#{}，隨後',
-                '將其摧毀，回合結束後重置',
+                '摧毀每回合{C:attention}第一張{}得分的牌',
+                '若其不為{C:attention}#2#{}則{C:B4883C}無慈悲{}',
+                '獲得等于其點數{C:attention}四分之一{}的',
+                '{C:white,X:mult}X倍數{}，否則獲得{C:white,X:mult}X#3#{}倍數',
+                '回合結束後重置',
                 '{C:inactive}（目前為{C:white,X:mult}X#1#{C:inactive}倍數）{}'
             }
         },
@@ -387,10 +388,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_4c'] = {
             name = '振翼疾風',
             text = {
-                '每手牌得分後',
-                '將剩餘除{C:attention}#1#{}',
-                '和{C:attention}#2#{}之外的',
-                '所有手牌{C:attention}洗入{}牌堆'
+                '回合結束時，{C:attention}牌堆{}中',
+                '每有{C:attention}#3#{}張剩餘的牌',
+                '{C:B4883C}振翼疾風{}獲得{C:white,X:mult}X#1#{}倍數',
+                '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
@@ -451,20 +452,21 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = '角鬥士',
             text = {
-                '得分後摧毀所有',
-                '得分的{C:attention}#1#{}，每張',
-                '給予{C:B4883C}角鬥士{}{C:white,X:mult}X#2#{}倍數',
+                '每張打出的{C:attention}#1#{}',
+                '得分時，{C:B4883C}角鬥士{}',
+                '獲得{C:white,X:mult}X#2#{}倍數',
+                '隨後將其摧毀',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '每回合{C:attention}最後一次{}出牌中所有得分的牌',
-                '將在得分後被摧毀，同時{C:B4883C}死神之手{}',
-                '獲得這些牌相應{C:dark_edition}加強{}與{C:dark_edition}版本{}提供的',
-                '{C:chips}籌碼{}、{C:mult}倍數{}、{C:white,X:mult}X倍數{}，或返還相應',
-                '{C:money}金錢{}，戰勝{C:attention}Boss盲注{}後重置其{C:white,X:mult}X倍數{}',
+                '摧毀每回合{C:attention}最後一次{}出牌中得分的牌',
+                '同時{C:B4883C}死神之手{}獲得這些牌具有的',
+                '{C:dark_edition}加強{}與{C:dark_edition}版本{}所給予的相應{C:chips}籌碼{}、',
+                '{C:mult}倍數{}、{C:white,X:mult}X倍數{}，或給予相應{C:money}金錢{}',
+                '戰勝{C:attention}Boss盲注{}後重置{C:white,X:mult}X倍數{}',
                 '{C:inactive}（目前為{C:chips}+#1#{C:inactive}籌碼，{C:mult}+#2#{C:inactive}倍數，{X:mult,C:white}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -538,7 +540,6 @@ local misc = {
         k_ready_sl = '由左至右抽牌',
         k_ready_pl = '由左至右抽牌，先抽第一行',
         k_drawn = '牌已抽完',
-        k_blown = '吹散！',
         k_crumbled = '粉碎！',
         k_submerged = '淹沒！',
         k_burnt = '燃燒！',

@@ -742,7 +742,7 @@ local XPC = {
                                     trigger = 'immediate',
                                     func = function()
                                         for _, scoring_card in ipairs(modifying_cards) do
-                                            if not (scored_card.REMOVED or scoring_card.debuff) then
+                                            if not (scoring_card.REMOVED or scoring_card.debuff) then
                                                 scoring_card:set_ability(
                                                     G.P_CENTERS[card.ability.extra.enhancement],
                                                     false, true
@@ -1279,41 +1279,46 @@ local XPC = {
     },
 
     H9 = {
+        blueprint_compat = false,
+
         key = '9h',
         pos = {x=7,y=0},
-        config = {extra = {x_mult_add = 0.01, x_mult = 1, count = 2}},
+        config = {},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             return {vars = {
-                card.ability.extra.x_mult_add,
-                card.ability.extra.x_mult,
-                card.ability.extra.count
+                localize('Two Pair', 'poker_hands'),
+                localize('Full House', 'poker_hands')
             }}
         end,
 
-        calculate =  function(self, card, context)
-            if not context.blueprint then
-                if context.selling_self then
-                    restore(card)
-                end
-
-                if context.end_of_round and context.cardarea == G.jokers then
-                    card.ability.extra.x_mult = card.ability.extra.x_mult +
-                    card.ability.extra.x_mult_add * math.floor(#G.deck.cards / card.ability.extra.count)
-                    return {
-                        message = localize({
-                            type = 'variable',
-                            key = 'a_xmult',
-                            vars = {card.ability.extra.x_mult}
-                        }),
-                        colour = G.C.EXTRA
-                    }
-                end
+        calculate = function(self,card,context)
+            if context.selling_self then
+                restore(card)
             end
 
-            if context.joker_main then
-                return {x_mult = card.ability.extra.x_mult}
+            if context.evaluate_poker_hand then
+                if not context.full_hand or #context.full_hand ~= 5
+                or not contains(context.scoring_name, {'Two Pair', 'Flush'})
+                then return end
+
+                local poker_hands = context.poker_hands or {}
+
+                if poker_hands['Two Pair'] and next(poker_hands['Two Pair']) then
+                    for i = #context.scoring_hand, 1, -1 do
+                        context.scoring_hand[i] = nil
+                    end
+                    for i = 1, #context.full_hand do
+                        context.scoring_hand[i] = context.full_hand[i]
+                    end
+
+                    if poker_hands['Flush'] and next(poker_hands['Flush']) then
+                        return {replace_scoring_name = 'Flush House'}
+                    else 
+                        return {replace_scoring_name = 'Full House'}
+                    end
+                end
             end
         end
     },
@@ -1773,7 +1778,7 @@ local XPC = {
             if context.after then
                 local modifying_cards = {}
                 for _, scoring_card in ipairs(context.scoring_hand) do
-                    if not scoring_card.REMOVED and not scoring_card.debuff and qualify(scored_card)
+                    if not scoring_card.REMOVED and not scoring_card.debuff and qualify(scoring_card)
                     then
                         modifying_cards[#modifying_cards + 1] = scoring_card
                         if scoring_card.ability.Greatest_Man == nil then
@@ -1821,7 +1826,7 @@ local XPC = {
                                     func = function()
                                         for _, scoring_card in ipairs(modifying_cards) do
                                             if not scoring_card.REMOVED and not scoring_card.debuff
-                                            and qualify(scored_card) then
+                                            and qualify(scoring_card) then
                                                 SMODS.modify_rank(
                                                     scoring_card, card.ability.extra.increase, true
                                                 )
@@ -1978,7 +1983,7 @@ local XPC = {
             return {vars = {
                 card.ability.extra.x_mult,
                 localize({type = 'name_text', set = 'Enhanced', key = 'm_stone'}),
-                1 /4
+                1 / 4
             }}
         end,
 
@@ -2091,11 +2096,20 @@ local XPC = {
             if not context.evaluate_poker_hand
             then return end
 
-            if not context.full_hand
-            or context.scoring_name ~= 'Four of a Kind' or #context.full_hand ~= 5
+            if not context.full_hand or #context.full_hand ~= 5
+            or context.scoring_name ~= 'Four of a Kind'
             then return end
 
             local poker_hands = context.poker_hands or {}
+
+            if context.scoring_hand then
+                for i = #context.scoring_hand, 1, -1 do
+                    context.scoring_hand[i] = nil
+                end
+                for i = 1, #context.full_hand do
+                    context.scoring_hand[i] = context.full_hand[i]
+                end
+            end
 
             if poker_hands['Flush'] and next(poker_hands['Flush']) then
                 return {replace_scoring_name = 'Flush Five'}
@@ -2424,79 +2438,41 @@ local XPC = {
     },
 
     C4 = {
-        blueprint_compat = false,
-
         key = '4c',
         pos = {x=2,y=1},
-        config = {extra = {enhancements = {'m_steel','m_gold'}}},
+        config = {extra = {x_mult_add = 0.01, x_mult = 1, count = 2}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
-            local vars = {}
-            for i = 1, #card.ability.extra.enhancements do
-                info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancements[i]]
-                vars[#vars + 1] = localize({
-                    type = 'name_text', set = 'Enhanced',
-                    key = card.ability.extra.enhancements[i]
-                })
-            end
-            return {vars = vars}
+            return {vars = {
+                card.ability.extra.x_mult_add,
+                card.ability.extra.x_mult,
+                card.ability.extra.count
+            }}
         end,
 
-        calculate = function(self,card,context)
-            if context.selling_self then
-                restore(card)
+        calculate =  function(self, card, context)
+            if not context.blueprint then
+                if context.selling_self then
+                    restore(card)
+                end
+
+                if context.end_of_round and context.cardarea == G.jokers then
+                    card.ability.extra.x_mult = card.ability.extra.x_mult +
+                    card.ability.extra.x_mult_add * math.floor(#G.deck.cards / card.ability.extra.count)
+                    return {
+                        message = localize({
+                            type = 'variable',
+                            key = 'a_xmult',
+                            vars = {card.ability.extra.x_mult}
+                        }),
+                        colour = G.C.EXTRA
+                    }
+                end
             end
 
-            if context.after and context.cardarea == G.jokers
-            and G.deck and G.hand and G.GAME and G.GAME.blind
-            then
-                local blind = G.GAME.blind
-                G.E_MANAGER:add_event(Event({
-                    trigger = 'after',
-                    func = function()
-                        if G.GAME
-                        and G.GAME.blind == blind and G.GAME.chips < blind.chips
-                        and G.GAME.current_round.hands_left > 0
-                        and G.deck and G.hand and #G.hand.cards > 0
-                        then
-                            card_eval_status_text(
-                                card, 'extra', nil, nil, nil,
-                                {
-                                    message = localize('k_blown'),
-                                    colour = G.C.GREEN
-                                }
-                            )
-
-                            local cards = {}
-                            for index = 1, #G.hand.cards do
-                                local hand_card = G.hand.cards[index]
-                                if not contains(
-                                    hand_card.config.center.key,
-                                    card.ability.extra.enhancements
-                                )
-                                then
-                                    cards[#cards + 1] = hand_card
-                                end
-                            end
-
-                            for _, hand_card in pairs(cards) do
-                                draw_card(G.hand, G.deck, 50, 'up', nil, hand_card)
-                            end
-
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'after',
-                                func = function()
-                                    if G.deck and #G.deck.cards > 1 then
-                                        G.deck:shuffle()
-                                    end
-                                    return true
-                                end
-                            }))
-                        end
-                        return true
-                    end
-                }))
+            if context.joker_main then
+                return {x_mult = card.ability.extra.x_mult}
             end
         end
     },
@@ -2874,7 +2850,7 @@ local XPC = {
             local it = 1
             for _, scoring_card in ipairs(G.play.cards) do
                 if scoring_card ~= target
-                and not (scored_card.shattered or scoring_card.destroyed) then
+                and not (scoring_card.shattered or scoring_card.destroyed) then
                     draw_card(
                         G.play, G.discard, it * 100 / #G.play.cards,
                         'down', false, scoring_card

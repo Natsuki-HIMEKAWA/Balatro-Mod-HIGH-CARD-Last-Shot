@@ -34,8 +34,8 @@ SMODS.Back({
 
             local rank = x.base.value
             if rank == '10' then rank = 'T'
-            else rank = rank:sub(1, 1) end
-            local suit = x.base.suit:sub(1, 1):lower()
+            else rank = rank:sub(1,1) end
+            local suit = x.base.suit:sub(1,1):lower()
 
             local key = 'j_'.. HIGH_CARD_prefix ..'_'.. rank .. suit
 

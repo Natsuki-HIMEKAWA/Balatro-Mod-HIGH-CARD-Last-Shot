@@ -72,10 +72,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
             name = 'Brain Buster',
             text = {
-                'Destroy each played {C:attention}#1#{}',
-                'after scoring, and the',
-                '{C:B4883C}Brain Buster{} gains {X:mult,C:white}X#2#{}',
-                'Mult for each of them',
+                'The {C:B4883C}Brain Buster{} gains',
+                '{X:mult,C:white}X#2#{} Mult when each',
+                'played {C:attention}#1#{} is scored,',
+                'then destroy it',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
@@ -228,11 +228,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = 'Marvelous Genius',
             text = {
-                'The {C:B4883C}Marvelous Genius{} gains',
-                '{C:white,X:mult}X#1#{} Mult for every',
-                '{C:attention}#3#{} cards remaining in {C:attention}deck{}',
-                'at the end of round',
-                '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
+                '{C:attention}#1#{} played with ',
+                'exactly {C:attention}5{} cards is',
+                'treated as a {C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Th'] = {
@@ -367,9 +365,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Jd'] = {
             name = 'Out of 5',
             text = {
-                'All {C:attention}#1#{}',
+                '{C:attention}#1#{}',
                 'played with exactly',
-                '{C:attention}5{} cards are treated',
+                '{C:attention}5{} cards is treated',
                 'as {C:attention}#2#{}'
             }
         },
@@ -415,18 +413,17 @@ local descriptions = {
             text = {
                 'Every played {C:attention}card{}',
                 'permanently gains',
-                '{C:white,X:red}X#1#{} Mult when scored'
+                '{C:white,X:mult}X#1#{} Mult when scored'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4c'] = {
             name = 'Wing Wind',
             text = {
-                '{C:attention}Shuffle{} all remaining',
-                'cards in hand except',
-                'for {C:attention}#1#s{} and',
-                '{C:attention}#2#s{} into the',
-                'deck after each',
-                'played hand scores', 
+                'The {C:B4883C}Wing Wind{} gains',
+                '{C:white,X:mult}X#1#{} Mult for every {C:attention}#3#{}',
+                'cards remaining in {C:attention}deck{}',
+                'at the end of round',
+                '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
@@ -483,7 +480,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Jc'] = {
             name = 'Coming Home',
             text = {
-                'Return the {C:attention}first{}',
+                'Returns the {C:attention}first{}',
                 'scored card to',
                 'hand after scoring'
             }
@@ -491,22 +488,22 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = 'Gladiator',
             text = {
-                'Destroy all {C:attention}#1#s{}',
-                'played after scoring, and',
-                'the {C:B4883C}Gladiator{} gains {X:mult,C:white}X#2#{}',
-                'Mult for each of them',
+                'The {C:B4883C}Gladiator{} gains {X:mult,C:white}X#2#{}',
+                'Mult when each played',
+                '{C:attention}#1#{} is scored,',
+                'then destroy it',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = "Reaper's Hand",
             text = {
-                'Destroy all scored cards in the {C:attention}final{}',
-                "{C:attention}hand{} of round, and the {C:B4883C}Reaper's Hand{}",
-                'gains corresponding {C:chips}Chips{}, {C:mult}Mult{}, {C:white,X:mult}XMult{},',
-                'or returns {C:money}money{} from their {C:dark_edition}Editions{}',
-                'and {C:enhanced}Enhancements{} after scoring, {C:white,X:mult}XMult{}',
-                'resets when {C:attention}Boss Blind{} is defeated',
+                'Destroy all played cards in the {C:attention}final{}',
+                '{C:attention}hand{} of round after scoring, and the',
+                "{C:B4883C}Reaper's Hand{} gains corresponding {C:chips}Chips{},",
+                '{C:mult}Mult{}, {C:white,X:mult}XMult{}, or gives {C:money}money{} from their',
+                '{C:enhanced}Enhancements{} and {C:dark_edition}Editions{} after scoring',
+                '{C:white,X:mult}XMult{} resets when {C:attention}Boss Blind{} is defeated',
                 '{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips, {C:mult}+#2#{C:inactive} Mult, {X:mult,C:white}X#3#{C:inactive} Mult){}'
             }
         },
@@ -581,7 +578,6 @@ local misc = {
         k_ready_sl = 'Cards will be drawn from left to right',
         k_ready_pl = 'Cards will be drawn from left to right, top row first',
         k_drawn = 'All cards have been drawn.',
-        k_blown = 'Blown!',
         k_crumbled = 'Crumbled!',
         k_submerged = 'Submerged!',
         k_burnt = 'Burnt!',

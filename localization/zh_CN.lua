@@ -69,11 +69,12 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
-            name = '致密重锤',
+            name = '贯顶巨锤',
             text = {
-                '计分后摧毁所有被',
-                '计分的{C:attention}#1#{}，每张给予',
-                '{C:B4883C}致密重锤{C:white,X:mult}X#2#{}倍率',
+                '每张打出的{C:attention}#1#{}',
+                '计分时，{C:B4883C}贯顶巨锤{}',
+                '获得{C:white,X:mult}X#2#{}倍率',
+                '计分后将其摧毁',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -217,10 +218,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = '卓越天才',
             text = {
-                '回合结束时，{C:attention}牌堆{}中',
-                '每{C:attention}#3#{}张剩余的牌给予',
-                '{C:B4883C}卓越天才{}{C:white,X:mult}X#1#{}倍率',
-                '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
+                '打出{C:attention}5{}张牌的',
+                '{C:attention}#1#{}视为{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Th'] = {
@@ -268,9 +267,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = '心有灵犀',
             text = {
-                '每手计分牌中每种',
-                '不同类型的蜡封给予',
-                '{C:B4883C}心有灵犀{C:white,X:mult}X#1#{}倍率',
+                '打出计分的牌中',
+                '每种类型的{C:attention}蜡封{}',
+                '使{C:B4883C}心有灵犀',
+                '获得{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
         },
@@ -327,11 +327,11 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
             name = '无慈悲',
             text = {
-                '将每回合{C:attention}第一张{}计分牌点数',
-                '的{C:attention}四分之一{}给予{C:B4883C}无慈悲{}的',
-                '{C:white,X:mult}X倍率{}，若该牌为{C:attention}#2#{}则',
-                '给予{C:B4883C}无慈悲{C:white,X:mult}X#3#{}，计分后',
-                '将其摧毁，回合结束后重置',
+                '摧毁每回合{C:attention}第一张{}计分的牌',
+                '若其不为{C:attention}#2#{}则{C:B4883C}无慈悲{}',
+                '获得等于其点数{C:attention}四分之一{}的',
+                '{C:white,X:mult}X倍率{}，否则获得{C:white,X:mult}X#3#{}倍率',
+                '回合结束后重置',
                 '{C:inactive}（当前为{C:white,X:mult}X#1#{C:inactive}倍率）{}'
             }
         },
@@ -390,10 +390,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_4c'] = {
             name = '振翼疾风',
             text = {
-                '每手牌计分后',
-                '将剩余除{C:attention}#1#{}',
-                '和{C:attention}#2#{}之外的',
-                '所有手牌{C:attention}洗入{}牌堆'
+                '回合结束时，{C:attention}牌堆{}中',
+                '每{C:attention}#3#{}张剩余的牌给予',
+                '{C:B4883C}振翼疾风{}{C:white,X:mult}X#1#{}倍率',
+                '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
@@ -454,20 +454,21 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = '角斗士',
             text = {
-                '计分后摧毁所有被',
-                '计分的{C:attention}#1#{}，每张',
-                '给予{C:B4883C}角斗士{C:white,X:mult}X#2#{}倍率',
+                '每张打出的{C:attention}#1#{}',
+                '计分时，{C:B4883C}角斗士{}',
+                '获得{C:white,X:mult}X#2#{}倍率',
+                '计分后将其摧毁',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '每回合{C:attention}最后一次{}出牌中所有的计分牌',
-                '将在计分后被摧毁，同时{C:B4883C}死神之手{}',
-                '获得这些牌相应{C:dark_edition}增强{}与{C:dark_edition}版本{}提供的',
-                '{C:chips}筹码{}、{C:mult}倍率{}、{C:white,X:mult}X倍率{}，或返还相应',
-                '{C:money}金钱{}，击败{C:attention}Boss盲注{}后重置其{C:white,X:mult}X倍率{}',
+                '摧毁每回合{C:attention}最后一次{}出牌中的计分牌',
+                '同时{C:B4883C}死神之手{}获得这些牌具有的',
+                '{C:dark_edition}增强{}与{C:dark_edition}版本{}所给予的相应{C:chips}筹码{}、',
+                '{C:mult}倍率{}、{C:white,X:mult}X倍率{}，或给予相应{C:money}金钱{}',
+                '击败{C:attention}Boss盲注{}后重置{C:white,X:mult}X倍率{}',
                 '{C:inactive}（当前为{C:chips}+#1#{C:inactive}筹码，{C:mult}+#2#{C:inactive}倍率，{X:mult,C:white}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -541,7 +542,6 @@ local misc = {
         k_ready_sl = '由左至右抽牌',
         k_ready_pl = '由左至右抽牌，先抽第一行',
         k_drawn = '牌已抽完',
-        k_blown = '吹散！',
         k_crumbled = '粉碎！',
         k_submerged = '淹没！',
         k_burnt = '焚毁！',
