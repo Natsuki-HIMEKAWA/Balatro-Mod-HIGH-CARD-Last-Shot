@@ -451,7 +451,7 @@ local descriptions = {
             name = '角鬥士',
             text = {
                 '摧毀得分的{C:attention}#1#{}',
-                '每張使{C:B4883C}貫頂鉅錘{}',
+                '每張使{C:B4883C}角鬥士{}',
                 '獲得{C:white,X:mult}X#2#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
