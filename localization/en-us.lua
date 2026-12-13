@@ -24,7 +24,8 @@ local descriptions = {
         [HIGH_CARD_prefix ..'_counterfeit'] = {
             name = 'Counterfeit',
             text = {
-                '{C:red}Self-destructs{} at',
+                'Lose {C:money}$1{} and',
+                '{C:red}self-destruct{} at',
                 'the end of round',
                 'or after scoring'
             },
@@ -72,10 +73,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
             name = 'Brain Buster',
             text = {
-                'The {C:B4883C}Brain Buster{} gains',
-                '{X:mult,C:white}X#2#{} Mult when each',
-                'played {C:attention}#1#{} is scored,',
-                'then destroy it',
+                'Destroy each played {C:attention}#1#{}',
+                'after scoring, and the',
+                '{C:B4883C}Brain Buster{} gains {X:mult,C:white}X#2#{}',
+                'Mult for each of them',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
@@ -138,11 +139,11 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qs'] = {
             name = 'Gorgon Whip',
             text = {
-                'Retrigger each scored',
+                'Retrigger each played',
                 'card in the {C:attention}first hand{}',
-                'of round {C:attention}#1#{} additional',
-                'times, then enhances',
-                'them to {C:attention}#2#s{}'
+                'of round when scored,',
+                'then enhances them',
+                'to {C:attention}#1#s{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
@@ -393,9 +394,8 @@ local descriptions = {
                 'a round are {C:attention}drawn{} into {C:attention}hand{}',
                 'instead of shuffled into the',
                 'deck, and the {C:B4883C}Dynamic Kinesis{}',
-                'gains {C:white,X:mult}X#1#{} Mult for each sold',
-                '{C:B4883C}X-Playing Card{}, resets when',
-                '{C:attention}Boss Blind{} is defeated',
+                'gains {C:white,X:mult}X#1#{} Mult for each',
+                '{C:B4883C}X-Playing Card{} sold',
                 '{C:inactive}(Currently {X:mult,C:white}X#2#{C:inactive} Mult){}'
             }
         },
@@ -488,10 +488,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = 'Gladiator',
             text = {
-                'The {C:B4883C}Gladiator{} gains {X:mult,C:white}X#2#{}',
-                'Mult when each played',
-                '{C:attention}#1#{} is scored,',
-                'then destroy it',
+                'Destroy all {C:attention}#1#s{}',
+                'played after scoring, and',
+                'the {C:B4883C}Gladiator{} gains {X:mult,C:white}X#2#{}',
+                'Mult for each of them',
                 '{C:inactive}(Currently {C:white,X:mult}X#3#{} {C:inactive}Mult){}'
             }
         },
@@ -615,7 +615,10 @@ local misc = {
     },
     v_text = {
         ['ch_c_'..'Vijay'] = {'All {C:attention}Boss Blinds{} are {C:attention}The Plant{}'},
-        ['ch_c_'..'Chelsea'] = {'All {C:attention}Boss Blinds{} are {C:attention}The Manacle{}'}
+        ['ch_c_'..'Chelsea'] = {'All {C:attention}Boss Blinds{} are {C:attention}The Manacle{}'},
+        ['ch_c_'..'Chloe'] = {'All {C:attention}Boss Blinds{} are {C:attention}The Psychic{}'},
+        ['ch_c_'..'Owen'] = {'All {C:attention}Boss Blinds{} are {C:attention}The Wall{}'},
+        ['ch_c_'..'Brothers'] = {'All {C:attention}Boss Blinds{} are {C:attention}The House{}'}
     }
 }
 

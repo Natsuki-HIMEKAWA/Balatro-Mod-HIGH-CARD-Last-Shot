@@ -28,7 +28,25 @@ SMODS.Sticker({
     atlas = 'counterfeit',
     badge_colour = HEX('808080'),
     default_compat = false,
-    rate = 0
+    rate = 0,
+    calculate = function(self, card, context)
+        if context.main_scoring and context.cardarea == G.play then
+            return {remove = true, dollars = -1}
+        end
+
+        if context.end_of_round then
+            local counterfeits = {}
+            for _, playing_card in ipairs(G.playing_cards) do
+                if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
+                    counterfeits[#counterfeits + 1] = playing_card
+                end
+            end
+            if #counterfeits > 0 then
+                ease_dollars(-#counterfeits)
+                SMODS.destroy_cards(counterfeits)
+            end
+        end
+    end
 })
 
 local contains = function(element, list)
@@ -50,32 +68,9 @@ local rank_to_name = function(rank)
 end
 
 SMODS.current_mod.calculate = function(self, context)
-    if context.setting_blind then -- As Love and Peace
-        for _, playing_card in ipairs(G.playing_cards or {}) do
-            playing_card.ability.Love_and_Peace = nil
-        end
-    end
-
-    do -- 4h Agent S
-        if context.destroying_card and context.cardarea == G.play
-        and context.destroy_card and context.destroy_card.ability
-        and context.destroy_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
-            return {remove = true}
-        end
-
-        if context.end_of_round and context.main_eval then
-            local counterfeits = {}
-            for _, playing_card in ipairs(G.playing_cards) do
-                if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
-                    counterfeits[#counterfeits + 1] = playing_card
-                end
-            end
-            SMODS.destroy_cards(counterfeits)
-        end
-    end
-
-    if context.end_of_round and context.main_eval then -- 5d Greatest Man
+    if context.end_of_round then
         for _, playing_card in ipairs(G.playing_cards) do
+            playing_card.ability.Love_and_Peace = nil
             playing_card.ability.Greatest_Man = nil
         end
     end
@@ -706,13 +701,12 @@ local XPC = {
     SQ = {
         key = 'Qs',
         pos = {x=10,y=3},
-        config = {extra = {retrigger = 2, enhancement = 'm_stone'}},
+        config = {extra = {enhancement = 'm_stone'}},
 
         loc_vars = function(self,info_queue,card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement]
             return {vars = {
-                card.ability.extra.retrigger,
                 localize({
                     type = 'name_text',set = 'Enhanced',
                     key = card.ability.extra.enhancement
@@ -765,7 +759,7 @@ local XPC = {
             then
                 return {
                     message = localize('k_again_ex'),
-                    repetitions = card.ability.extra.retrigger,
+                    repetitions = 1,
                     card = card
                 }
             end
@@ -2318,7 +2312,7 @@ local XPC = {
     DA = {
         key = 'Ad',
         pos = {x=12,y=2},
-        config = {extra = {x_mult = 1, x_mult_add = 1}},
+        config = {extra = {x_mult = 1, x_mult_add = 0.5}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -2349,11 +2343,6 @@ local XPC = {
                         }),
                         colour = G.C.EXTRA
                     }
-                end
-
-                if context.end_of_round and G.GAME.blind.boss and context.main_eval then
-                    card.ability.extra.x_mult = 1
-                    return {message = localize('k_reset')}
                 end
             end
             

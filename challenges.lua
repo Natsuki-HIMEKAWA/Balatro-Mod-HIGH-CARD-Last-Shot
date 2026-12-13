@@ -20,7 +20,7 @@ do
         deck = {type = 'Challenge Deck'},
         rules = {
             custom = {},
-            modifiers = {}
+            modifiers = {{id = 'dollars', value = 0}}
         },
         jokers = {{id = 'j_'.. HIGH_CARD_prefix ..'_2s', eternal = true}}
     }
@@ -128,10 +128,13 @@ do
         end,
         deck = {type = 'Challenge Deck'},
         rules = {
-            custom = {},
+            custom = {{id = 'Chloe'}},
             modifiers = {}
         },
         jokers = {{id = 'j_'.. HIGH_CARD_prefix ..'_Kc', eternal = true}},
+        apply = function(self)
+            G.GAME.forced_boss = 'bl_psychic'
+        end
     }
 
     SMODS.Challenge{
@@ -148,7 +151,7 @@ do
         end,
         deck = {type = 'Challenge Deck'},
         rules = {
-            custom = {},
+            custom = {{id = 'Owen'}},
             modifiers = {}
         },
         jokers = {
@@ -156,6 +159,9 @@ do
             {id = 'j_'.. HIGH_CARD_prefix ..'_Jd', eternal = true, edition = 'negative'},
             {id = 'j_'.. HIGH_CARD_prefix ..'_Ks', eternal = true, edition = 'negative'},
         },
+        apply = function(self)
+            G.GAME.forced_boss = 'bl_wall'
+        end
     }
 
     SMODS.Challenge{
@@ -173,7 +179,7 @@ do
         deck = {type = 'Challenge Deck'},
         rules = {
             custom = {},
-            modifiers = {}
+            modifiers = {{id = 'hands', value = 2}, {id = 'discards', value = 2}}
         },
         jokers = {
             {id = 'j_'.. HIGH_CARD_prefix ..'_Ah', eternal = true, edition = 'negative'},
@@ -198,13 +204,16 @@ do
         end,
         deck = {type = 'Challenge Deck'},
         rules = {
-            custom = {},
+            custom = {{id = 'Brothers'}},
             modifiers = {}
         },
         jokers = {
             {id = 'j_'.. HIGH_CARD_prefix ..'_2s', eternal = true},
             {id = 'j_'.. HIGH_CARD_prefix ..'_Ks', eternal = true}
         },
+        apply = function(self)
+            G.GAME.forced_boss = 'bl_house'
+        end
     }
 end
 
@@ -242,6 +251,7 @@ challenges = function(poker_hands, jokers)
 
     for index = #poker_hands, 1, -1 do
         local consumables = {}
+        local modifiers = {{id = 'joker_slots', value = 0}}
         local hand = poker_hands[index]
         local cards = {}
         
@@ -264,22 +274,41 @@ challenges = function(poker_hands, jokers)
             consumables = {{id = 'c_pluto'}}
         elseif hand == '1P' then
             consumables = {{id = 'c_mercury'}}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == '2P' then
             consumables = {{id = 'c_uranus'}}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == '3K' then
             consumables = {{id = 'c_venus'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == 'ST' then
             consumables = {{id = 'c_saturn'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == 'FL' then
             consumables = {{id = 'c_jupiter'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == 'FH' then
             consumables = {{id = 'c_earth'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
         elseif hand == '4K' then
             consumables = {{id = 'c_mars'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 1}
+            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
         elseif hand == 'SF' then
             consumables = {{id = 'c_neptune'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 1}
+            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
         elseif hand == 'RF' then
             consumables = {{id = 'c_fool'},{id = 'c_neptune'}}
+            modifiers[#modifiers + 1] = {id = 'dollars', value = 0}
+            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
+            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
         end
 
         local challenge_jokers = jokers[hand] or {{id = 'j_joker'}}
@@ -300,7 +329,7 @@ challenges = function(poker_hands, jokers)
             },
             rules = {
                 custom = {{id = 'no_shop_jokers'}},
-                modifiers = {{id = 'joker_slots', value = 0}}
+                modifiers = modifiers
             },
             jokers = jokers[hand],
             consumeables = consumables,

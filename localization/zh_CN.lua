@@ -23,8 +23,8 @@ local descriptions = {
         [HIGH_CARD_prefix ..'_counterfeit'] = {
             name = '伪造',
             text = {
-                '回合结束时或',
-                '计分后{C:red}自毁{}'
+                '计分后或回合结束时',
+                '失去{C:money}$1{}并{C:red}自毁{}'
             }
         }
     },
@@ -71,10 +71,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
             name = '贯顶巨锤',
             text = {
-                '每张打出的{C:attention}#1#{}',
-                '计分时，{C:B4883C}贯顶巨锤{}',
+                '摧毁所有得分的{C:attention}#1#{}',
+                '每张使{C:B4883C}贯顶巨锤{}',
                 '获得{C:white,X:mult}X#2#{}倍率',
-                '计分后将其摧毁',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -133,10 +132,10 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qs'] = {
             name = '美杜莎之鞭',
             text = {
-                '每回合{C:attention}第一次{}出牌',
-                '中所有计分牌额外',
-                '触发{C:attention}#1#{}次，计分后',
-                '将其变为{C:attention}#2#{}'
+                '重新触发每回合',
+                '{C:attention}第一次{}出牌中所有',
+                '的计分牌，计分后',
+                '将其变为{C:attention}#1#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
@@ -202,8 +201,8 @@ local descriptions = {
             name = '变色龙',
             text = {
                 '每张打出的{C:attention}#2#{}',
-                '计分时给予{C:B4883C}变色龙{}',
-                '{C:white,X:mult}X#1#{}倍率',
+                '计分时，{C:B4883C}变色龙{}',
+                '获得{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -309,10 +308,10 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_7d'] = {
-            name = '等价交换',
+            name = '财运亨通',
             text = {
                 '每花费或失去{C:money}$1{}',
-                '{C:B4883C}等价交换{}获得',
+                '{C:B4883C}财运亨通{}获得',
                 '{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
@@ -368,7 +367,6 @@ local descriptions = {
                 '进入{C:attention}手牌{}而非洗入牌堆',
                 '每出售一张{C:B4883C}X-扑克牌{}',
                 '{C:B4883C}动态念力{}获得{C:white,X:mult}X#1#{}倍率',
-                '击败{C:attention}Boss{}盲注后重置',
                 '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
         },
@@ -454,10 +452,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = '角斗士',
             text = {
-                '每张打出的{C:attention}#1#{}',
-                '计分时，{C:B4883C}角斗士{}',
+                '摧毁得分的{C:attention}#1#{}',
+                '每张使{C:B4883C}角斗士{}',
                 '获得{C:white,X:mult}X#2#{}倍率',
-                '计分后将其摧毁',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
         },
@@ -579,7 +576,10 @@ local misc = {
     },
     v_text = {
         ['ch_c_'..'Vijay'] = {'所有{C:attention}Boss盲注{}均为{C:attention}植物{}'},
-        ['ch_c_'..'Chelsea'] = {'所有{C:attention}Boss盲注{}均为{C:attention}镣铐{}'}
+        ['ch_c_'..'Chelsea'] = {'所有{C:attention}Boss盲注{}均为{C:attention}镣铐{}'},
+        ['ch_c_'..'Chloe'] = {'所有{C:attention}Boss盲注{}均为{C:attention}灵媒{}'},
+        ['ch_c_'..'Owen'] = {'所有{C:attention}Boss盲注{}均为{C:attention}围墙{}'},
+        ['ch_c_'..'Brothers'] = {'所有{C:attention}Boss盲注{}均为{C:attention}房屋{}'}
     }
 }
 

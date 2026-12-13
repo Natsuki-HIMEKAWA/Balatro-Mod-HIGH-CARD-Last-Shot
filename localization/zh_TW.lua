@@ -23,8 +23,8 @@ local descriptions = {
         [HIGH_CARD_prefix ..'_counterfeit'] = {
             name = '贋品',
             text = {
-                '回合結束時或',
-                '得分後{C:red}自毀{}'
+                '得分後或回合結束時',
+                '失去{C:money}$1{}並{C:red}自毀{}'
             }
         }
     },
@@ -70,10 +70,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5s'] = {
             name = '貫頂鉅錘',
             text = {
-                '每張打出的{C:attention}#1#{}',
-                '得分時，{C:B4883C}貫頂鉅錘{}',
+                '摧毀所有得分的{C:attention}#1#{}',
+                '每張使{C:B4883C}貫頂鉅錘{}',
                 '獲得{C:white,X:mult}X#2#{}倍數',
-                '隨後將其摧毀',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -132,10 +131,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qs'] = {
             name = '梅杜莎之鞭',
             text = {
-                '每回合{C:attention}第一次{}出牌',
-                '中所有得分的牌',
-                '額外觸發{C:attention}#1#{}次',
-                '隨後其變為{C:attention}#2#{}'
+                '重新觸發每回合{C:attention}第一次{}',
+                '出牌中所有得分的牌',
+                '隨後將其變為{C:attention}#1#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
@@ -209,8 +207,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '費洛蒙',
             text = {
-                '打出的牌得分時花色',
-                '轉變為本次出牌中',
+                '每回合{C:attention}第一次{}和{C:attention}最後一次{}',
+                '出牌中，所有得分牌的',
+                '花色轉變為當次出牌中',
                 '{C:attention}第一張{}得分牌的花色'
             }
         },
@@ -267,7 +266,7 @@ local descriptions = {
             text = {
                 '打出得分的牌中',
                 '每種類型的{C:attention}封蠟章{}',
-                '使{C:B4883C}心有靈犀{}',
+                '{使C:B4883C}心有靈犀{}',
                 '獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
@@ -307,10 +306,10 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_7d'] = {
-            name = '等價交換',
+            name = '財運亨通',
             text = {
                 '每花費或失去{C:money}$1{}',
-                '{C:B4883C}等價交換{}獲得',
+                '{C:B4883C}財運亨通{}獲得',
                 '{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
@@ -366,7 +365,6 @@ local descriptions = {
                 '進入{C:attention}手牌{}而非洗入牌堆',
                 '每賣出一張{C:B4883C}X-撲克牌{}',
                 '{C:B4883C}動態念力{}獲得{C:white,X:mult}X#1#{}倍數',
-                '戰勝{C:attention}Boss{}盲注後重置',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
         },
@@ -452,10 +450,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {
             name = '角鬥士',
             text = {
-                '每張打出的{C:attention}#1#{}',
-                '得分時，{C:B4883C}角鬥士{}',
+                '摧毀得分的{C:attention}#1#{}',
+                '每張使{C:B4883C}貫頂鉅錘{}',
                 '獲得{C:white,X:mult}X#2#{}倍數',
-                '隨後將其摧毀',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
         },
@@ -577,7 +574,10 @@ local misc = {
     },
     v_text = {
         ['ch_c_'..'Vijay'] = {'所有{C:attention}Boss盲注{}都是{C:attention}植物{}'},
-        ['ch_c_'..'Chelsea'] = {'所有{C:attention}Boss盲注{}都是{C:attention}手銬{}'}
+        ['ch_c_'..'Chelsea'] = {'所有{C:attention}Boss盲注{}都是{C:attention}手銬{}'},
+        ['ch_c_'..'Chloe'] = {'所有{C:attention}Boss盲注{}都是{C:attention}靈媒{}'},
+        ['ch_c_'..'Owen'] = {'所有{C:attention}Boss盲注{}都是{C:attention}高牆{}'},
+        ['ch_c_'..'Brothers'] = {'所有{C:attention}Boss盲注{}都是{C:attention}房子{}'}
     }
 }
 
