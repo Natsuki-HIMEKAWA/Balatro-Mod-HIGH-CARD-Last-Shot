@@ -209,8 +209,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '信息素',
             text = {
-                '打出的牌计分时花色',
-                '转变为本次出牌中',
+                '每回合{C:attention}第一次{}和{C:attention}最后一次{}',
+                '出牌时，所有计分牌的',
+                '花色转变为当次出牌中',
                 '{C:attention}第一张{}计分牌的花色'
             }
         },

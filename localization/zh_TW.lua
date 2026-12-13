@@ -208,7 +208,7 @@ local descriptions = {
             name = '費洛蒙',
             text = {
                 '每回合{C:attention}第一次{}和{C:attention}最後一次{}',
-                '出牌中，所有得分牌的',
+                '出牌時，所有得分牌的',
                 '花色轉變為當次出牌中',
                 '{C:attention}第一張{}得分牌的花色'
             }

@@ -221,7 +221,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = 'Mun Pheromone Mun',
             text = {
-                'Converts played cards to',
+                'Converts all played cards',
+                'in the {C:attention}first hand{} or the',
+                '{C:attention}final hand{} of round to',
                 'the same suit as the {C:attention}first{}',
                 'scoring card when scored'
             }

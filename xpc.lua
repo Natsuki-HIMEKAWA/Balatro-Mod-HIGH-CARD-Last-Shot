@@ -1231,7 +1231,9 @@ local XPC = {
                 restore(card)
             end
 
-            if context.initial_scoring_step then
+            if context.initial_scoring_step and (
+                G.GAME.current_round.hands_played == 0 or G.GAME.current_round.hands_left == 0
+            ) then
                 if context.scoring_hand[1].config.center.key == 'm_stone'
                 then return end
 
