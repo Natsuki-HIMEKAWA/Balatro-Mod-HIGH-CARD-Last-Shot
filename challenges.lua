@@ -274,36 +274,41 @@ challenges = function(poker_hands, jokers)
             consumables = {{id = 'c_pluto'}}
         elseif hand == '1P' then
             consumables = {{id = 'c_mercury'}}
-            table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 3})
         elseif hand == '2P' then
             consumables = {{id = 'c_uranus'}}
             table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 3})
         elseif hand == '3K' then
             consumables = {{id = 'c_venus'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 3})
         elseif hand == 'ST' then
             consumables = {{id = 'c_saturn'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 2})
         elseif hand == 'FL' then
             consumables = {{id = 'c_jupiter'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 2})
         elseif hand == 'FH' then
             consumables = {{id = 'c_earth'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 1})
         elseif hand == '4K' then
             consumables = {{id = 'c_mars'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 1})
-            table.insert(modifiers, {id = 'dollars', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 1})
         elseif hand == 'SF' then
             consumables = {{id = 'c_neptune'}}
             table.insert(modifiers, {id = 'hands', value = 3})
             table.insert(modifiers, {id = 'discards', value = 1})
-            table.insert(modifiers, {id = 'dollars', value = 2})
+            table.insert(modifiers, {id = 'dollars', value = 0})
         elseif hand == 'RF' then
             consumables = {{id = 'c_fool'},{id = 'c_neptune'}}
             table.insert(modifiers, {id = 'hands', value = 3})
