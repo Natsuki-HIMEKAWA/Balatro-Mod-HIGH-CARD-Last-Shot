@@ -4,7 +4,7 @@
 "display_name": "HIGH CARD",
 "no_marquee": true,
 "author": ["Natsuki HIMEKAWA"],
-"description": "Enjoy the supernatural abilities of 52+ X-Playing Cards in the X-Playing Deck!",
+"description": "Enjoy the supernatural abilities of 52 X-Playing Cards in the X-Playing Deck!",
 "prefix": "HIGH_CARD",
 "main_file": "main.lua",
 "priority": -1,
