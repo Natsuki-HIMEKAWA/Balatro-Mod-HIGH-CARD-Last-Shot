@@ -101,7 +101,7 @@ local restore = function(joker)
             end
 
             local area = G.deck
-            if hasDynamicKinesis() and G.GAME.facing_blind then
+            if G.GAME.facing_blind and hasDynamicKinesis() then
                 area = G.hand
             end
             
@@ -3101,8 +3101,30 @@ local XPC = {
         end
     },
 
-    JR = {key = '0x', unlocked = false},
-    JB = {key = '1x', unlocked = false}
+    JR = {
+        blueprint_compat = false,
+        unlocked = false,
+
+        key = '0x',
+        cost = 16,
+        config = {},
+        loc_vars = function() return end,
+        calculate = function()
+        --
+        end
+    },
+
+    JB = {
+        unlocked = false,
+    
+        key = '1x',
+        cost = 16,
+        config = {},
+        loc_vars = function() return end,
+        calculate = function()
+        --
+        end
+    }
 }
 
 local keys = {
@@ -3120,7 +3142,7 @@ for _, key in ipairs(keys) do
         atlas = 'XPC',
         pos = joker.pos,
         rarity = HIGH_CARD_prefix ..'_XPC',
-        cost = 1,
+        cost = joker.cost or 1,
         blueprint_compat = joker.blueprint_compat ~= false,
         unlocked = joker.unlocked ~= false,
         discovered = false,

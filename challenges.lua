@@ -274,41 +274,41 @@ challenges = function(poker_hands, jokers)
             consumables = {{id = 'c_pluto'}}
         elseif hand == '1P' then
             consumables = {{id = 'c_mercury'}}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == '2P' then
             consumables = {{id = 'c_uranus'}}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == '3K' then
             consumables = {{id = 'c_venus'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == 'ST' then
             consumables = {{id = 'c_saturn'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == 'FL' then
             consumables = {{id = 'c_jupiter'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == 'FH' then
             consumables = {{id = 'c_earth'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 2}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 2})
         elseif hand == '4K' then
             consumables = {{id = 'c_mars'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 1}
-            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 1})
+            table.insert(modifiers, {id = 'dollars', value = 2})
         elseif hand == 'SF' then
             consumables = {{id = 'c_neptune'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 1}
-            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 1})
+            table.insert(modifiers, {id = 'dollars', value = 2})
         elseif hand == 'RF' then
             consumables = {{id = 'c_fool'},{id = 'c_neptune'}}
-            modifiers[#modifiers + 1] = {id = 'dollars', value = 0}
-            modifiers[#modifiers + 1] = {id = 'hands', value = 3}
-            modifiers[#modifiers + 1] = {id = 'discards', value = 1}
+            table.insert(modifiers, {id = 'hands', value = 3})
+            table.insert(modifiers, {id = 'discards', value = 1})
+            table.insert(modifiers, {id = 'dollars', value = 0})
         end
 
         local challenge_jokers = jokers[hand] or {{id = 'j_joker'}}
