@@ -533,7 +533,7 @@ local misc = {
         k_withered = '凋谢！',
         k_evolved = '进化！',
         k_swapped = '互换！',
-        k_sacrificed = '献祭！',
+        k_absorbed = '吸收！',
         k_busted = '爆牌！',
         k_balor = '邪眼魔王',
         k_not_ready = '牌堆尚未就绪',
@@ -572,7 +572,7 @@ local misc = {
         ['c_'.. HIGH_CARD_prefix ..'_Chelsea'] = "切尔西的热情",
         ['c_'.. HIGH_CARD_prefix ..'_Chloe'] = "克洛伊的恐惧",
         ['c_'.. HIGH_CARD_prefix ..'_Owen'] = "欧文的监狱",
-        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "布尔丝特的献身",
+        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "布尔丝特的牺牲",
         ['c_'.. HIGH_CARD_prefix ..'_Brothers'] = "欧德曼兄弟",
     },
     v_text = {

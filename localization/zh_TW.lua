@@ -530,7 +530,7 @@ local misc = {
         k_withered = '凋謝！',
         k_evolved = '進化！',
         k_swapped = '交換！',
-        k_sacrificed = '獻祭！',
+        k_absorbed = '吸收！',
         k_busted = '爆牌！',
         k_balor = '邪眼魔王',
         k_not_ready = '牌堆尚未就緒',
@@ -569,7 +569,7 @@ local misc = {
         ['c_'.. HIGH_CARD_prefix ..'_Chelsea'] = "切爾西的熱情",
         ['c_'.. HIGH_CARD_prefix ..'_Chloe'] = "克洛怡的恐懼",
         ['c_'.. HIGH_CARD_prefix ..'_Owen'] = "歐文的監牢",
-        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "布爾絲特的獻身",
+        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "布爾絲特的犧牲",
         ['c_'.. HIGH_CARD_prefix ..'_Brothers'] = "歐德曼兄弟",
     },
     v_text = {

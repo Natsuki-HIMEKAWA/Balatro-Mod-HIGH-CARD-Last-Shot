@@ -36,24 +36,6 @@ SMODS.Sticker({
     end
 })
 
-local contains = function(element, list)
-    for _, e in ipairs(list) do
-        if e == element then
-            return true
-        end
-    end
-    return false
-end
-
-local rank_to_name = function(rank)
-    if rank <= 10 then return tostring(rank)
-    elseif rank == 11 then return 'Jack'
-    elseif rank == 12 then return 'Queen'
-    elseif rank == 13 then return 'King'
-    elseif rank == 14 then return 'Ace'
-    end
-end
-
 SMODS.current_mod.calculate = function(self, context)
     if context.final_scoring_step and context.main_eval then
         local counterfeits = {}
@@ -72,15 +54,32 @@ SMODS.current_mod.calculate = function(self, context)
         for _, playing_card in ipairs(G.playing_cards) do
             if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
                 counterfeits[#counterfeits + 1] = playing_card
-            else
-                playing_card.ability.Love_and_Peace = nil
-                playing_card.ability.Greatest_Man = nil
             end
+            playing_card.ability.Love_and_Peace = nil
+            playing_card.ability.Greatest_Man = nil
         end
         if #counterfeits > 0 then
             ease_dollars(-#counterfeits)
             SMODS.destroy_cards(counterfeits)
         end
+    end
+end
+
+local contains = function(element, list)
+    for _, e in ipairs(list) do
+        if e == element then
+            return true
+        end
+    end
+    return false
+end
+
+local rank_to_name = function(rank)
+    if rank <= 10 then return tostring(rank)
+    elseif rank == 11 then return 'Jack'
+    elseif rank == 12 then return 'Queen'
+    elseif rank == 13 then return 'King'
+    elseif rank == 14 then return 'Ace'
     end
 end
 
@@ -2009,7 +2008,7 @@ local XPC = {
                 if context.destroy_card and context.cardarea == G.play
                 and G.GAME.current_round.hands_played == 0
                 and context.destroy_card == context.scoring_hand[1] then
-                    return {remove = true, message = localize('k_sacrificed')}
+                    return {remove = true, message = localize('k_absorbed')}
                 end
 
                 if context.end_of_round and context.main_eval then

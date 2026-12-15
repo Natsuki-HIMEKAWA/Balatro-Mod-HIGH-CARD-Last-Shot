@@ -573,7 +573,7 @@ local misc = {
         k_withered = 'Withered!',
         k_evolved = 'Evolved!',
         k_swapped = 'Swapped!',
-        k_sacrificed = 'Sacrificed!',
+        k_absorbed = 'Absorbed!',
         k_busted = 'Busted!',
         k_balor = 'Balor',
         k_not_ready = 'The deck is not ready yet!',
@@ -612,7 +612,7 @@ local misc = {
         ['c_'.. HIGH_CARD_prefix ..'_Chelsea'] = "Chelsea's Passion",
         ['c_'.. HIGH_CARD_prefix ..'_Chloe'] = "Chloe's Fearness",
         ['c_'.. HIGH_CARD_prefix ..'_Owen'] = "Owen's Prison",
-        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "Burst's Devotion",
+        ['c_'.. HIGH_CARD_prefix ..'_Burst'] = "Burst's Sacrifice",
         ['c_'.. HIGH_CARD_prefix ..'_Brothers'] = "The OLDMAN Brothers",
     },
     v_text = {
