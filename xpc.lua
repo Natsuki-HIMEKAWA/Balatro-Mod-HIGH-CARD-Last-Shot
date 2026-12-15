@@ -31,20 +31,7 @@ SMODS.Sticker({
     rate = 0,
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
-            return {remove = true, dollars = -1}
-        end
-
-        if context.end_of_round then
-            local counterfeits = {}
-            for _, playing_card in ipairs(G.playing_cards) do
-                if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
-                    counterfeits[#counterfeits + 1] = playing_card
-                end
-            end
-            if #counterfeits > 0 then
-                ease_dollars(-#counterfeits)
-                SMODS.destroy_cards(counterfeits)
-            end
+            return {dollars = -1}
         end
     end
 })
@@ -68,10 +55,31 @@ local rank_to_name = function(rank)
 end
 
 SMODS.current_mod.calculate = function(self, context)
-    if context.end_of_round then
+    if context.final_scoring_step and context.main_eval then
+        local counterfeits = {}
+        for _, playing_card in ipairs(context.scoring_hand) do
+            if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
+                counterfeits[#counterfeits + 1] = playing_card
+            end
+        end
+        if #counterfeits > 0 then
+            SMODS.destroy_cards(counterfeits)
+        end
+    end
+
+    if context.end_of_round and context.main_eval then
+        local counterfeits = {}
         for _, playing_card in ipairs(G.playing_cards) do
-            playing_card.ability.Love_and_Peace = nil
-            playing_card.ability.Greatest_Man = nil
+            if playing_card.ability[HIGH_CARD_prefix ..'_counterfeit'] then
+                counterfeits[#counterfeits + 1] = playing_card
+            else
+                playing_card.ability.Love_and_Peace = nil
+                playing_card.ability.Greatest_Man = nil
+            end
+        end
+        if #counterfeits > 0 then
+            ease_dollars(-#counterfeits)
+            SMODS.destroy_cards(counterfeits)
         end
     end
 end

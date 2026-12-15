@@ -179,7 +179,7 @@ do
         deck = {type = 'Challenge Deck'},
         rules = {
             custom = {},
-            modifiers = {{id = 'hands', value = 2}, {id = 'discards', value = 2}}
+            modifiers = {{id = 'hands', value = 3}, {id = 'discards', value = 1}}
         },
         jokers = {
             {id = 'j_'.. HIGH_CARD_prefix ..'_Ah', eternal = true, edition = 'negative'},
