@@ -10,7 +10,7 @@ local descriptions = {
             text = {
                 '出售此牌以將其{C:green}停用{}',
                 '隨後向牌組中{C:attention}洗入{}一張',
-                '同{C:dark_edition}版本{}、帶有原{C:dark_edition}加強{}',
+                '同{C:dark_edition}版本{}、帶有原{C:enhanced}加強{}',
                 '及{C:attention}封蠟章{}的相應撲克牌'
             }
         },
@@ -171,7 +171,7 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4h'] = {
-            name = '全能特工',
+            name = '超級特工',
             text = {
                 '若回合的{C:attention}第一次{}',
                 '出牌只有{C:attention}1{}張牌',
@@ -191,8 +191,8 @@ local descriptions = {
             name = '動物園',
             text = {
                 '每回合{C:attention}第一次{}出牌中',
-                '每張{C:attention}無加強{}的牌得分時',
-                '隨機獲得一種{C:dark_edition}加強{}'
+                '每張{C:attention}無加強{}的牌在',
+                '得分時獲得一種{C:enhanced}加強{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_7h'] = {
@@ -214,7 +214,7 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
-            name = '超凡天才',
+            name = '卓越天才',
             text = {
                 '打出{C:attention}5{}張牌的',
                 '{C:attention}#1#{}視為{C:attention}#2#{}'
@@ -317,8 +317,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8d'] = {
             name = '艷紅迷宮',
             text = {
-                '每手牌得分前',
-                '互換{C:blue}籌碼{}和{C:mult}倍數{}'
+                '出牌得分前',
+                '互換{C:chips}籌碼{}和{C:mult}倍數{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
@@ -354,8 +354,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kd'] = {
             name = '周而復始',
             text = {
-                '每手牌得分後',
-                '平衡{C:blue}籌碼{}和{C:mult}倍數{}'
+                '每回合{C:attention}最後一次{}',
+                '出牌得分後',
+                '平衡{C:chips}籌碼{}和{C:mult}倍數{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ad'] = {
@@ -373,22 +374,24 @@ local descriptions = {
             text = {
                 '{C:attention}#1#{}和{C:attention}#2#{}',
                 '在手中同時具有',
-                '這兩種{C:dark_edition}加強{}的效果'
+                '這兩種{C:enhanced}加強{}的效果'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_3c'] = {
             name = '青翠藤蔓',
             text = {
-                '每張{C:attention}計分牌{}永久',
-                '獲得{C:white,X:mult}X#1#{}倍數'
+                '每張{C:attention}計分牌{}',
+                '永久獲得',
+                '{C:white,X:mult}X#1#{}倍數'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_4c'] = {
             name = '振翼疾風',
             text = {
-                '回合結束時，{C:attention}牌堆{}中',
-                '每有{C:attention}#3#{}張剩餘的牌',
-                '{C:B4883C}振翼疾風{}獲得{C:white,X:mult}X#1#{}倍數',
+                '回合結束時',
+                '{C:attention}牌堆{}每剩餘{C:attention}#3#{}張牌',
+                '{C:B4883C}振翼疾風{}獲得',
+                '{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
         },
@@ -461,7 +464,7 @@ local descriptions = {
             text = {
                 '摧毀每回合{C:attention}最後一次{}出牌中得分的牌',
                 '同時{C:B4883C}死神之手{}獲得這些牌具有的',
-                '{C:dark_edition}加強{}與{C:dark_edition}版本{}所給予的相應{C:chips}籌碼{}、',
+                '{C:enhanced}加強{}與{C:dark_edition}版本{}所給予的相應{C:chips}籌碼{}、',
                 '{C:mult}倍數{}、{C:white,X:mult}X倍數{}，或給予相應{C:money}金錢{}',
                 '戰勝{C:attention}Boss盲注{}後重置{C:white,X:mult}X倍數{}',
                 '{C:inactive}（目前為{C:chips}+#1#{C:inactive}籌碼，{C:mult}+#2#{C:inactive}倍數，{X:mult,C:white}X#3#{C:inactive}倍數）{}'

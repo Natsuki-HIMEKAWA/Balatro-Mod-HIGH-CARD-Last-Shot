@@ -799,7 +799,7 @@ local XPC = {
             end
 
             if context.before then
-                local enhancing_cards = {}
+                local modifying_cards = {}
 
                 for _, scoring_card in ipairs(context.scoring_hand) do
                     if not scoring_card.debuff and scoring_card:get_id() == card.ability.extra.rank
@@ -808,7 +808,7 @@ local XPC = {
                             G.P_CENTERS[card.ability.extra.enhancement],
                             false, true
                         )
-                        table.insert(enhancing_cards, scoring_card)
+                        table.insert(modifying_cards, scoring_card)
 
                         G.E_MANAGER:add_event(Event({
                             func = function()
@@ -819,7 +819,7 @@ local XPC = {
                     end
                 end
 
-                if next(enhancing_cards) then
+                if #modifying_cards > 0 then
                     return {message = localize('k_armed'), colour = G.C.EXTRA}
                 end
             end
@@ -829,17 +829,17 @@ local XPC = {
     SA = {
         key = 'As',
         pos = {x=12,y=3},
-        config = {extra = {rank = 14, x_mult_add = 0.75}},
+        config = {extra = {rank = 14, x_mult_add = 1}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
-            local ace = 0
+            local count = 0
             for _, playing_card in ipairs(G.playing_cards or {}) do
-                if playing_card:get_id() == 14 then
-                    ace = ace + 1
+                if playing_card:get_id() == card.ability.extra.rank then
+                    count = count + 1
                 end
             end
-            local x_mult = 1 + ace * card.ability.extra.x_mult_add
+            local x_mult = 1 + count * card.ability.extra.x_mult_add
             return {vars = {
                 localize(rank_to_name(card.ability.extra.rank),'ranks'),
                 card.ability.extra.x_mult_add,
@@ -898,13 +898,13 @@ local XPC = {
 
 
             if context.joker_main then
-                local ace = 0
+                local count = 0
                 for _, playing_card in ipairs(G.playing_cards or {}) do
-                    if playing_card:get_id() == 14 then
-                        ace = ace + 1
+                    if playing_card:get_id() == card.ability.extra.rank then
+                        count = count + 1
                     end
                 end
-                x_mult = 1 + ace * card.ability.extra.x_mult_add
+                local x_mult = 1 + count * card.ability.extra.x_mult_add
                 return {x_mult = x_mult}
             end
 
@@ -1853,7 +1853,7 @@ local XPC = {
         key = '6d',
         pos = {x=4,y=2},
         config = {extra = {
-            x_mult_add = 0.5,
+            x_mult_add = 0.25,
             count = 0,
             x_mult = 1,
             destroy_card = nil
@@ -2137,17 +2137,19 @@ local XPC = {
             local cards_per_container = 40
             local area_count = math.min(math.ceil(#drawpile / cards_per_container), max_count)
             local card_counts = {}
-            if #G.deck.cards <= max_count * cards_per_container then
-                local base = math.floor(#G.deck.cards / area_count)
-                local r = #G.deck.cards % area_count
-                for i = 1, area_count do
-                    card_counts[i] = base + (i <= r and 1 or 0)
+            if area_count > 0 then
+                if #G.deck.cards <= max_count * cards_per_container then
+                    local base = math.floor(#G.deck.cards / area_count)
+                    local r = #G.deck.cards % area_count
+                    for i = 1, area_count do
+                        card_counts[i] = base + (i <= r and 1 or 0)
+                    end
+                else
+                    for i = 1, area_count - 1 do
+                        card_counts[i] = cards_per_container
+                    end
+                    card_counts[area_count] = #G.deck.cards - (area_count - 1) * cards_per_container
                 end
-            else
-                for i = 1, area_count - 1 do
-                    card_counts[i] = cards_per_container
-                end
-                card_counts[area_count] = #G.deck.cards - (area_count - 1) * cards_per_container
             end
 
             local end_index = #G.deck.cards
@@ -2312,7 +2314,7 @@ local XPC = {
             if context.selling_self then
                 restore(card)
             end
-            if context.final_scoring_step then
+            if G.GAME.current_round.hands_left == 0 and context.final_scoring_step then
                 return{balance = true, colour = G.C.PURPLE}
             end
         end
@@ -2321,7 +2323,7 @@ local XPC = {
     DA = {
         key = 'Ad',
         pos = {x=12,y=2},
-        config = {extra = {x_mult = 1, x_mult_add = 0.5}},
+        config = {extra = {x_mult = 1, x_mult_add = 0.25}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -2585,8 +2587,7 @@ local XPC = {
                     message = false
                     return{
                         message = localize('k_submerged'),
-                        colour = G.C.EXTRA,
-                        card = scoring_card
+                        colour = G.C.EXTRA
                     }
                 end
             end
@@ -2699,8 +2700,7 @@ local XPC = {
                     message = false
                     return{
                         message = localize('k_sunk'),
-                        colour = G.C.EXTRA,
-                        card = scoring_card
+                        colour = G.C.EXTRA
                     }
                 end
             end
@@ -2761,8 +2761,7 @@ local XPC = {
                     message = false
                     return{
                         message = localize('k_shone'),
-                        colour = G.C.EXTRA,
-                        card = scoring_card
+                        colour = G.C.EXTRA
                     }
                 end
             end
@@ -2823,8 +2822,7 @@ local XPC = {
                     message = false
                     return{
                         message = localize('k_charged'),
-                        colour = G.C.EXTRA,
-                        card = scoring_card
+                        colour = G.C.EXTRA
                     }
                 end
             end

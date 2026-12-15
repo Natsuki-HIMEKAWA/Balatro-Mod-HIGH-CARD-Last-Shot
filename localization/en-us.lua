@@ -12,7 +12,7 @@ local descriptions = {
                 'card, then {C:attention}shuffle{} it',
                 'into the deck with',
                 'its {C:dark_edition}Edition{}, original',
-                '{C:dark_edition}Enhancement{} and {C:attention}Seal{}'
+                '{C:enhanced}Enhancement{} and {C:attention}Seal{}'
             }
         },
 
@@ -158,7 +158,7 @@ local descriptions = {
             name = 'Love and Peace',
             text = {
                 'Each {C:attention}#1#{} in your {C:attention}full{}',
-                'deck gives {C:white,X:mult}X#2#{} Mult;',
+                '{C:attention}deck{} gives {C:white,X:mult}X#2#{} Mult,',
                 'always forces {C:attention}1{} card',
                 'in hand to be {C:attention}selected{},',
                 'and destroy it if scored',
@@ -386,7 +386,7 @@ local descriptions = {
             name = 'Round and Round',
             text = {
                 'Balance {C:chips}Chips{} and {C:mult}Mult{}',
-                'for every hand played'
+                'for the {C:attention}final hand{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ad'] = {
@@ -397,7 +397,7 @@ local descriptions = {
                 'instead of shuffled into the',
                 'deck, and the {C:B4883C}Dynamic Kinesis{}',
                 'gains {C:white,X:mult}X#1#{} Mult for each',
-                '{C:B4883C}X-Playing Card{} sold',
+                'sold {C:B4883C}X-Playing Card{}',
                 '{C:inactive}(Currently {X:mult,C:white}X#2#{C:inactive} Mult){}'
             }
         },

@@ -217,25 +217,24 @@ do
     }
 end
 
-local poker_hands = {
-    'RF','SF','4K',
-    'FH','FL','ST','3K',
-    '2P','1P','HC'
-}
-local jokers = {
-    ['RF'] = {'As','Ks','Qs','Js','Ts'},
-    ['SF'] = {'Jd','Td','9d','8d','7d'},
-    ['4K'] = {'6s','6h','6d','6c','Jc'},
-    ['FH'] = {'3s','3d','3c','Qh','Qc'},
-    ['FL'] = {'Kh','8h','7h','4h','2h'},
-    ['ST'] = {'5c','4s','3h','2d','Ah'},
-    ['3K'] = {'5s','5h','5d','Kc','Tc'},
-    ['2P'] = {'9h','9c','2s','2c','Qd'},
-    ['1P'] = {'7s','7c','Jh','8s','4d'},
-    ['HC'] = {'Kd','Th','9s','8c','4c'},
-}
-
-challenges = function(poker_hands, jokers)
+do
+    local poker_hands = {
+        'RF','SF','4K',
+        'FH','FL','ST','3K',
+        '2P','1P','HC'
+    }
+    local jokers = {
+        ['RF'] = {'As','Ks','Qs','Js','Ts'},
+        ['SF'] = {'Jd','Td','9d','8d','7d'},
+        ['4K'] = {'6s','6h','6d','6c','Jc'},
+        ['FH'] = {'3s','3d','3c','Qh','Qc'},
+        ['FL'] = {'Kh','8h','7h','4h','2h'},
+        ['ST'] = {'5c','4s','3h','2d','Ah'},
+        ['3K'] = {'5s','5h','5d','Kc','Tc'},
+        ['2P'] = {'9h','9c','2s','2c','Qd'},
+        ['1P'] = {'7s','7c','Jh','8s','4d'},
+        ['HC'] = {'Kd','Th','9s','8c','4c'},
+    }
     for h, j in pairs(jokers) do
         for i = 1, #j do
             j[i] = {id = 'j_'.. HIGH_CARD_prefix ..'_'.. j[i]}
@@ -364,4 +363,3 @@ challenges = function(poker_hands, jokers)
         }
     end
 end
-challenges(poker_hands, jokers)
