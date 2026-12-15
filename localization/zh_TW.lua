@@ -266,7 +266,7 @@ local descriptions = {
             text = {
                 '打出得分的牌中',
                 '每種類型的{C:attention}封蠟章{}',
-                '{使C:B4883C}心有靈犀{}',
+                '使{C:B4883C}心有靈犀{}',
                 '獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
