@@ -267,10 +267,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = '心有灵犀',
             text = {
-                '打出计分的牌中',
-                '每种类型的{C:attention}蜡封{}',
-                '使{C:B4883C}心有灵犀',
-                '获得{C:white,X:mult}X#1#{}倍率',
+                '每回合所有计分牌中',
+                '牌上每有一种{C:attention}蜡封{}',
+                '{C:B4883C}心有灵犀{}获得{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
         },

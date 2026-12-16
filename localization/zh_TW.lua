@@ -208,9 +208,9 @@ local descriptions = {
             name = '費洛蒙',
             text = {
                 '每回合{C:attention}第一次{}和{C:attention}最後一次{}',
-                '出牌時，所有得分牌的',
+                '出牌時，所有計分牌的',
                 '花色轉變為當次出牌中',
-                '{C:attention}第一張{}得分牌的花色'
+                '{C:attention}第一張{}計分牌的花色'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
@@ -264,10 +264,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = '心有靈犀',
             text = {
-                '打出得分的牌中',
-                '每種類型的{C:attention}封蠟章{}',
-                '使{C:B4883C}心有靈犀{}',
-                '獲得{C:white,X:mult}X#1#{}倍數',
+                '每回合所有得分的牌中',
+                '牌上每有一種{C:attention}封蠟章{}',
+                '{C:B4883C}心有靈犀{}獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
         },
@@ -447,7 +446,7 @@ local descriptions = {
             name = '歸來',
             text = {
                 '得分後將{C:attention}第一張{}',
-                '得分牌返回手牌'
+                '計分牌返回手牌'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qc'] = {

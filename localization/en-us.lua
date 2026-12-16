@@ -283,12 +283,11 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
             name = 'Love Connection',
             text = {
-                'The {C:B4883C}Love Connection{}',
-                'gains {C:white,X:mult}X#1#{} Mult for',
-                'each different type of',
-                '{C:attention}Seals{} in a scoring hand',
+                'The {C:B4883C}Love Connection{} gains',
+                '{C:white,X:mult}X#1#{} Mult for each type',
+                'of {C:attention}Seal{} on cards scored',
+                'during this round',
                 '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
-
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_3d'] = {

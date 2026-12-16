@@ -1607,7 +1607,7 @@ local XPC = {
     D2 = {
         key = '2d',
         pos = {x=0,y=2},
-        config = {extra = {x_mult_add = 0.2, x_mult = 1, seals = {}}},
+        config = {extra = {x_mult_add = 0.25, x_mult = 1, seals = {}}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -1621,10 +1621,6 @@ local XPC = {
             if not context.blueprint then
                 if context.selling_self then
                     restore(card)
-                end
-
-                if context.before then
-                    card.ability.extra.seals = {}
                 end
 
                 if context.individual and context.cardarea == G.play
@@ -1642,6 +1638,10 @@ local XPC = {
                         },
                         card = card
                     }
+                end
+
+                if context.end_of_round then
+                    card.ability.extra.seals = {}
                 end
             end
 
