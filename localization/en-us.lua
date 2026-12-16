@@ -285,8 +285,8 @@ local descriptions = {
             text = {
                 'The {C:B4883C}Love Connection{} gains',
                 '{C:white,X:mult}X#1#{} Mult for each type',
-                'of {C:attention}Seal{} on cards scored',
-                'during this round',
+                'of {C:attention}Seal{} among the cards',
+                'scored in a round',
                 '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
             }
         },
