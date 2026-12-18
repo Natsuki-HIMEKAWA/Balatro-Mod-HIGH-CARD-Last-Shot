@@ -384,8 +384,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kd'] = {
             name = 'Round and Round',
             text = {
-                'Balance {C:chips}Chips{} and {C:mult}Mult{}',
-                'for the {C:attention}final hand{}'
+                'Balance {C:chips}Chips{} and {C:mult}Mult{} on',
+                'the {C:attention}final hand{} of round'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ad'] = {
