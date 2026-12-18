@@ -231,9 +231,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
             name = 'Marvelous Genius',
             text = {
-                '{C:attention}#1#{} played with ',
-                'exactly {C:attention}5{} cards is',
-                'treated as a {C:attention}#2#{}'
+                '{C:attention}#1#{} played with',
+                '{C:attention}5{} cards is treated',
+                'as a {C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Th'] = {
@@ -368,9 +368,9 @@ local descriptions = {
             name = 'Out of 5',
             text = {
                 '{C:attention}#1#{}',
-                'played with exactly',
-                '{C:attention}5{} cards is treated',
-                'as {C:attention}#2#{}'
+                'played with {C:attention}5{} cards',
+                'is treated as',
+                '{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qd'] = {
