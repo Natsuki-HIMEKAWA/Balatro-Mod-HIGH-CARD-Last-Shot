@@ -355,7 +355,7 @@ local descriptions = {
             text = {
                 '每回合{C:attention}最後一次{}',
                 '出牌得分後',
-                '平衡{C:chips}籌碼{}和{C:mult}倍數{}'
+                '平均{C:chips}籌碼{}和{C:mult}倍數{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ad'] = {
