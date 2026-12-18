@@ -829,7 +829,7 @@ local XPC = {
     SA = {
         key = 'As',
         pos = {x=12,y=3},
-        config = {extra = {rank = 14, x_mult_add = 1}},
+        config = {extra = {rank = 14, x_mult_add = 0.75}},
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
@@ -1302,7 +1302,7 @@ local XPC = {
             end
 
             if context.evaluate_poker_hand then
-                if not context.full_hand or #context.full_hand ~= 5
+                if not context.full_hand or #context.full_hand < 5
                 or not contains(context.scoring_name, {'Two Pair', 'Flush'})
                 then return end
 
@@ -2099,7 +2099,7 @@ local XPC = {
             if not context.evaluate_poker_hand
             then return end
 
-            if not context.full_hand or #context.full_hand ~= 5
+            if not context.full_hand or #context.full_hand < 5
             or context.scoring_name ~= 'Four of a Kind'
             then return end
 
