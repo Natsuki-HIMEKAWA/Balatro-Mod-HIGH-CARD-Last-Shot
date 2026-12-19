@@ -511,8 +511,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ac'] = {
             name = 'Another Lives',
             text = {
-                'Destroy the {C:attention}leftmost{}',
-                'consumable card to',
+                'Destroy the leftmost',
+                '{C:attention}consumable{} card to',
                 'create a {C:spectral}Spectral{} Card',
                 'when {C:attention}Blind{} is selected',
                 '{C:inactive}(Must have room){}'

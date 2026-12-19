@@ -476,7 +476,7 @@ local descriptions = {
             name = '行尸走肉',
             text = {
                 '在选择{C:attention}盲注{}时摧毁',
-                '{C:attention}最左侧{}的消耗牌以',
+                '最左侧的{C:attention}消耗牌{}以',
                 '生成一张{C:spectral}幻灵牌{}',
                 '{C:inactive}（必须有空间）{}'
             }
