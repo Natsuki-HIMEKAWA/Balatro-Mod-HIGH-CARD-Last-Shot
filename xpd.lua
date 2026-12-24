@@ -60,7 +60,7 @@ SMODS.Back({
         if not context.after then return end
 
         local x = G.GAME.current_round.XPC and G.GAME.current_round.XPC.x
-        if not G.play or not x or x.getting_sliced or x.REMOVED or x.area ~= G.play
+        if not G.play or not x or x.getting_sliced or x.area ~= G.play
         then return end
 
         card_eval_status_text(x, 'extra', nil, nil, nil, {

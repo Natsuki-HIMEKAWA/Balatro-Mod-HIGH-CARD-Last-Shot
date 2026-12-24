@@ -258,7 +258,7 @@ local descriptions = {
             text = {
                 '打出的牌得分後',
                 '變為{V:1}#2#{}{C:attention}#1#{}',
-                '{s:0.8}每個回合牌都會變'
+                '{s:0.8}每次出牌後牌都會變'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {

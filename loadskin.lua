@@ -21,10 +21,10 @@ do
             Clubs = HEX('19823F'),
         },
         hc = {
-            Hearts = HEX('D70C18'),
-            Diamonds = HEX('0066FF'),
-            Spades = HEX('4F0C8E'),
-            Clubs = HEX('1D9F3A'),
+            Hearts = HEX('D70C1B'),
+            Diamonds = HEX('1C5DEF'),
+            Spades = HEX('4A0C8E'),
+            Clubs = HEX('1AA11A'),
         },
     }
     local skins = {}

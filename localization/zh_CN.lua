@@ -261,7 +261,7 @@ local descriptions = {
             text = {
                 '打出的牌计分后',
                 '变为{V:1}#2#{}{C:attention}#1#{}',
-                '{s:0.8}每回合牌面都会变动'
+                '{s:0.8}每次出牌后牌都会变'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
@@ -351,7 +351,10 @@ local descriptions = {
         },
         ['j_'.. HIGH_CARD_prefix ..'_Qd'] = {
             name = '邪眼魔王',
-            text = {'{C:dark_edition}预见{}牌堆的','抽牌顺序'}
+            text = {
+                '{C:dark_edition}预见{}牌堆的',
+                '抽牌顺序'
+            }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Kd'] = {
             name = '周而复始',

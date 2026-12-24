@@ -103,7 +103,7 @@ local descriptions = {
             name = 'All Kaboom',
             text = {
                 'Played {C:attention}#1#s{}',
-                'give {C:white,X:mult}X#2#{} Mult',
+                'each give {C:white,X:mult}X#2#{} Mult',
                 'when scored, and',
                 'then destroyed'
             }
@@ -132,7 +132,7 @@ local descriptions = {
             name = 'Noah Metal',
             text = {
                 'Played {C:attention}#1#s{} and',
-                '{C:attention}#2#s{} each gives',
+                '{C:attention}#2#s{} each give',
                 '{C:white,X:mult}X#3#{} Mult when scored'
             }
         },
@@ -277,7 +277,7 @@ local descriptions = {
                 'Played cards become',
                 '{C:attention}#1#{} of {V:1}#2#{}',
                 'after scoring',
-                '{s:0.8}Card changes every round{}'
+                '{s:0.8}Card changes every Hand{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_2d'] = {
@@ -431,7 +431,7 @@ local descriptions = {
             name = 'G Round',
             text = {
                 'Played {C:attention}#1#s{}',
-                'give {C:white,X:mult}X#2#{} Mult',
+                'each give {C:white,X:mult}X#2#{} Mult',
                 'when scored, and',
                 'then destroyed'
             }
