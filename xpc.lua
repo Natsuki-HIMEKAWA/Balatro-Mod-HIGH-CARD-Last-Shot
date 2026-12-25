@@ -1166,7 +1166,7 @@ local XPC = {
                 end
 
                 if message then
-                    return {message = localize('k_transform'), colour = G.C.EXTRA}
+                    return {message = localize('k_transformed'), colour = G.C.EXTRA}
                 end
             end
         end
@@ -1698,7 +1698,7 @@ local XPC = {
                     end
                 end
                 if message then
-                    return {message = localize('k_vitrified'), colour = G.C.EXTRA}
+                    return {message = localize('k_transformed'), colour = G.C.EXTRA}
                 end
             end
         end
@@ -1961,7 +1961,7 @@ local XPC = {
             end
 
             if context.initial_scoring_step then
-                return{
+                return {
                     swap = true,
                     message = localize('k_swapped'),
                     colour = G.C.PURPLE
@@ -2292,8 +2292,7 @@ local XPC = {
                 end
             end
         }
-    end
-    )(),
+    end)(),
 
     DK = {
         blueprint_compat = false,
@@ -2309,7 +2308,7 @@ local XPC = {
                 restore(card)
             end
             if G.GAME.current_round.hands_left == 0 and context.final_scoring_step then
-                return{balance = true, colour = G.C.PURPLE}
+                return {balance = true, colour = G.C.PURPLE}
             end
         end
     },

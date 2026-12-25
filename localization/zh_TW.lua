@@ -287,7 +287,7 @@ local descriptions = {
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_5d'] = {
-            name = '最強人類',
+            name = '偉大人類',
             text = {
                 '所有打出的{C:attention}#1#{}',
                 '和{C:attention}#2#{}在得分後',
@@ -522,11 +522,10 @@ local misc = {
         k_petrified = '石化！',
         k_armed = '著甲！',
         k_slain = '斬殺！',
-        k_transform = '變形！',
+        k_transformed = '變形！',
         k_dance = '起舞！',
         k_fortified = '強化！',
         k_faceless = '變臉！',
-        k_vitrified = '玻化！',
         k_withered = '凋謝！',
         k_evolved = '進化！',
         k_swapped = '交換！',
