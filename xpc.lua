@@ -1233,7 +1233,7 @@ local XPC = {
                 local playing_card
                 repeat
                     playing_card = pseudorandom_element(
-                        G.playing_cards, pseudoseed('Faceless')
+                        G.playing_cards, pseudoseed('Mun Pheromone Mun')
                     )
                 until playing_card.config.center.key ~= 'm_stone'
                 card.ability.extra.suit = playing_card.base.suit
