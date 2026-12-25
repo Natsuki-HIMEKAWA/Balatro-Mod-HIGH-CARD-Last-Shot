@@ -139,8 +139,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
             name = '聖徒騎士',
             text = {
-                '所有打出的',
-                '{C:attention}#1#{}在得分時',
+                '所有打出的{C:attention}#1#{}',
+                '在得分時',
                 '變為{C:attention}#2#{}'
             }
         },
