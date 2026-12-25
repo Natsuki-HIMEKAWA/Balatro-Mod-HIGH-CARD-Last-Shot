@@ -221,11 +221,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = 'Mun Pheromone Mun',
             text = {
-                'Converts all played cards',
-                'in the {C:attention}first hand{} or the',
-                '{C:attention}final hand{} of round to',
-                'the same suit as the {C:attention}first{}',
-                'scoring card when scored'
+                'Each {V:1}#1#{} card held',
+                'in hand gives {C:white,X:mult}X#2#{} Mult',
+                '{s:0.8}Suit changes every round{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
@@ -564,7 +562,6 @@ local misc = {
         k_armed = 'Armed!',
         k_slain = 'Slain!',
         k_transform = 'Transform!',
-        k_induce = 'Induce!',
         k_dance = 'Dance!',
         k_fortified = 'Fortified!',
         k_faceless = 'Faceless!',

@@ -207,10 +207,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '費洛蒙',
             text = {
-                '每回合{C:attention}第一次{}和{C:attention}最後一次{}',
-                '出牌時，所有計分牌的',
-                '花色轉變為當次出牌中',
-                '{C:attention}第一張{}計分牌的花色'
+                '手牌中每張{V:1}#1#{}牌',
+                '給予{C:white,X:mult}X#2#{}倍數',
+                '{s:0.8}每個回合花色都會變'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
@@ -524,7 +523,6 @@ local misc = {
         k_armed = '著甲！',
         k_slain = '斬殺！',
         k_transform = '變形！',
-        k_induce = '誘導！',
         k_dance = '起舞！',
         k_fortified = '強化！',
         k_faceless = '變臉！',

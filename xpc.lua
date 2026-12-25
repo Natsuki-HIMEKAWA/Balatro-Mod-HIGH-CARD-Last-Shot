@@ -1219,64 +1219,66 @@ local XPC = {
         end
     },
 
-    H8 = {
-        blueprint_compat = false,
-
-        key = '8h',
-        pos = {x=6,y=0},
-        config = {},
-
-        loc_vars = function(self,info_queue,card)
-            XPC_tooltips(info_queue, card)
-        end,
-
-        calculate = function(self, card, context)
-            if context.selling_self then
-                restore(card)
+    H8 = (function()
+        local reroll = function(card)
+            local all_stone = true
+            for _, playing_card in ipairs(G.playing_cards) do
+                if playing_card.config.center.key ~= 'm_stone' then
+                    all_stone = false
+                    break
+                end
             end
 
-            if context.initial_scoring_step and (
-                G.GAME.current_round.hands_played == 0 or G.GAME.current_round.hands_left == 0
-            ) then
-                if context.scoring_hand[1].config.center.key == 'm_stone'
-                then return end
+            if not all_stone then
+                local playing_card
+                repeat
+                    playing_card = pseudorandom_element(
+                        G.playing_cards, pseudoseed('Faceless')
+                    )
+                until playing_card.config.center.key ~= 'm_stone'
+                card.ability.extra.suit = playing_card.base.suit
+            end
+        end
+        return {
+            key = '8h',
+            pos = {x=6,y=0},
+            config = {extra = {suit = 'Hearts', x_mult = 1.5}},
 
-                local modifying_cards = {}
-                local suit = context.scoring_hand[1].base.suit
+            loc_vars = function(self,info_queue,card)
+                XPC_tooltips(info_queue, card)
+                return {vars = {
+                    localize(card.ability.extra.suit,'suits_singular'),
+                    card.ability.extra.x_mult,
+                    colours = {G.C.SUITS[card.ability.extra.suit]}
+                }}
+            end,
 
-                if not suit then return end
+            add_to_deck = function(self, card, from_debuff)
+                reroll(card)
+            end,
 
-                for index = 2, #context.scoring_hand do
-                    local scoring_card = context.scoring_hand[index]
-                    if not scoring_card.debuff and scoring_card.config.center.key ~= 'm_stone' then
-                        local converts = SMODS.change_base(scoring_card, suit, nil, true)
-                        if converts then
-                            table.insert(modifying_cards, scoring_card)
-                        end
+            calculate = function(self, card, context)
+                if not context.blueprint then
+                    if context.selling_self then
+                        restore(card)
+                    end
+                    
+                    if context.end_of_round then
+                        reroll(card)
                     end
                 end
 
-                if #modifying_cards > 0 then
+                if context.individual and not context.end_of_round and context.cardarea == G.hand
+                and context.other_card:is_suit(card.ability.extra.suit)
+                then
                     return {
-                        message = localize('k_induce'),
-                        colour = G.C.EXTRA,
-                        func = function()
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'immediate',
-                                func = function()
-                                    for _, scoring_card in ipairs(modifying_cards) do
-                                        scoring_card:set_sprites(nil, scoring_card.config.card)
-                                        scoring_card:juice_up()
-                                    end
-                                    return true
-                                end
-                            }))
-                        end
+                        x_mult = card.ability.extra.x_mult,
+                        card = card
                     }
                 end
             end
-        end
-    },
+        }
+    end)(),
 
     H9 = {
         blueprint_compat = false,
@@ -1590,7 +1592,7 @@ local XPC = {
                                         return true
                                     end
                                 }))
-                            end 
+                            end
                         }
                     end
                 end

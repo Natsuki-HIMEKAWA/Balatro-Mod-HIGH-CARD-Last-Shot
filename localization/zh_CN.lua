@@ -209,10 +209,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8h'] = {
             name = '信息素',
             text = {
-                '每回合{C:attention}第一次{}和{C:attention}最后一次{}',
-                '出牌时，所有计分牌的',
-                '花色转变为当次出牌中',
-                '{C:attention}第一张{}计分牌的花色'
+                '手牌中每张{V:1}#1#{}牌',
+                '给予{C:white,X:mult}X#2#{}倍率',
+                '{s:0.8}每回合花色都会变'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9h'] = {
@@ -530,7 +529,6 @@ local misc = {
         k_armed = '着甲！',
         k_slain = '斩杀！',
         k_transform = '变形！',
-        k_induce = '诱导！',
         k_dance = '起舞！',
         k_fortified = '强化！',
         k_faceless = '变脸！',
