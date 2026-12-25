@@ -141,8 +141,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
             name = '圣徒骑士',
             text = {
-                '所有打出的{C:attention}#1#{}在',
-                '计分时变为{C:attention}#2#{}'
+                '所有打出的{C:attention}#1#{}',
+                '在计分时',
+                '变为{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_As'] = {
@@ -250,8 +251,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kh'] = {
             name = '完美雄性',
             text = {
-                '所有打出的',
-                '{C:attention}#1#{}和{C:attention}#2#{}在计分时',
+                '打出的{C:attention}#1#{}和{C:attention}#2#{}',
+                '在计分时',
                 '获得{C:attention}#3#{}'
             }
         },
@@ -292,8 +293,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5d'] = {
             name = '伟大人类',
             text = {
-                '所有打出的{C:attention}#1#{}',
-                '和{C:attention}#2#{}计分后',
+                '打出的{C:attention}#1#{}和',
+                '{C:attention}#2#{}在计分后',
                 '提高{C:attention}#3#{}级点数'
             }
         },
@@ -319,7 +320,7 @@ local descriptions = {
             name = '艳红迷宫',
             text = {
                 '出牌计分前',
-                '互换{C:chips}筹码{}和{C:mult}倍率{}'
+                '交换{C:chips}筹码{}和{C:mult}倍率{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
@@ -336,7 +337,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Td'] = {
             name = '倒霉蛋',
             text = {
-                '所有计分的{C:attention}#1#{}',
+                '打出的{C:attention}#1#{}计分时',
                 '其两种效果必然触发',
                 '计分后将其摧毁'
             }

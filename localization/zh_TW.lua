@@ -139,8 +139,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
             name = '聖徒騎士',
             text = {
-                '所有打出的{C:attention}#1#{}在',
-                '得分時變為{C:attention}#2#{}'
+                '所有打出的',
+                '{C:attention}#1#{}在得分時',
+                '變為{C:attention}#2#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_As'] = {
@@ -289,8 +290,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5d'] = {
             name = '偉大人類',
             text = {
-                '所有打出的{C:attention}#1#{}',
-                '和{C:attention}#2#{}在得分後',
+                '打出的{C:attention}#1#{}和',
+                '{C:attention}#2#{}在得分後',
                 '提高{C:attention}#3#{}級點數'
             }
         },
@@ -316,7 +317,7 @@ local descriptions = {
             name = '艷紅迷宮',
             text = {
                 '出牌得分前',
-                '互換{C:chips}籌碼{}和{C:mult}倍數{}'
+                '交換{C:chips}籌碼{}和{C:mult}倍數{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_9d'] = {
