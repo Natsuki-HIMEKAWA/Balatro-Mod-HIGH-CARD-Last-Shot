@@ -1121,7 +1121,7 @@ local XPC = {
                 card.ability.extra.x_mult = 1 + remaining * card.ability.extra.x_mult_add
 
                 if card.ability.extra.x_mult > 1 then
-                    return{
+                    return {
                         x_mult = card.ability.extra.x_mult,
                         colour = G.C.MULT
                     }
@@ -2339,7 +2339,7 @@ local XPC = {
                 ) then
                     card.ability.extra.x_mult =
                     card.ability.extra.x_mult + card.ability.extra.x_mult_add
-                    return{
+                    return {
                         message = localize({
                             type = 'variable',
                             key = 'a_xmult',
