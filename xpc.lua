@@ -779,7 +779,7 @@ local XPC = {
         pos = {x=11,y=3},
         config = {extra = {rank = 11, enhancement = 'm_steel'}},
 
-        loc_vars = function (self, info_queue, card)
+        loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement] 
             return {vars = {
@@ -1489,7 +1489,8 @@ local XPC = {
                             func = function()
                                 scoring_card:juice_up()
                                 return true
-                            end}))
+                            end
+                        }))
                         card.ability.extra.message = true
                     end
                 end
@@ -1652,7 +1653,7 @@ local XPC = {
         pos = {x=1,y=2},
         config = {extra = {numerator = 1, denominator = 3, enhancement = 'm_glass'}},
 
-        loc_vars = function (self, info_queue, card)
+        loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
             info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement]
 

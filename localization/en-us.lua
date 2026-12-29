@@ -257,7 +257,7 @@ local descriptions = {
             text = {
                 'The {C:B4883C}Sonic Move{} gains',
                 '{C:white,X:mult}X#1#{} Mult if {C:attention}Blind{} is',
-                'defeated in a {C:attention}single{} hand',
+                'defeated in the {C:attention}first hand{}',
                 '{C:inactive}(Currently {C:white,X:mult}X#2#{}{C:inactive} Mult){}'
             }
         },

@@ -54,8 +54,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3s'] = {
             name = '无限棒',
             text = {
-                '每张打出的{C:attention}#1#{}',
-                '在计分时',
+                '打出的{C:attention}#1#{}计分时',
                 '给予{C:white,X:mult}X#2#{}倍率'
             }
         },
@@ -90,7 +89,7 @@ local descriptions = {
             name = '拦截者',
             text = {
                 '将每回合{C:attention}最后一次{}',
-                '出牌的{C:attention}牌型{}等级',
+                '{C:attention}出牌{}的{C:attention}牌型{}等级',
                 '提升{C:attention}#1#{}级，且有',
                 '{C:green}#2#/#3#{}概率为提升{C:attention}#4#{}级'
             }
@@ -98,7 +97,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8s'] = {
             name = '爆轰',
             text = {
-                '每张打出的{C:attention}#1#{}在',
+                '打出的{C:attention}#1#{}',
                 '计分时给予{C:white,X:mult}X#2#{}倍率',
                 '计分后将其摧毁'
             }
@@ -124,8 +123,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Js'] = {
             name = '方舟之械',
             text = {
-                '所有打出的{C:attention}#1#{}',
-                '和{C:attention}#2#{}在计分时',
+                '打出的{C:attention}#1#{}',
+                '和{C:attention}#2#{}计分时',
                 '给予{C:white,X:mult}X#3#{}倍率'
             }
         },
@@ -133,7 +132,7 @@ local descriptions = {
             name = '美杜莎之鞭',
             text = {
                 '重新触发每回合',
-                '{C:attention}第一次{}出牌中所有',
+                '{C:attention}第一次出牌{}中所有',
                 '的计分牌，计分后',
                 '将其变为{C:attention}#1#{}'
             }
@@ -141,8 +140,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
             name = '圣徒骑士',
             text = {
-                '所有打出的{C:attention}#1#{}',
-                '在计分时',
+                '打出的{C:attention}#1#{}计分时',
                 '变为{C:attention}#2#{}'
             }
         },
@@ -151,8 +149,7 @@ local descriptions = {
             text = {
                 '{C:attention}完整牌组{}中的每张{C:attention}#1#{}',
                 '给予{C:white,X:mult}X#2#{}倍率',
-                '每回合{C:attention}第一次{}出牌前',
-                '迫使{C:attention}1{}张牌被选中',
+                '迫使{C:attention}1{}张牌总是被选中',
                 '若该牌计分则将其摧毁',
                 '{C:inactive}（当前为{C:white,X:mult}X#3#{C:inactive}倍率）{}'
             }
@@ -177,7 +174,7 @@ local descriptions = {
             name = '超级特工',
             text = {
                 '若回合的{C:attention}第一次{}',
-                '出牌只有{C:attention}1{}张牌',
+                '{C:attention}出牌{}只有{C:attention}1{}张牌',
                 '则向手牌中加入',
                 '其{C:attention}#1#{}个{C:808080}伪造{}复制'
             }
@@ -193,7 +190,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6h'] = {
             name = '动物园',
             text = {
-                '每回合{C:attention}第一次{}出牌中',
+                '每回合{C:attention}第一次出牌{}中',
                 '每张{C:attention}无增强{}的牌在',
                 '计分时获得一种{C:enhanced}增强{}'
             }
@@ -242,8 +239,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qh'] = {
             name = '音速行者',
             text = {
-                '若只出{C:attention}1{}手牌即击败',
-                '{C:attention}盲注{}，则{C:B4883C}音速行者{}',
+                '若回合的{C:attention}第一次',
+                '{C:attention}出牌{}即击败{C:attention}盲注{}',
+                '则{C:B4883C}音速行者{}',
                 '获得{C:white,X:mult}X#1#{}倍率',
                 '{C:inactive}（当前为{C:white,X:mult}X#2#{C:inactive}倍率）{}'
             }
@@ -252,8 +250,8 @@ local descriptions = {
             name = '完美雄性',
             text = {
                 '打出的{C:attention}#1#{}和{C:attention}#2#{}',
-                '在计分时',
-                '获得{C:attention}#3#{}'
+                '计分时获得',
+                '{C:attention}#3#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
@@ -284,7 +282,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_4d'] = {
             name = '时间哑剧',
             text = {
-                '每回合{C:attention}第一次{}出牌',
+                '每回合{C:attention}第一次出牌{}',
                 '中的所有计分牌',
                 '额外触发{C:attention}#1#{}次',
                 '计分后将其摧毁'
@@ -360,7 +358,7 @@ local descriptions = {
             name = '周而复始',
             text = {
                 '每回合{C:attention}最后一次{}',
-                '出牌计分后',
+                '{C:attention}出牌{}计分后',
                 '平衡{C:chips}筹码{}和{C:mult}倍率{}'
             }
         },
@@ -403,7 +401,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
             name = '飞扬尘土',
             text = {
-                '每张打出的{C:attention}#1#{}在',
+                '打出的{C:attention}#1#{}',
                 '计分时给予{C:white,X:mult}X#2#{}倍率',
                 '计分后将其摧毁'
             }
@@ -419,8 +417,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_7c'] = {
             name = '致命辣度',
             text = {
-                '每张打出的{C:attention}#1#{}在',
-                '计分时给予{C:white,X:mult}X#2#{}倍率',
+                '打出的{C:attention}#1#{}计分时',
+                '给予{C:white,X:mult}X#2#{}倍率',
                 '计分后将其摧毁'
             }
         },
@@ -467,7 +465,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '摧毁每回合{C:attention}最后一次{}出牌中的计分牌',
+                '摧毁每回合{C:attention}最后一次出牌{}中的计分牌',
                 '同时{C:B4883C}死神之手{}获得这些牌具有的',
                 '{C:enhanced}增强{}与{C:dark_edition}版本{}所给予的相应{C:chips}筹码{}、',
                 '{C:mult}倍率{}、{C:white,X:mult}X倍率{}，或给予相应{C:money}金钱{}',

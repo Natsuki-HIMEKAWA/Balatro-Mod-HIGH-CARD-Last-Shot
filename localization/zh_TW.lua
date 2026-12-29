@@ -54,7 +54,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_3s'] = {
             name = '無限棒',
             text = {
-                '每張得分的{C:attention}#1#{}',
+                '打出的{C:attention}#1#{}得分時',
                 '給予{C:white,X:mult}X#2#{}倍數'
             }
         },
@@ -89,7 +89,7 @@ local descriptions = {
             name = '阻擊者',
             text = {
                 '將每回合{C:attention}最後一次{}',
-                '出牌的{C:attention}牌型{}等級',
+                '{C:attention}出牌{}的{C:attention}牌型{}等級',
                 '提升{C:attention}#1#{}級，且有',
                 '{C:green}#2#/#3#{}機率為提升{C:attention}#4#{}級'
             }
@@ -97,8 +97,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_8s'] = {
             name = '爆轟',
             text = {
-                '每張得分的{C:attention}#1#{}',
-                '給予{C:white,X:mult}X#2#{}倍數',
+                '打出的{C:attention}#1#{}',
+                '得分時給予{C:white,X:mult}X#2#{}倍數',
                 '隨後將其摧毀'
             }
         },
@@ -123,8 +123,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Js'] = {
             name = '方舟之械',
             text = {
-                '所有得分的',
-                '{C:attention}#1#{}和{C:attention}#2#{}',
+                '打出的{C:attention}#1#{}',
+                '和{C:attention}#2#{}得分時',
                 '給予{C:white,X:mult}X#3#{}倍數'
             }
         },
@@ -132,15 +132,14 @@ local descriptions = {
             name = '梅杜莎之鞭',
             text = {
                 '重新觸發每回合{C:attention}第一次{}',
-                '出牌中所有得分的牌',
+                '{C:attention}出牌{}中所有得分的牌',
                 '隨後將其變為{C:attention}#1#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ks'] = {
             name = '聖徒騎士',
             text = {
-                '所有打出的{C:attention}#1#{}',
-                '在得分時',
+                '打出的{C:attention}#1#{}得分時',
                 '變為{C:attention}#2#{}'
             }
         },
@@ -149,8 +148,7 @@ local descriptions = {
             text = {
                 '{C:attention}完整牌組{}中的每張{C:attention}#1#{}',
                 '給予{C:white,X:mult}X#2#{}倍數',
-                '每回合{C:attention}第一次{}出牌前',
-                '強制選定{C:attention}1{}張牌',
+                '總是強制選定{C:attention}1{}張牌',
                 '若該牌得分則將其摧毀',
                 '{C:inactive}（目前為{C:white,X:mult}X#3#{C:inactive}倍數）{}'
             }
@@ -175,7 +173,7 @@ local descriptions = {
             name = '超級特工',
             text = {
                 '若回合的{C:attention}第一次{}',
-                '出牌只有{C:attention}1{}張牌',
+                '{C:attention}出牌{}只有{C:attention}1{}張牌',
                 '則向手牌中加入',
                 '其{C:attention}#1#{}個{C:808080}贋品{C:attention}複製{}'
             }
@@ -191,7 +189,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_6h'] = {
             name = '動物園',
             text = {
-                '每回合{C:attention}第一次{}出牌中',
+                '每回合{C:attention}第一次出牌{}中',
                 '每張{C:attention}無加強{}的牌在',
                 '得分時獲得一種{C:enhanced}加強{}'
             }
@@ -240,8 +238,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Qh'] = {
             name = '音速行者',
             text = {
-                '若只出{C:attention}1{}手牌即戰勝',
-                '{C:attention}盲注{}，則{C:B4883C}音速行者{}',
+                '若回合的{C:attention}第一次',
+                '{C:attention}出牌{}即戰勝{C:attention}盲注{}',
+                '則{C:B4883C}音速行者{}',
                 '獲得{C:white,X:mult}X#1#{}倍數',
                 '{C:inactive}（目前為{C:white,X:mult}X#2#{C:inactive}倍數）{}'
             }
@@ -249,8 +248,9 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kh'] = {
             name = '完美雄性',
             text = {
-                '所有得分的{C:attention}#1#{}和{C:attention}#2#{}',
-                '獲得{C:attention}#3#{}'
+                '打出的{C:attention}#1#{}和{C:attention}#2#{}',
+                '得分時獲得',
+                '{C:attention}#3#{}'
             }
         },
         ['j_'.. HIGH_CARD_prefix ..'_Ah'] = {
@@ -281,7 +281,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_4d'] = {
             name = '時間默劇',
             text = {
-                '每回合{C:attention}第一次{}出牌',
+                '每回合{C:attention}第一次出牌{}',
                 '中所有得分的牌',
                 '額外觸發{C:attention}#1#{}次',
                 '隨後將其摧毀'
@@ -334,7 +334,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Td'] = {
             name = '倒楣鬼',
             text = {
-                '所有得分的{C:attention}#1#{}',
+                '打出的{C:attention}#1#{}得分時',
                 '其兩種效果必然觸發',
                 '隨後將其摧毀'
             }
@@ -354,7 +354,7 @@ local descriptions = {
             name = '周而復始',
             text = {
                 '每回合{C:attention}最後一次{}',
-                '出牌得分後',
+                '{C:attention}出牌{}得分後',
                 '平均{C:chips}籌碼{}和{C:mult}倍數{}'
             }
         },
@@ -397,8 +397,8 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_5c'] = {
             name = '飛揚塵土',
             text = {
-                '每張得分的{C:attention}#1#{}',
-                '給予{C:white,X:mult}X#2#{}倍數',
+                '打出的{C:attention}#1#{}',
+                '得分時給予{C:white,X:mult}X#2#{}倍數',
                 '隨後將其摧毀'
             }
         },
@@ -413,7 +413,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_7c'] = {
             name = '致命辣度',
             text = {
-                '每張得分的{C:attention}#1#{}',
+                '打出的{C:attention}#1#{}得分時',
                 '給予{C:white,X:mult}X#2#{}倍數',
                 '隨後將其摧毀'
             }
@@ -461,7 +461,7 @@ local descriptions = {
         ['j_'.. HIGH_CARD_prefix ..'_Kc'] = {
             name = '死神之手',
             text = {
-                '摧毀每回合{C:attention}最後一次{}出牌中得分的牌',
+                '摧毀每回合{C:attention}最後一次出牌{}中得分的牌',
                 '同時{C:B4883C}死神之手{}獲得這些牌具有的',
                 '{C:enhanced}加強{}與{C:dark_edition}版本{}所給予的相應{C:chips}籌碼{}、',
                 '{C:mult}倍數{}、{C:white,X:mult}X倍數{}，或給予相應{C:money}金錢{}',
