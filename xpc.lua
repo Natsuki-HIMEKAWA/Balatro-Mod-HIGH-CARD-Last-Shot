@@ -1179,6 +1179,7 @@ local XPC = {
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
+            info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.enhancement]
             return {vars = {
                 card.ability.extra.x_mult_add,
                 localize({
@@ -1978,6 +1979,7 @@ local XPC = {
 
         loc_vars = function(self, info_queue, card)
             XPC_tooltips(info_queue, card)
+            info_queue[#info_queue + 1] = G.P_CENTERS['m_stone']
             return {vars = {
                 card.ability.extra.x_mult,
                 localize({type = 'name_text', set = 'Enhanced', key = 'm_stone'}),

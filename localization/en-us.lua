@@ -205,7 +205,7 @@ local descriptions = {
                 '{C:attention}Unenhanced{} cards',
                 'played in the {C:attention}first{}',
                 '{C:attention}hand{} of round each',
-                'gain an {C:dark_edition}Enhancement{}',
+                'gain an {C:enhanced}Enhancement{}',
                 'when scored'
             }
         },
