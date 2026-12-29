@@ -1,0 +1,7 @@
+{
+"name": "HIGH_CARD_Last_Shot",
+"version_number": "0.13.0",
+"website_url": "https://github.com/Natsuki-HIMEKAWA/Balatro-Mod-HIGH-CARD-Last-Shot",
+"description": "52 Jokers. 1 Deck. 20 Challenges. Turn your playing cards into powerful Jokers!",
+"dependencies": ["Steamodded-Steamodded-26.1002.0"]
+}
